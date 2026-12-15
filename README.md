@@ -1,5 +1,8 @@
 # Nenith Odyssey | HUNTER x HUNTER Open-world Fan Game
 
+**NEW · V2.0 pre2：资源标准门禁持续开发（不扩图）**。先打开 [`tools/asset-readiness.html`](tools/asset-readiness.html) 查看 8 套旧角色、缺少的动画和 5 类正式资产缺口。机器审计：`npm run test:assets`；总体进度：[`docs/ROADMAP_AND_STATUS.md`](docs/ROADMAP_AND_STATUS.md)；修改与质量报告：[`CHANGELOG-2.0.0-pre2.md`](CHANGELOG-2.0.0-pre2.md)。旧游戏仍可在原 `gmzh-tide-isle.html` 试玩，世界观/存档没有改变。M2/M3 仍未通过艺术验收。
+
+
 **GitHub migration:** [Wen-jh/Nenith-Odyssey](https://github.com/Wen-jh/Nenith-Odyssey). The latest working project is the **V2.0 preproduction foundation**; M2 visual and camera acceptance is pending. The code, earlier story prototypes, tests and model sources are preserved. See [GitHub migration instructions](docs/GITHUB_MIGRATION.md) and run `npm run test:preproduction` before further changes. This project is an unofficial fan prototype; review IP permissions before any public release.
 
 ---

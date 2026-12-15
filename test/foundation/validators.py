@@ -75,3 +75,25 @@ for stage in ("M2", "M3"):
     assert r.returncode == 1 and json.loads(r.stdout)["blockers"], (stage,r.stdout,r.stderr)
 
 print("PASS foundation validator: 7 injected failures blocked; M2 and M3 remain closed by design.")
+
+# Even if a production record has plausible existing paths and a fake reviewer,
+# incomplete/historical assets cannot pass the stronger physical-art evidence gate.
+from validate_foundation import check_production_evidence
+fake = {
+    'asset_id': 'PROD_FAKE', 'asset_type': 'character',
+    'qa_status': 'ACCEPTED_PRODUCTION', 'source_class': 'G',
+    'source_path': 'character/studio/output/gon.glb',
+    'runtime_path': 'character/studio/output/gon.glb',
+    'camera_profile': s['camera']['id'], 'metric_scale_verified': True,
+    'dimensions_m': [.5,.5,1.47], 'foot_or_ground_anchor': 'foot_contact',
+    'visual_reviewer': 'fake', 'approved_at_utc': '2026-12-15',
+    'animation_clips': ['idle','walk','run'],
+    'evidence_images': ['docs/golden-scene-v2-desktop.png']
+}
+reasons=check_production_evidence(fake,s)
+assert len(reasons)>=5, reasons
+assert any('source is not an editable' in x for x in reasons)
+assert any('animation clips' in x for x in reasons)
+assert any('hash' in x for x in reasons)
+assert any('visual evidence' in x for x in reasons)
+print('PASS M3 evidence hardening: prototype files and forged sign-offs cannot pass production.')

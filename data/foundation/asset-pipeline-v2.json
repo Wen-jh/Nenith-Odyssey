@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.0.2",
+  "audit_id": "GMZH_M2_LEGACY_RESOURCE_AUDIT",
+  "legacy_asset_units": "UNVERIFIED_ART_UNITS_NOT_METRES",
+  "reference_policy": "PROTOTYPE_ONLY_NEVER_AUTO_PROMOTE",
+  "required_humanoid_clips": ["idle", "walk", "run", "turn", "interact", "hurt"],
+  "legacy_roster": [
+    {"id": "LEGACY_GON", "stem": "gon", "category": "hero", "source_blend": null, "art_units_to_meters": null},
+    {"id": "LEGACY_KILLUA", "stem": "killua", "category": "hero", "source_blend": null, "art_units_to_meters": null},
+    {"id": "LEGACY_KURAPIKA", "stem": "kurapika", "category": "hero", "source_blend": null, "art_units_to_meters": null},
+    {"id": "LEGACY_LEORIO", "stem": "leorio", "category": "hero", "source_blend": null, "art_units_to_meters": null},
+    {"id": "LEGACY_RESIDENT", "stem": "resident", "category": "npc", "source_blend": null, "art_units_to_meters": null},
+    {"id": "LEGACY_COURIER", "stem": "courier", "category": "npc", "source_blend": null, "art_units_to_meters": null},
+    {"id": "LEGACY_WALKER", "stem": "walker", "category": "npc", "source_blend": null, "art_units_to_meters": null},
+    {"id": "LEGACY_STRETCHER", "stem": "stretcher", "category": "npc", "source_blend": null, "art_units_to_meters": null}
+  ],
+  "production_slots": [
+    {"id": "PROD_GON_WHALE", "category": "character", "status": "PLANNED_BLOCKED_BY_M2", "requirements": ["source_blend", "metric_scale", "rig", "six_clips", "canon_reference", "visual_qa"]},
+    {"id": "PROD_WHALE_NPC", "category": "npc", "status": "PLANNED_BLOCKED_BY_M2", "requirements": ["source_blend", "metric_scale", "rig", "six_clips", "visual_qa"]},
+    {"id": "PROD_WHALE_HOUSE", "category": "building", "status": "PLANNED_BLOCKED_BY_M2", "requirements": ["source_blend", "metric_scale", "single_camera", "door_clearance", "visual_qa"]},
+    {"id": "PROD_WHALE_COAST", "category": "terrain", "status": "PLANNED_BLOCKED_BY_M2", "requirements": ["editable_source", "metric_grid", "seam_checks", "visual_qa"]},
+    {"id": "PROD_WHALE_PROP", "category": "prop", "status": "PLANNED_BLOCKED_BY_M2", "requirements": ["editable_source", "metric_scale", "ground_pivot", "visual_qa"]}
+  ]
+}

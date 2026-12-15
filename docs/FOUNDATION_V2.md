@@ -80,3 +80,11 @@ python3 tools/validate_foundation.py --gate M2   # expected BLOCKED now
 ```
 
 Rendering screenshots in the current restricted Chromium environment uses `page.set_content()` because navigation to `file://` and localhost is blocked by browser administrator policy. This is a test infrastructure limitation, not a game networking dependency.
+
+## V2.0 pre2 / 生产资源准入审计（2026-12-15）
+
+M2 新增 `tools/audit_asset_pipeline.py` 及 `data/foundation/asset-pipeline-v2.json`，对 8 组历史 GLB/WebP 进行真实二进制检查。生成文件：`docs/asset-gap-report-v2.json`、`docs/ASSET_GAPS_V2.md`、`tools/asset-readiness.html`。`--check` 模式必须与已提交的报告完全匹配，否则 CI 拒绝（请先运行 `--write` 并审查改动）。
+
+资源通过 GLB 结构检查，并不意味着通过尺寸、骨骼动作或版权出处验收；原始 POSITION 范围属于旧模型美术单位，不是米。正式生产需要统一的投影与尺寸审定、可编辑源文件、6 基础动作及视觉验收。当前 `M2`/`M3` 门禁仍然关闭。
+
+操作：`npm run test:assets`、`npm run test:browser:assets`（后者需要本机 Playwright + Chromium）。状态总表：`docs/ROADMAP_AND_STATUS.md`。

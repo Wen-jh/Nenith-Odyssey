@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -170,6 +171,67 @@ def check_data(standards: dict, registry: dict, scene: dict, modules: dict) -> l
     return errors
 
 
+def check_production_evidence(item: dict, standards: dict) -> list[str]:
+    """Hardening: mere paths/reviewer strings must not silently approve art.
+
+    Humans must keep Blender sources and all six target clips. Source files and
+    screenshots are byte-hashed; their physical scale still requires visual QA.
+    """
+    errors: list[str] = []
+    aid = str(item.get("asset_id", ""))
+    prefix = "M3 production evidence " + (aid or "UNNAMED") + ": "
+
+    def need(ok: bool, reason: str) -> None:
+        if not ok:
+            errors.append(prefix + reason)
+
+    category = item.get("asset_type")
+    need(aid.startswith("PROD_") and not aid.startswith("REF_"), "asset must have a production ID")
+    need(item.get("qa_status") == "ACCEPTED_PRODUCTION", "asset not formally accepted")
+    need(category in {"character", "npc", "building", "terrain", "prop"}, "unknown production category")
+    need(item.get("source_class") in {"C1", "C2", "G", "F"}, "missing provenance class")
+    need(item.get("camera_profile") == standards["camera"]["id"], "camera does not match frozen world standard")
+    need(item.get("metric_scale_verified") is True, "metric scale not verified")
+    need(item.get("foot_or_ground_anchor") == ("foot_contact" if category in {"character", "npc"} else "ground_footprint_center"),
+         "ground anchor mismatch")
+    dims = item.get("dimensions_m")
+    need(isinstance(dims, list) and len(dims) == 3 and
+         all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and 0 < v < 100
+             for v in dims) if isinstance(dims, list) else False, "missing positive metric dimensions")
+    need(bool(item.get("visual_reviewer") and item.get("approved_at_utc")), "missing visual reviewer/date")
+    if category in {"character", "npc"}:
+        need({"idle", "walk", "run", "turn", "interact", "hurt"}.issubset(set(item.get("animation_clips", []))),
+             "missing six minimum animation clips")
+    for key, expected_sha_key in (("source_path", "source_sha256"), ("runtime_path", "runtime_sha256")):
+        raw = item.get(key)
+        if not isinstance(raw, str) or not raw or raw.startswith("/") or ".." in Path(raw).parts or "\\" in raw:
+            errors.append(prefix + "unsafe or missing " + key)
+            continue
+        path = ROOT / raw
+        if not path.is_file():
+            errors.append(prefix + "file missing: " + key)
+            continue
+        if key == "source_path":
+            permitted = {".blend"} if category in {"character", "npc", "building"} else {".blend", ".svg", ".kra", ".psd", ".aseprite"}
+            need(path.suffix.lower() in permitted, "source is not an editable art source")
+        else:
+            need(path.suffix.lower() in {".glb", ".webp", ".png", ".svg"}, "runtime export format invalid")
+        digest = item.get(expected_sha_key)
+        need(isinstance(digest, str) and len(digest) == 64 and digest == hashlib.sha256(path.read_bytes()).hexdigest(),
+             key + " hash mismatch or missing")
+    evidence = item.get("evidence_images")
+    need(isinstance(evidence, list) and len(evidence) >= 2, "desktop/mobile visual evidence missing")
+    if isinstance(evidence, list):
+        for pathstr in evidence:
+            if not isinstance(pathstr, str) or pathstr.startswith("/") or ".." in Path(pathstr).parts or "\\" in pathstr:
+                errors.append(prefix + "unsafe evidence path")
+                continue
+            filename = ROOT / pathstr
+            if not filename.is_file() or filename.suffix.lower() != ".png" or filename.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
+                errors.append(prefix + "visual evidence file missing/corrupt: " + pathstr)
+    return errors
+
+
 def gate_reasons(stage: str, standards: dict, registry: dict, acceptance: dict,
                  production: dict) -> list[str]:
     errors: list[str] = []
@@ -194,13 +256,12 @@ def gate_reasons(stage: str, standards: dict, registry: dict, acceptance: dict,
                    if item.get("qa_status") == "ACCEPTED_PRODUCTION"}
         for kind in sorted(mandatory_types - covered):
             errors.append("M3 accepted production art missing category: " + kind)
+        seen = set()
         for item in accepted:
-            source = item.get("source_path")
-            runtime = item.get("runtime_path")
-            if (item.get("qa_status") != "ACCEPTED_PRODUCTION" or
-                    not source or not runtime or not (ROOT / source).is_file() or
-                    not (ROOT / runtime).is_file() or not item.get("visual_reviewer")):
-                errors.append("M3 production evidence incomplete: " + str(item.get("asset_id")))
+            if item.get("asset_id") in seen:
+                errors.append("M3 duplicate approved asset ID: " + str(item.get("asset_id")))
+            seen.add(item.get("asset_id"))
+            errors.extend(check_production_evidence(item, standards))
     return errors
 
 

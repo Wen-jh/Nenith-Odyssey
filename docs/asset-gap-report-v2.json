@@ -1,0 +1,520 @@
+{
+  "schema_version": "2.0.2",
+  "phase": "M2_NOT_FROZEN",
+  "source": "actual files in character/studio/output; see SHA256 per asset",
+  "units_warning": "GLB POSITION bounds are authoring-unit raw mesh bounds, NOT metres or final posed height.",
+  "summary": {
+    "legacy_glb": 8,
+    "legacy_webp_atlases": 8,
+    "legacy_turntables": 8,
+    "legacy_bytes_glb_and_atlas": 6592086,
+    "legacy_models_with_all_six_clips": 0,
+    "per_character_editable_blends_verified": 0,
+    "metric_scale_mappings_verified": 0,
+    "approved_production_assets": 0,
+    "planned_production_slots": 5,
+    "structural_errors": 0
+  },
+  "required_clips": [
+    "hurt",
+    "idle",
+    "interact",
+    "run",
+    "turn",
+    "walk"
+  ],
+  "models": [
+    {
+      "id": "LEGACY_GON",
+      "category": "hero",
+      "status": "PROTOTYPE_ONLY",
+      "glb_path": "character/studio/output/gon.glb",
+      "atlas_path": "character/studio/output/gon.webp",
+      "turntable_path": "character/studio/output/gon-turntable.png",
+      "editable_blend_source_verified": false,
+      "metric_conversion_verified": false,
+      "legacy_skeleton_match": true,
+      "observed_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "missing_required_clips": [
+        "hurt",
+        "interact",
+        "turn"
+      ],
+      "mesh_count": 1,
+      "bone_count": 17,
+      "raw_mesh_bounds": {
+        "min": [
+          -0.4929,
+          -0.4214,
+          -0.074
+        ],
+        "max": [
+          0.4929,
+          0.4213,
+          3.1019
+        ],
+        "z_span_authoring_units": 3.1759
+      },
+      "atlas_dimensions_px": [
+        736,
+        2244
+      ],
+      "glb_bytes": 476224,
+      "atlas_bytes": 386974,
+      "glb_sha256": "4584c95eec16f9406e6d5108383b0e7357bf1618622dd54aa337d1d71a10f000",
+      "atlas_sha256": "7248f8c135b08d38f5033427c7a6cc675e642deb13cb37d11a7a37d214ea22d1",
+      "errors": [],
+      "blockers": [
+        "UNVERIFIED_UNITS",
+        "NO_PER_CHARACTER_EDITABLE_BLEND",
+        "MISSING_HURT",
+        "MISSING_INTERACT",
+        "MISSING_TURN",
+        "NO_VISUAL_APPROVAL"
+      ]
+    },
+    {
+      "id": "LEGACY_KILLUA",
+      "category": "hero",
+      "status": "PROTOTYPE_ONLY",
+      "glb_path": "character/studio/output/killua.glb",
+      "atlas_path": "character/studio/output/killua.webp",
+      "turntable_path": "character/studio/output/killua-turntable.png",
+      "editable_blend_source_verified": false,
+      "metric_conversion_verified": false,
+      "legacy_skeleton_match": true,
+      "observed_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "missing_required_clips": [
+        "hurt",
+        "interact",
+        "turn"
+      ],
+      "mesh_count": 1,
+      "bone_count": 17,
+      "raw_mesh_bounds": {
+        "min": [
+          -0.4929,
+          -0.4697,
+          -0.074
+        ],
+        "max": [
+          0.4929,
+          0.4696,
+          3.0023
+        ],
+        "z_span_authoring_units": 3.0763
+      },
+      "atlas_dimensions_px": [
+        736,
+        2244
+      ],
+      "glb_bytes": 467956,
+      "atlas_bytes": 415366,
+      "glb_sha256": "eea31e276889d6191ea9b5ab7f9a338d5607a9995d624cb230a636a9b150af01",
+      "atlas_sha256": "1b2fdf916f3bde9587cbdccbad4f0c0d4346ae9257222c02db23fe342eb38b7c",
+      "errors": [],
+      "blockers": [
+        "UNVERIFIED_UNITS",
+        "NO_PER_CHARACTER_EDITABLE_BLEND",
+        "MISSING_HURT",
+        "MISSING_INTERACT",
+        "MISSING_TURN",
+        "NO_VISUAL_APPROVAL"
+      ]
+    },
+    {
+      "id": "LEGACY_KURAPIKA",
+      "category": "hero",
+      "status": "PROTOTYPE_ONLY",
+      "glb_path": "character/studio/output/kurapika.glb",
+      "atlas_path": "character/studio/output/kurapika.webp",
+      "turntable_path": "character/studio/output/kurapika-turntable.png",
+      "editable_blend_source_verified": false,
+      "metric_conversion_verified": false,
+      "legacy_skeleton_match": true,
+      "observed_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "missing_required_clips": [
+        "hurt",
+        "interact",
+        "turn"
+      ],
+      "mesh_count": 1,
+      "bone_count": 17,
+      "raw_mesh_bounds": {
+        "min": [
+          -0.4929,
+          -0.4214,
+          -0.074
+        ],
+        "max": [
+          0.4929,
+          0.4159,
+          3.03
+        ],
+        "z_span_authoring_units": 3.104
+      },
+      "atlas_dimensions_px": [
+        736,
+        2244
+      ],
+      "glb_bytes": 468380,
+      "atlas_bytes": 370232,
+      "glb_sha256": "7f35e002e0a9c83394e51d855aa72b61068c7603326410b16964ef9510699360",
+      "atlas_sha256": "9df33d114aa4ba5d8c1de0a89e3cf9780db675b8692ae6b9a5d78034404bbce1",
+      "errors": [],
+      "blockers": [
+        "UNVERIFIED_UNITS",
+        "NO_PER_CHARACTER_EDITABLE_BLEND",
+        "MISSING_HURT",
+        "MISSING_INTERACT",
+        "MISSING_TURN",
+        "NO_VISUAL_APPROVAL"
+      ]
+    },
+    {
+      "id": "LEGACY_LEORIO",
+      "category": "hero",
+      "status": "PROTOTYPE_ONLY",
+      "glb_path": "character/studio/output/leorio.glb",
+      "atlas_path": "character/studio/output/leorio.webp",
+      "turntable_path": "character/studio/output/leorio-turntable.png",
+      "editable_blend_source_verified": false,
+      "metric_conversion_verified": false,
+      "legacy_skeleton_match": true,
+      "observed_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "missing_required_clips": [
+        "hurt",
+        "interact",
+        "turn"
+      ],
+      "mesh_count": 1,
+      "bone_count": 17,
+      "raw_mesh_bounds": {
+        "min": [
+          -0.4929,
+          -0.4437,
+          -0.074
+        ],
+        "max": [
+          0.4929,
+          0.3967,
+          2.995
+        ],
+        "z_span_authoring_units": 3.069
+      },
+      "atlas_dimensions_px": [
+        736,
+        2244
+      ],
+      "glb_bytes": 478248,
+      "atlas_bytes": 330416,
+      "glb_sha256": "dfcf73b6776b2732e4fc551612e41b7010ba0d5f2c62ec57afc804182fd16399",
+      "atlas_sha256": "2a124b827abfaa5c50ad82b13914aeabefaba543bf68e3dfd19a2d5b78609c02",
+      "errors": [],
+      "blockers": [
+        "UNVERIFIED_UNITS",
+        "NO_PER_CHARACTER_EDITABLE_BLEND",
+        "MISSING_HURT",
+        "MISSING_INTERACT",
+        "MISSING_TURN",
+        "NO_VISUAL_APPROVAL"
+      ]
+    },
+    {
+      "id": "LEGACY_RESIDENT",
+      "category": "npc",
+      "status": "PROTOTYPE_ONLY",
+      "glb_path": "character/studio/output/resident.glb",
+      "atlas_path": "character/studio/output/resident.webp",
+      "turntable_path": "character/studio/output/resident-turntable.png",
+      "editable_blend_source_verified": false,
+      "metric_conversion_verified": false,
+      "legacy_skeleton_match": true,
+      "observed_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "missing_required_clips": [
+        "hurt",
+        "interact",
+        "turn"
+      ],
+      "mesh_count": 1,
+      "bone_count": 17,
+      "raw_mesh_bounds": {
+        "min": [
+          -0.4929,
+          -0.4214,
+          -0.074
+        ],
+        "max": [
+          0.4929,
+          0.4159,
+          3.03
+        ],
+        "z_span_authoring_units": 3.104
+      },
+      "atlas_dimensions_px": [
+        736,
+        2244
+      ],
+      "glb_bytes": 468384,
+      "atlas_bytes": 344374,
+      "glb_sha256": "86389e8e1350f555655c89335a8238f809d850631867fb164a36515fb961d136",
+      "atlas_sha256": "cfe9e2c7b54de3b0fd548ce0ce4d14c4954cf58e82dbc9b30659a30485d04152",
+      "errors": [],
+      "blockers": [
+        "UNVERIFIED_UNITS",
+        "NO_PER_CHARACTER_EDITABLE_BLEND",
+        "MISSING_HURT",
+        "MISSING_INTERACT",
+        "MISSING_TURN",
+        "NO_VISUAL_APPROVAL"
+      ]
+    },
+    {
+      "id": "LEGACY_COURIER",
+      "category": "npc",
+      "status": "PROTOTYPE_ONLY",
+      "glb_path": "character/studio/output/courier.glb",
+      "atlas_path": "character/studio/output/courier.webp",
+      "turntable_path": "character/studio/output/courier-turntable.png",
+      "editable_blend_source_verified": false,
+      "metric_conversion_verified": false,
+      "legacy_skeleton_match": true,
+      "observed_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "missing_required_clips": [
+        "hurt",
+        "interact",
+        "turn"
+      ],
+      "mesh_count": 1,
+      "bone_count": 17,
+      "raw_mesh_bounds": {
+        "min": [
+          -0.4929,
+          -0.565,
+          -0.074
+        ],
+        "max": [
+          0.4929,
+          0.3755,
+          3.03
+        ],
+        "z_span_authoring_units": 3.104
+      },
+      "atlas_dimensions_px": [
+        736,
+        2244
+      ],
+      "glb_bytes": 443388,
+      "atlas_bytes": 371296,
+      "glb_sha256": "91529c697baf749783392eb83b82ae30e889ef5c765b726732e98ee9d4abff15",
+      "atlas_sha256": "0ef3e4e6bf6c96b38d42a94daa233894c86b27425114fce25ae14710289e93fe",
+      "errors": [],
+      "blockers": [
+        "UNVERIFIED_UNITS",
+        "NO_PER_CHARACTER_EDITABLE_BLEND",
+        "MISSING_HURT",
+        "MISSING_INTERACT",
+        "MISSING_TURN",
+        "NO_VISUAL_APPROVAL"
+      ]
+    },
+    {
+      "id": "LEGACY_WALKER",
+      "category": "npc",
+      "status": "PROTOTYPE_ONLY",
+      "glb_path": "character/studio/output/walker.glb",
+      "atlas_path": "character/studio/output/walker.webp",
+      "turntable_path": "character/studio/output/walker-turntable.png",
+      "editable_blend_source_verified": false,
+      "metric_conversion_verified": false,
+      "legacy_skeleton_match": true,
+      "observed_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "missing_required_clips": [
+        "hurt",
+        "interact",
+        "turn"
+      ],
+      "mesh_count": 1,
+      "bone_count": 17,
+      "raw_mesh_bounds": {
+        "min": [
+          -0.4929,
+          -0.4214,
+          -0.074
+        ],
+        "max": [
+          0.4929,
+          0.3967,
+          2.995
+        ],
+        "z_span_authoring_units": 3.069
+      },
+      "atlas_dimensions_px": [
+        736,
+        2244
+      ],
+      "glb_bytes": 427532,
+      "atlas_bytes": 341858,
+      "glb_sha256": "77f8181041330f88f52a872e29e87a286e352165d03e306a9e70a5a357a87d95",
+      "atlas_sha256": "1cfa81a52485e1ba132d43a38a256416617c425108957e52f23c7e425bfed9ee",
+      "errors": [],
+      "blockers": [
+        "UNVERIFIED_UNITS",
+        "NO_PER_CHARACTER_EDITABLE_BLEND",
+        "MISSING_HURT",
+        "MISSING_INTERACT",
+        "MISSING_TURN",
+        "NO_VISUAL_APPROVAL"
+      ]
+    },
+    {
+      "id": "LEGACY_STRETCHER",
+      "category": "npc",
+      "status": "PROTOTYPE_ONLY",
+      "glb_path": "character/studio/output/stretcher.glb",
+      "atlas_path": "character/studio/output/stretcher.webp",
+      "turntable_path": "character/studio/output/stretcher-turntable.png",
+      "editable_blend_source_verified": false,
+      "metric_conversion_verified": false,
+      "legacy_skeleton_match": true,
+      "observed_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "missing_required_clips": [
+        "hurt",
+        "interact",
+        "turn"
+      ],
+      "mesh_count": 1,
+      "bone_count": 17,
+      "raw_mesh_bounds": {
+        "min": [
+          -0.4929,
+          -0.565,
+          -0.074
+        ],
+        "max": [
+          0.4929,
+          0.3755,
+          3.03
+        ],
+        "z_span_authoring_units": 3.104
+      },
+      "atlas_dimensions_px": [
+        736,
+        2244
+      ],
+      "glb_bytes": 443392,
+      "atlas_bytes": 358066,
+      "glb_sha256": "eb2a81da98178322b2b23cc797ebfab375dad1f96d8d30180931ce64b0adae39",
+      "atlas_sha256": "7477c5616b24010f652acf57e3dfb7346fb5d5753fd9ebfa4da1f2a8c05ed6da",
+      "errors": [],
+      "blockers": [
+        "UNVERIFIED_UNITS",
+        "NO_PER_CHARACTER_EDITABLE_BLEND",
+        "MISSING_HURT",
+        "MISSING_INTERACT",
+        "MISSING_TURN",
+        "NO_VISUAL_APPROVAL"
+      ]
+    }
+  ],
+  "production_slots": [
+    {
+      "id": "PROD_GON_WHALE",
+      "category": "character",
+      "status": "PLANNED_BLOCKED_BY_M2",
+      "requirements": [
+        "source_blend",
+        "metric_scale",
+        "rig",
+        "six_clips",
+        "canon_reference",
+        "visual_qa"
+      ]
+    },
+    {
+      "id": "PROD_WHALE_NPC",
+      "category": "npc",
+      "status": "PLANNED_BLOCKED_BY_M2",
+      "requirements": [
+        "source_blend",
+        "metric_scale",
+        "rig",
+        "six_clips",
+        "visual_qa"
+      ]
+    },
+    {
+      "id": "PROD_WHALE_HOUSE",
+      "category": "building",
+      "status": "PLANNED_BLOCKED_BY_M2",
+      "requirements": [
+        "source_blend",
+        "metric_scale",
+        "single_camera",
+        "door_clearance",
+        "visual_qa"
+      ]
+    },
+    {
+      "id": "PROD_WHALE_COAST",
+      "category": "terrain",
+      "status": "PLANNED_BLOCKED_BY_M2",
+      "requirements": [
+        "editable_source",
+        "metric_grid",
+        "seam_checks",
+        "visual_qa"
+      ]
+    },
+    {
+      "id": "PROD_WHALE_PROP",
+      "category": "prop",
+      "status": "PLANNED_BLOCKED_BY_M2",
+      "requirements": [
+        "editable_source",
+        "metric_scale",
+        "ground_pivot",
+        "visual_qa"
+      ]
+    }
+  ],
+  "stage_reasons": [
+    "M2 camera/elevation and human-scale candidate await visual acceptance.",
+    "No verified mapping from old GLB authoring units to metres.",
+    "All eight old rigs lack required turn/interact/hurt clips.",
+    "No per-character editable .blend source verified for the eight studio GLBs.",
+    "No production character, NPC, building, terrain or prop approved."
+  ]
+}
