@@ -1,3 +1,5 @@
+> **当前最新：V2.0 pre4 / M2（未冻结）。** 新增 `tools/hud-occlusion.html`，可在 4 档俯角、3 种分辨率、2 种取景和 2 种 UI 状态之间检查投影物件裁切与旧鲸鱼岛 HUD 面板遮挡。`npm run test:camera` 包含 48 组新检查；`npm run test:browser:hud` 执行 Chromium 实测。未通过人工美术验收，不得进入正式资产批量生产。具体见 `docs/HUD_SAFE_ZONE_V2.md`。
+
 # Nenith Odyssey V2.0 pre3 / Camera comparison under M2
 
 **NEW:** Open [`tools/camera-matrix.html`](tools/camera-matrix.html) to compare 4 camera angles, 3 screen layouts and 2 framing choices. Machine-generated figures: [`docs/CAMERA_MATRIX_V2.md`](docs/CAMERA_MATRIX_V2.md). They expose mobile legibility risks **without approving or freezing art**. Run `npm run test:camera`; full QA: [`docs/QA_M2_PRE3.md`](docs/QA_M2_PRE3.md). For the one-ZIP GitHub workflow: [`UPLOAD_TO_GITHUB.md`](UPLOAD_TO_GITHUB.md).

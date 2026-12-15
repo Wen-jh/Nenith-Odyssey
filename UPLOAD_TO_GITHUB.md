@@ -25,6 +25,8 @@ Do not upload the ZIP as a single file to a GitHub repository page: that would s
 npm run test:preproduction
 npm run test:camera
 node tools/generate_camera_matrix.cjs --check
+node tools/generate_hud_occlusion.cjs --check
+python3 test/browser_hud_occlusion.py
 ```
 
-The current stage is M2, pending human review. No production camera or official game art is claimed to be approved.
+The current stage is M2 (V2.0 pre4), pending human review. New HUD composition preview: `tools/hud-occlusion.html`. No production camera or official game art is claimed to be approved.

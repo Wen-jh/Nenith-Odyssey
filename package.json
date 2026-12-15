@@ -1,6 +1,6 @@
 {
   "name": "gmzh-tide-isle",
-  "version": "2.0.0-pre.3",
+  "version": "2.0.0-pre.4",
   "private": true,
   "description": "HUNTER x HUNTER fan prototype: M2 preproduction Golden Scene, legacy gameplay preserved",
   "scripts": {
@@ -21,8 +21,9 @@
     "gate:M3": "python3 tools/validate_foundation.py --gate M3",
     "test:assets": "python3 tools/audit_asset_pipeline.py --check && python3 test/foundation/asset_pipeline.py",
     "test:browser:assets": "python3 test/browser_asset_readiness.py",
-    "test:camera": "node test/foundation/camera_audit.cjs && node tools/generate_camera_matrix.cjs --check",
-    "test:browser:camera": "python3 test/browser_camera_matrix.py"
+    "test:camera": "node test/foundation/camera_audit.cjs && node tools/generate_camera_matrix.cjs --check && node test/foundation/hud_occlusion.cjs && node tools/generate_hud_occlusion.cjs --check",
+    "test:browser:camera": "python3 test/browser_camera_matrix.py",
+    "test:browser:hud": "python3 test/browser_hud_occlusion.py"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100"
