@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Whale Island study, early morning. Sunward sea, worn coastal stone, weatherboard
+house and a family of three share one world grid. Paper sky, sage grass, sea-glass,
+coral, ochre, cedar and deep teal. The walking surface and every foot pivot use
+one orthographic camera; the door attaches to the front wall. Prototype only. -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6e8c7">
+<title>World Scale Atlas | GMZH Foundation v2</title>
+<style>/*GOLDEN_STYLE*/</style>
+</head><body>
+<div class="page">
+<header class="masthead"><div class="brand"><span class="brand-mark">H<span class="mark-spark">&#215;</span>H</span><span>WORLD DESIGN LAB<br><small>PREPRODUCTION / ISSUE 02</small></span></div>
+<div class="version">ART FOUNDATION&nbsp; / &nbsp;M2<br><strong>CANDIDATE, NOT FROZEN</strong></div></header>
+<div class="rule"></div>
+<div class="intro"><div><p class="eyebrow">ORTHOGRAPHIC SCALE STUDY / FIRST WORLD</p>
+<h1>Every foot belongs<br><em>to the same world.</em></h1>
+<p class="subtitle">A coastal morning to test one camera, one metre, and every doorway before the world grows.</p></div>
+<div class="intro-index"><span>01</span><span> / 06</span><small>Golden reference scene</small></div></div>
+<main class="workspace">
+<section class="scene" aria-label="Interactive camera calibration scene">
+<div class="scene-top"><span>REFERENCE DIORAMA</span><span id="trial-status">45 DEG / ELEVATION</span></div>
+<div class="canvas-scroll" id="canvas-scroll"><canvas id="golden" width="1120" height="680" aria-label="Illustrated meter-scale test with house, doorway, three people, tree, fence, crate and lamp"></canvas></div>
+<div class="scene-bottom"><span>NOT A CANONICAL WHALE ISLAND MAP</span><span>1 GRID = 1 METRE &nbsp; / &nbsp;ORTHOGRAPHIC</span></div>
+<div class="scene-ledger"><div><b>01 / SHARED CAMERA</b><p>World-space projection applies to every asset.</p></div><div><b>02 / REAL METRES</b><p>No legacy pixel-to-metre guesswork.</p></div><div><b>03 / FOOT CONTACT</b><p>Sorted by a single ground anchor.</p></div></div>
+</section>
+<aside class="inspector"><div class="panel-label">CAMERA STUDY <span>01</span></div>
+<h2>A single point of view.</h2>
+<p>Choose a candidate angle. The building, humans, tree and door move together, never with separate asset scaling.</p>
+<div class="control-label">ELEVATION / DEGREES</div>
+<div class="angle-buttons" id="angle-buttons" role="group" aria-label="Camera elevation">
+<button type="button" data-angle="35">35&deg;</button><button type="button" data-angle="45" aria-pressed="true">45&deg;</button>
+<button type="button" data-angle="55">55&deg;</button><button type="button" data-angle="60">60&deg;</button>
+</div>
+<div class="control-label">VIEW LAYERS</div>
+<label class="toggle"><input type="checkbox" id="show-grid" checked><span>1 m ground grid</span></label>
+<label class="toggle"><input type="checkbox" id="show-measures" checked><span>Door and human measures</span></label>
+<label class="toggle"><input type="checkbox" id="show-anchors"><span>Ground contact anchors</span></label>
+<div class="stat-section"><div class="panel-label">DIMENSION CHECK <span>02</span></div>
+<div class="stat"><span>Adult reference</span><strong id="adult-height">1.72 m</strong></div>
+<div class="stat"><span>Door clear height</span><strong id="door-height">2.16 m</strong></div>
+<div class="stat"><span>Door / adult</span><strong id="door-ratio">1.26x</strong></div>
+<div class="stat"><span>Adult on screen</span><strong id="screen-height">75 px</strong></div>
+<div class="stat"><span>Camera</span><strong>ortho / az 45&deg;</strong></div></div>
+<div class="review"><div class="review-title">REVIEW GATE IS CLOSED</div>
+<p>Machine checks cannot approve art quality. Compare all angles, desktop and mobile crops, anatomy and overlaps before freezing M2.</p></div>
+<button class="reset" type="button" id="reset">RESET CAMERA <span aria-hidden="true">&#8634;</span></button>
+</aside></main>
+<footer><span>GMZH / WORLD RECONSTRUCTION STUDIES</span><span>GEOMETRY-FIRST / ART SECOND / EXPANSION LAST</span></footer>
+</div>
+<script>/*FOUNDATION_GEOMETRY*/</script>
+<script>globalThis.GMZH_STANDARDS = /*FOUNDATION_STANDARDS*/null;
+globalThis.GMZH_REFERENCE_SCENE = /*FOUNDATION_SCENE*/null;
+globalThis.GMZH_REFERENCE_ASSETS = /*FOUNDATION_ASSETS*/null;</script>
+<script>/*GOLDEN_APP*/</script>
+</body></html>

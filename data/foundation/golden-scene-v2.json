@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.0.0",
+  "scene_id": "GMZH_GOLDEN_SCALE_LAB_V2",
+  "source_class": "G",
+  "location_claim": "NON_CANONICAL_SCALE_TEST_ONLY",
+  "status": "REFERENCE_GRAYBOX_NOT_PRODUCTION",
+  "ground": {
+    "width_m": 10,
+    "depth_m": 8
+  },
+  "objects": [
+    {
+      "id": "house_01",
+      "asset_id": "REF_HOUSE",
+      "x_m": -2.6,
+      "y_m": -1.8
+    },
+    {
+      "id": "door_01",
+      "asset_id": "REF_DOOR",
+      "x_m": -2.6,
+      "y_m": -0.35,
+      "attached_to": "house_01"
+    },
+    {
+      "id": "teen_01",
+      "asset_id": "REF_TEEN",
+      "x_m": -2.1,
+      "y_m": 2.65
+    },
+    {
+      "id": "adult_01",
+      "asset_id": "REF_ADULT",
+      "x_m": 0.95,
+      "y_m": 2.75
+    },
+    {
+      "id": "child_01",
+      "asset_id": "REF_CHILD",
+      "x_m": 2.9,
+      "y_m": 2.65
+    },
+    {
+      "id": "tree_01",
+      "asset_id": "REF_TREE",
+      "x_m": 3.55,
+      "y_m": -2.05
+    },
+    {
+      "id": "crate_01",
+      "asset_id": "REF_CRATE",
+      "x_m": 0.1,
+      "y_m": 0.85
+    },
+    {
+      "id": "fence_01",
+      "asset_id": "REF_FENCE",
+      "x_m": -4.5,
+      "y_m": 0.55
+    },
+    {
+      "id": "lamp_01",
+      "asset_id": "REF_LAMP",
+      "x_m": 4.6,
+      "y_m": 1.2
+    }
+  ],
+  "review_tasks": [
+    "Camera trials: inspect 35/45/55/60 degree elevations before freezing a single value",
+    "Ensure the adult fits beneath a 2.16 meter door with 1.18x minimum clearance",
+    "Verify teen, adult and child are all at the correct world-space scale",
+    "Review overlap, visible foot contacts and sorting for all camera trials",
+    "Check three supported viewport classes and touch hit targets"
+  ]
+}

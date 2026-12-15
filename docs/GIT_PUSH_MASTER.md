@@ -1,3 +1,7 @@
+# V2.0 preproduction Git hand-off (new master commit)
+
+This package keeps the history of v1.26 and adds one preproduction commit. The playable runtime is still v1.26. The new reference page is `tools/golden-scene.html`; its M2/M3 sign-offs are **not** completed. The target remote is `git@gitee.com:wen-jh/gmzh.git`. First inspect the remote with `git ls-remote origin refs/heads/master`; fast-forward only if the actual server history allows it. Never force-push based solely on this package, and never place access tokens into Git URLs or files. Previous generic instructions below refer to the older version and are retained for compatibility.
+
 # 将 V1.26 本地 master 安全推送到 Gitee
 
 目标仓库：`git@gitee.com:wen-jh/gmzh.git`，分支 `master`。

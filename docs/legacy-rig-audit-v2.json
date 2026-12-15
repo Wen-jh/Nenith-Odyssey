@@ -1,0 +1,151 @@
+{
+  "schema_version": "2.0.0",
+  "scope": "LEGACY_ONLY_NOT_PRODUCTION_APPROVAL",
+  "summary": {
+    "models": 8,
+    "structurally_valid": 8,
+    "fully_animated_for_new_target": 0
+  },
+  "limitations": [
+    "No Blender animation graph, topology quality, realistic walk cycle, scale or silhouette QA has been performed.",
+    "GLB inspection alone does not verify visual fidelity or canonical character appearance."
+  ],
+  "models": {
+    "gon": {
+      "bytes": 476224,
+      "bones": 17,
+      "skeleton_names_match_compat17": true,
+      "animation_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "missing_target_clips": [
+        "hurt",
+        "interact",
+        "turn"
+      ],
+      "mesh_count": 1,
+      "structural_pass": true
+    },
+    "killua": {
+      "bytes": 467956,
+      "bones": 17,
+      "skeleton_names_match_compat17": true,
+      "animation_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "missing_target_clips": [
+        "hurt",
+        "interact",
+        "turn"
+      ],
+      "mesh_count": 1,
+      "structural_pass": true
+    },
+    "kurapika": {
+      "bytes": 468380,
+      "bones": 17,
+      "skeleton_names_match_compat17": true,
+      "animation_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "missing_target_clips": [
+        "hurt",
+        "interact",
+        "turn"
+      ],
+      "mesh_count": 1,
+      "structural_pass": true
+    },
+    "leorio": {
+      "bytes": 478248,
+      "bones": 17,
+      "skeleton_names_match_compat17": true,
+      "animation_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "missing_target_clips": [
+        "hurt",
+        "interact",
+        "turn"
+      ],
+      "mesh_count": 1,
+      "structural_pass": true
+    },
+    "resident": {
+      "bytes": 468384,
+      "bones": 17,
+      "skeleton_names_match_compat17": true,
+      "animation_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "missing_target_clips": [
+        "hurt",
+        "interact",
+        "turn"
+      ],
+      "mesh_count": 1,
+      "structural_pass": true
+    },
+    "courier": {
+      "bytes": 443388,
+      "bones": 17,
+      "skeleton_names_match_compat17": true,
+      "animation_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "missing_target_clips": [
+        "hurt",
+        "interact",
+        "turn"
+      ],
+      "mesh_count": 1,
+      "structural_pass": true
+    },
+    "walker": {
+      "bytes": 427532,
+      "bones": 17,
+      "skeleton_names_match_compat17": true,
+      "animation_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "missing_target_clips": [
+        "hurt",
+        "interact",
+        "turn"
+      ],
+      "mesh_count": 1,
+      "structural_pass": true
+    },
+    "stretcher": {
+      "bytes": 443392,
+      "bones": 17,
+      "skeleton_names_match_compat17": true,
+      "animation_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "missing_target_clips": [
+        "hurt",
+        "interact",
+        "turn"
+      ],
+      "mesh_count": 1,
+      "structural_pass": true
+    }
+  }
+}

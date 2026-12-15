@@ -1,0 +1,7 @@
+{
+  "schema_version": "2.0.0",
+  "id": "GMZH_PRODUCTION_ASSET_REGISTRY_V2",
+  "status": "NOT_STARTED",
+  "assets": [],
+  "note": "Do not copy REF_* proxies here. Each accepted production record needs source art, exported runtime asset, dimension proof and visual QA reviewer."
+}

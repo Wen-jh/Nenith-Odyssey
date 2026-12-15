@@ -1,0 +1,16 @@
+{
+  "schema_version": "2.0.0",
+  "registry_id": "GMZH_GOLDEN_PROXY_REGISTER_V2",
+  "status": "PROXY_ONLY_NO_PRODUCTION_APPROVALS",
+  "assets": [
+    {"asset_id":"REF_HOUSE", "asset_type":"building", "source_class":"G", "scale_class":"house", "dimensions_m":[3.6,2.8,2.85], "pivot":"ground_footprint_center", "camera_profile":"GMZH_ORTHOGRAPHIC_TRIAL", "qa_status":"PROXY_ONLY", "production_source_path":null},
+    {"asset_id":"REF_DOOR", "asset_type":"building_component", "source_class":"G", "scale_class":"standard_door", "dimensions_m":[0.94,0.08,2.16], "pivot":"ground_footprint_center", "camera_profile":"GMZH_ORTHOGRAPHIC_TRIAL", "qa_status":"PROXY_ONLY", "production_source_path":null},
+    {"asset_id":"REF_TEEN", "asset_type":"character", "source_class":"G", "scale_class":"adolescent", "dimensions_m":[0.42,0.26,1.47], "pivot":"foot_contact", "camera_profile":"GMZH_ORTHOGRAPHIC_TRIAL", "qa_status":"PROXY_ONLY", "production_source_path":null},
+    {"asset_id":"REF_ADULT", "asset_type":"npc", "source_class":"G", "scale_class":"adult", "dimensions_m":[0.50,0.30,1.72], "pivot":"foot_contact", "camera_profile":"GMZH_ORTHOGRAPHIC_TRIAL", "qa_status":"PROXY_ONLY", "production_source_path":null},
+    {"asset_id":"REF_CHILD", "asset_type":"npc", "source_class":"G", "scale_class":"child", "dimensions_m":[0.40,0.24,1.18], "pivot":"foot_contact", "camera_profile":"GMZH_ORTHOGRAPHIC_TRIAL", "qa_status":"PROXY_ONLY", "production_source_path":null},
+    {"asset_id":"REF_TREE", "asset_type":"vegetation", "source_class":"G", "scale_class":"tree", "dimensions_m":[2.4,2.4,4.1], "pivot":"ground_footprint_center", "camera_profile":"GMZH_ORTHOGRAPHIC_TRIAL", "qa_status":"PROXY_ONLY", "production_source_path":null},
+    {"asset_id":"REF_CRATE", "asset_type":"prop", "source_class":"G", "scale_class":"crate", "dimensions_m":[0.75,0.7,0.65], "pivot":"ground_footprint_center", "camera_profile":"GMZH_ORTHOGRAPHIC_TRIAL", "qa_status":"PROXY_ONLY", "production_source_path":null},
+    {"asset_id":"REF_FENCE", "asset_type":"prop", "source_class":"G", "scale_class":"fence", "dimensions_m":[0.15,2.6,0.85], "pivot":"ground_footprint_center", "camera_profile":"GMZH_ORTHOGRAPHIC_TRIAL", "qa_status":"PROXY_ONLY", "production_source_path":null},
+    {"asset_id":"REF_LAMP", "asset_type":"prop", "source_class":"G", "scale_class":"lamp", "dimensions_m":[0.3,0.3,2.5], "pivot":"ground_footprint_center", "camera_profile":"GMZH_ORTHOGRAPHIC_TRIAL", "qa_status":"PROXY_ONLY", "production_source_path":null}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.0.0",
+  "milestone": "M2_ART_AND_SPACE_STANDARD",
+  "status": "PENDING_VISUAL_ACCEPTANCE",
+  "reviewer": null,
+  "approved_at_utc": null,
+  "approved_camera_profile": null,
+  "reference_screenshot_desktop": "docs/golden-scene-v2-desktop.png",
+  "reference_screenshot_mobile": "docs/golden-scene-v2-mobile.png",
+  "reference_images_reviewed": false,
+  "production_assets_accepted": false,
+  "note": "Machine checks can pass before human visual sign-off. No M2/M3 sign-off is claimed."
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.0.0",
+  "id": "GMZH_FOUNDATION_CANDIDATE_V2",
+  "status": "CANDIDATE_PENDING_VISUAL_ACCEPTANCE",
+  "purpose": "Golden reference laboratory; not a released Whale Island art profile",
+  "source_class": "G",
+  "world_units": {
+    "unit": "meter",
+    "meters_per_unit": 1,
+    "legacy_tide_wu_to_m": null,
+    "legacy_whale_wu_to_m": null,
+    "legacy_conversion_policy": "DO_NOT_INFER_FROM_PIXELS"
+  },
+  "camera": {
+    "id": "GMZH_ORTHOGRAPHIC_TRIAL",
+    "projection": "orthographic",
+    "azimuth_deg": 45,
+    "candidate_elevation_deg": 45,
+    "trial_elevations_deg": [
+      35,
+      45,
+      55,
+      60
+    ],
+    "pixels_per_meter_reference": 62,
+    "origin_normalized": [
+      0.5,
+      0.55
+    ],
+    "runtime_rotation": false,
+    "asset_camera_override_allowed": false,
+    "freeze_status": "UNFROZEN"
+  },
+  "human_classes": {
+    "adult": {
+      "standing_height_m": 1.72,
+      "head_ratio": 0.145
+    },
+    "adolescent": {
+      "standing_height_m": 1.47,
+      "head_ratio": 0.165
+    },
+    "child": {
+      "standing_height_m": 1.18,
+      "head_ratio": 0.185
+    }
+  },
+  "architecture": {
+    "standard_door_clear_height_m": 2.16,
+    "standard_door_clear_width_m": 0.94,
+    "minimum_adult_door_ratio": 1.18,
+    "minimum_walkway_width_m": 1.5
+  },
+  "rendering": {
+    "ground_anchor": "foot_contact",
+    "depth_sort": "projected_ground_y",
+    "sun_direction": "upper_left",
+    "palette": {
+      "ink": "#22464b",
+      "sky": "#f6e8c7",
+      "sea": "#74bdbc",
+      "sage": "#90b89a",
+      "sand": "#e8c88b",
+      "paper": "#fff7e9",
+      "coral": "#d86d4e",
+      "roof": "#ac6759"
+    },
+    "outline_px_at_reference": 2
+  },
+  "quality_gates": {
+    "M2_machine_checks": [
+      "single_camera",
+      "unit_system",
+      "adult_door_clearance",
+      "foot_anchors",
+      "asset_provenance",
+      "golden_scene_coverage",
+      "module_order"
+    ],
+    "M2_requires_visual_approval": true,
+    "M3_requires_production_assets": true,
+    "required_viewports": [
+      [
+        1280,
+        720
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ]
+    ]
+  },
+  "migration_policy": {
+    "legacy_area_isolated": true,
+    "preserve_save_keys": [
+      "gmzh.whale-island.v1",
+      "gmzh.tide-isle.v1"
+    ],
+    "new_regions_require_golden_gate": true
+  }
+}

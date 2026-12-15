@@ -1,3 +1,20 @@
+# HUNTER x HUNTER Game Prototype / V2.0 Foundation Preview
+
+![Golden reference stage preview](docs/golden-scene-v2-desktop.png)
+
+- Chinese persistent project charter: [docs/PROJECT_CHARTER_V2.md](docs/PROJECT_CHARTER_V2.md) (read at the beginning of every development session).
+
+**Current phase: M2 scale, camera and art production rules (NOT FROZEN).** Do not extend the official Whale Island map until the Golden Scene art standard is reviewed. V1.26 remains a working prototype; existing stories, old maps and saves are retained. This milestone deliberately changes the development pipeline before further world production.
+
+- **NEW: Open `tools/golden-scene.html`** to compare one orthographic camera at 35/45/55/60 degrees with door/human/tree/building scale, ground-grid and foot anchors. It is a **non-canon test lot**, not the finished game.
+- **Existing playable:** open `gmzh-tide-isle.html`; the bundled gameplay HTML is byte-for-byte identical to v1.26 after the safe build refactor.
+- **Rules & gate:** `docs/FOUNDATION_V2.md`, `docs/FOUNDATION_ADR_001.md`, `data/foundation/` and `tools/validate_foundation.py`.
+- **Tests:** `npm run test:preproduction`; browser: `python3 test/browser_foundation.py`. M2/M3 human acceptance is **not** passed.
+- **Character audit:** `docs/legacy-rig-audit-v2.json` - all 8 old models are prototype-only and lack some required clips.
+- **Current design change:** `CHANGELOG-2.0.0-pre.md`.
+
+---
+
 # HUNTER×HUNTER · 原作优先开放世界原型 V1.26
 
 ![米特家室内场景 · 1280×720](docs/preview-whale-home-v1.26-desktop.png)

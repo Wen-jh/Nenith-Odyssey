@@ -1,54 +1,121 @@
-"""Build the small standalone game. Legacy Blender sheets are opt-in developer assets."""
+"""Deterministic offline game build with an explicit compatibility/module manifest.
+
+V2 preproduction keeps working v1.x gameplay, but the build order no longer
+lives inside an undocumented string in Python. New production content is gated
+separately by data/foundation and may not silently join this monolithic game.
+"""
 from base64 import b64encode
-import json
-import sys
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+import json
+import os
+import sys
 
-root = Path(__file__).resolve().parent
-src = root / 'src'
-files = 'harbor-map island navigation terrain artwork actors hunters rig-sprites field-characters gon nen harbor-case deer-freight deer-case pair-exam exam north-road fog-rescue license-case trials world-systems canon-world whale-island whale-interior game effects spirits render party-ui bestiary ui'.split()
+ROOT = Path(__file__).resolve().parent
+SRC = ROOT / "src"
+MANIFEST = ROOT / "data" / "foundation" / "build-modules-v2.json"
 
-def bundle(names=files):
-    return '\n'.join((src / (name+'.js')).read_text(encoding='utf8') for name in names)
+
+def module_names():
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    groups = manifest.get("groups", [])
+    allowed_stages = {"LEGACY_SANDBOX", "INTEGRATION", "NON_PRODUCTION_REFERENCE", "LEGACY_COMPATIBILITY", "PRODUCTION_RUNTIME"}
+    if any(g.get("stage") not in allowed_stages for g in groups):
+        raise RuntimeError("Unknown runtime group stage. Classify the module before bundling.")
+    if any(g.get("stage") == "PRODUCTION_RUNTIME" for g in groups):
+        from tools.validate_foundation import gate_reasons, read
+        pending = gate_reasons("M3", read("standards-v2.json"), read("assets-v2.json"),
+                               read("acceptance-v2.json"), read("production-assets-v2.json"))
+        if pending:
+            raise RuntimeError("M3 gate blocks production runtime modules: " + "; ".join(pending))
+    names = [name for group in groups for name in group["modules"]]
+    if len(names) != len(set(names)) or not names:
+        raise RuntimeError("Build manifest has missing or duplicate modules")
+    for name in names:
+        if not name.replace("-", "").isalpha() or not (SRC / (name + ".js")).is_file():
+            raise RuntimeError("Missing or invalid runtime module: " + name)
+    return names
+
+
+def bundle(names=None):
+    names = module_names() if names is None else names
+    return "\n".join((SRC / (name + ".js")).read_text(encoding="utf-8") for name in names)
+
 
 def atlas_json(directory):
-    atlas = root / 'character' / directory
-    data = json.loads((atlas/'frames.json').read_text(encoding='utf8'))
-    data['images'] = ['data:image/webp;base64,' + b64encode((atlas/f'{index:02}.webp').read_bytes()).decode('ascii')
-                      for index in range(len(data['frames']))]
-    return json.dumps(data, separators=(',',':'))
+    atlas = ROOT / "character" / directory
+    data = json.loads((atlas / "frames.json").read_text(encoding="utf-8"))
+    data["images"] = [
+        "data:image/webp;base64," + b64encode((atlas / f"{i:02}.webp").read_bytes()).decode("ascii")
+        for i in range(len(data["frames"]))
+    ]
+    return json.dumps(data, separators=(",", ":"))
+
+
+def inject_exactly_once(haystack, marker, content):
+    occurrences = haystack.count(marker)
+    if occurrences != 1:
+        raise RuntimeError(f"Build marker {marker!r} occurred {occurrences} times (expected 1)")
+    return haystack.replace(marker, content)
+
+
+def atomic_text(target, text):
+    # Protect the last playable build from truncated output on build failure.
+    tmp_path = None
+    try:
+        with NamedTemporaryFile("w", encoding="utf-8", dir=target.parent,
+                                prefix=".gmzh-build-", suffix=".tmp", delete=False) as stream:
+            stream.write(text)
+            tmp_path = Path(stream.name)
+        # mkstemp defaults to 0600; playable offline outputs must be readable
+        # by another local user/process (and by the delivery packager).
+        os.chmod(tmp_path, 0o644)
+        os.replace(tmp_path, target)
+    finally:
+        if tmp_path and tmp_path.exists():
+            tmp_path.unlink()
+
 
 def build(legacy_atlas=False, no_rig=False):
-    # The old baked, 24-angle camera atlases made the HTML >30 MB and could
-    # stall mobile browsers during decode. Release builds have no atlas payload.
     script = bundle()
-    # Base64 frames are embedded only once per character and decoded lazily.
+    # Rendered characters are still a gameplay prototype. No new art can be
+    # promoted by adding an entry to this hardcoded legacy sheet list.
     assets = {}
     if not no_rig:
-        for name in ['gon','killua','kurapika','leorio','resident','courier','walker','stretcher']:
-            path = root / 'character' / 'studio' / 'output' / (name + '.webp')
+        for name in ("gon", "killua", "kurapika", "leorio", "resident",
+                     "courier", "walker", "stretcher"):
+            path = ROOT / "character" / "studio" / "output" / (name + ".webp")
             if not path.is_file():
-                raise SystemExit('Missing ' + str(path) + '; run python character/studio/build_studio.py')
-            assets[name] = 'data:image/webp;base64,' + b64encode(path.read_bytes()).decode('ascii')
-    script = script.replace('/*RIG_ATLASES*/null', json.dumps(assets, separators=(',', ':')))
-    world = json.loads((root/'data/world-v1.23.json').read_text(encoding='utf8'))
-    script = script.replace('/*WORLD_DATA*/null', json.dumps(world, ensure_ascii=False, separators=(',', ':')))
-    canon = json.loads((root/'data/canon-world-v1.24.json').read_text(encoding='utf8'))
-    script = script.replace('/*CANON_DATA*/null', json.dumps(canon, ensure_ascii=False, separators=(',', ':')))
-    whale = json.loads((root/'data/whale-island-v1.25.json').read_text(encoding='utf8'))
-    script = script.replace('/*WHALE_DATA*/null', json.dumps(whale, ensure_ascii=False, separators=(',', ':')))
+                raise RuntimeError("Missing legacy sheet: " + str(path))
+            assets[name] = "data:image/webp;base64," + b64encode(path.read_bytes()).decode("ascii")
+    script = inject_exactly_once(script, "/*RIG_ATLASES*/null",
+                                 json.dumps(assets, separators=(",", ":")))
+    bindings = {
+        "WORLD_DATA": "world-v1.23.json",
+        "CANON_DATA": "canon-world-v1.24.json",
+        "WHALE_DATA": "whale-island-v1.25.json",
+    }
+    for key, filename in bindings.items():
+        data = json.loads((ROOT / "data" / filename).read_text(encoding="utf-8"))
+        script = inject_exactly_once(script, f"/*{key}*/null",
+                                     json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     if legacy_atlas:
-        for marker, directory in [('GON_ATLAS','atlas'),('GON_JABS','atlas-jabs'),('GON_DODGE','atlas-dodge')]:
-            script = script.replace('/*'+marker+'*/null', atlas_json(directory))
-    html = ((src/'shell.html').read_text(encoding='utf8')
-            .replace('/*STYLE*/',(src/'style.css').read_text(encoding='utf8'))
-            .replace('/*GAME*/',script))
-    out = root / ('gmzh-tide-isle-legacy.html' if legacy_atlas else 'gmzh-tide-isle.html')
-    out.write_text(html,encoding='utf8')
+        for marker, directory in (("GON_ATLAS", "atlas"), ("GON_JABS", "atlas-jabs"),
+                                  ("GON_DODGE", "atlas-dodge")):
+            script = inject_exactly_once(script, f"/*{marker}*/null", atlas_json(directory))
+    html = (SRC / "shell.html").read_text(encoding="utf-8")
+    html = inject_exactly_once(html, "/*STYLE*/", (SRC / "style.css").read_text(encoding="utf-8"))
+    html = inject_exactly_once(html, "/*GAME*/", script)
+    out = ROOT / ("gmzh-tide-isle-legacy.html" if legacy_atlas else "gmzh-tide-isle.html")
+    atomic_text(out, html)
     return out
 
-if __name__=='__main__':
-    unknown=set(sys.argv[1:])-{'--legacy-atlas', '--no-rig'}
+
+if __name__ == "__main__":
+    unknown = set(sys.argv[1:]) - {"--legacy-atlas", "--no-rig"}
     if unknown:
-        raise SystemExit('Usage: python3 build.py [--legacy-atlas] [--no-rig]')
-    print(build('--legacy-atlas' in sys.argv, '--no-rig' in sys.argv))
+        raise SystemExit("Usage: python3 build.py [--legacy-atlas] [--no-rig]")
+    print(build("--legacy-atlas" in sys.argv, "--no-rig" in sys.argv))
+    if "--legacy-atlas" not in sys.argv:
+        from tools.build_golden_scene import produce
+        produce()

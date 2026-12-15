@@ -68,7 +68,9 @@ def check():
         require(c['rig_bones']==17,'rig reference mismatch '+c['id'])
         require(c['qa_status']!='PASS','do not declare untested character rig production-ready')
     require(art['status']=='PROPOSED_PENDING_GOLDEN_SCENE','art projection improperly frozen without golden scene')
-    require('world-systems' in (ROOT/'build.py').read_text(),'missing runtime module build integration')
+    build_manifest=load('data/foundation/build-modules-v2.json')
+    built_modules=[n for group in build_manifest['groups'] for n in group['modules']]
+    require('world-systems' in built_modules,'missing runtime module build integration')
     require('/*WORLD_DATA*/null' in (ROOT/'src/world-systems.js').read_text(),'missing build data marker')
     # Canon-first gate: unknown official geography stays unknown, and
     # legacy Tide Isle data may not be disguised as a canonical world region.
@@ -114,16 +116,16 @@ def check():
     require(room['canonical_status']=='G' and room['layout_status']=='GAMEPLAY_INFILL_NOT_CANON_FLOORPLAN','indoor layout must not be mislabeled official')
     require(len(room['interactables'])>=5 and len(room['optional_notes'])==3,'interior exploration checklist missing')
     require({i['note'] for i in room['interactables'] if 'note' in i}==set(room['optional_notes']),'interior notes mismatch')
-    require('whale-interior' in (ROOT/'build.py').read_text(),'indoor runtime missing from build')
+    require('whale-interior' in built_modules,'indoor runtime missing from build')
     require([q['stage'] for q in whale['quest']]==list(range(5)),'Whale Island quest gates not sequential')
     require([q['target'] for q in whale['quest']]==['mito','master_pond','mito','dock_worker','ship'],'Whale Island quest targets inconsistent')
     require(canon['chapters'][0]['play_status']=='PLAYABLE_CANON_ADAPTED_SLICE','Whale Island playable chapter status missing')
     require(len(canon.get('playable_scenes',[]))==1 and canon['playable_scenes'][0]['location_id']=='whale_island','scene registry must list only real playable official location')
-    require('whale-island' in (ROOT/'build.py').read_text(),'Whale Island module missing from build')
+    require('whale-island' in built_modules,'Whale Island module missing from build')
     require('/*WHALE_DATA*/null' in (ROOT/'src/whale-island.js').read_text(),'Whale Island data injection missing')
     for source in canon['source_register']:
         require(source['url'].startswith('https://'),'non-HTTPS source '+source['id'])
-    require('canon-world' in (ROOT/'build.py').read_text(),'canon world JS module missing from build')
+    require('canon-world' in built_modules,'canon world JS module missing from build')
     require('/*CANON_DATA*/null' in (ROOT/'src/canon-world.js').read_text(),'canon data injection missing')
     require((ROOT/'docs/CANON_FIRST_MASTER_V1.24.md').is_file(),'new canonical design guide missing')
     if errors:
