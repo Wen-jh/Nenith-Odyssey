@@ -22,6 +22,8 @@ git log -1 --oneline
 git ls-remote origin refs/heads/master
 ```
 
+你也可以使用 `bash tools/push_gitee_master.sh`，脚本会先检测分支与远端，若有不相关历史会先创建远端备份，再要求输入 `REPLACE` 才替换 `master`。以下为手动等价步骤。
+
 如果远端 **没有** `master`：
 
 ```bash

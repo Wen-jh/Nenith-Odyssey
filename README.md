@@ -8,7 +8,7 @@
 - **旧版内容：** 潮见岛原地图、战斗、救援与调查任务仍在，从鲸鱼岛暂停菜单选择「进入旧岛沙盒」。它是非原作技术演示区，独立保存，不作为正史地理。
 - **数据/设计：** `data/whale-island-v1.25.json`、`data/canon-world-v1.24.json`、`docs/CANON_FIRST_MASTER_V1.24.md`。任务实现位于 `src/whale-island.js`，构建入口 `build.py`。
 - **自测：** `python3 tools/validate_project.py && python3 build.py && node test/whale-island.cjs && python3 test/browser_whale.py`。旧版栅格测试需安装 `@napi-rs/canvas`（`npm install`）。完整结果与限制见 `docs/QA_V1.25.md`。
-- **Git / Gitee：** 若需要将本版作为全新 `master`，阅读 `docs/GIT_PUSH_MASTER.md`。可以使用交付的 Git bundle 还原本地提交；本环境未成功连接 Gitee，因此不声称远端已推送。
+- **Git / Gitee：** 若需要将本版作为全新 `master`，阅读 `docs/GIT_PUSH_MASTER.md`，或在核对远端后运行 `bash tools/push_gitee_master.sh`。可以使用交付的 Git bundle 还原本地提交；本环境未成功连接 Gitee，因此不声称远端已推送。
 
 本项目为非官方、非商业同人技术原型。《HUNTER×HUNTER》相关名称、角色和世界观归其权利人所有；公开发行前应自行评估并获得必要授权。
 
