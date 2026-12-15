@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.join(__dirname,'..');
 const scene=JSON.parse(fs.readFileSync(path.join(root,'data/whale-island-v1.25.json'),'utf8'));
 const world=JSON.parse(fs.readFileSync(path.join(root,'data/canon-world-v1.24.json'),'utf8'));
-const source=fs.readFileSync(path.join(root,'src/whale-island.js'),'utf8').replace('/*WHALE_DATA*/null',JSON.stringify(scene));
+const source=fs.readFileSync(path.join(root,'src/whale-island.js'),'utf8').replace('/*WHALE_DATA*/null',JSON.stringify(scene))+'\n'+fs.readFileSync(path.join(root,'src/whale-interior.js'),'utf8');
 const storage=new Map([['gmzh.tide-isle.v1','EXISTING_LEGACY_SAVE']]);
 const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
 const A={menu:'',dialog:null,keys:new Set(),joy:null,route:[],target:null,drill:false,spar:false};
@@ -54,11 +54,36 @@ assert.equal(get('whale.stage'),3);assert.equal(get('whale.permission'),true);
 get('A.menu="";whale.x=937;whale.y=623;whaleInteract("ship")');
 assert.equal(A.menu,'whaleDepart');get('whaleBoard()');
 assert.equal(get('whale.stage'),4);assert.equal(get('whale.embarked'),true);
+// Optional home scene never gates the canonical departure sequence.
+get('whale.x=314;whale.y=539;whaleRoomEnter()');
+assert.equal(get('whale.interior'),'mito_home');
+assert.equal(get('whaleRoomWalkable(600,458)'),false,'cannot walk through dining table');
+assert.equal(get('whaleRoomWalkable(500,546)'),true);
+for(const item of scene.interiors.mito_home.interactables){
+ const r=get(`whaleRoomRoute({x:500,y:546},{x:${item.x},y:${item.y}})`);
+ assert(r.length>0,`home route to ${item.id}`);
+ for(const pt of r)assert(get(`whaleRoomWalkable(${pt.x},${pt.y})`),`home route obstacle ${item.id}`);
+}
+for(const [key,note] of [['satchel','satchel'],['tea','tea'],['family_photo','photo']]){
+ get(`A.menu="";whale.roomX=whaleRoomItems.${key}.x;whale.roomY=whaleRoomItems.${key}.y;whaleRoomInteract("${key}")`);
+ assert(get(`whale.homeNotes.includes("${note}")`),key);
+ get(`A.menu="";whaleRoomInteract("${key}")`);
+}
+assert.equal(get('whale.homeNotes.length'),3,'no duplicate preparation notes');
+get('A.menu="";whale.roomX=whaleRoomItems.exit.x;whale.roomY=whaleRoomItems.exit.y;whaleRoomLeave()');
+assert.equal(get('whale.interior'),null);
+assert.equal(get('whale.stage'),4,'home visits do not roll back departure');
 assert.equal(storage.get('gmzh.tide-isle.v1'),'EXISTING_LEGACY_SAVE','legacy save must remain byte-for-byte intact');
 const save=storage.get('gmzh.whale-island.v1');
 assert(save&&JSON.parse(save).stage===4);
 assert.equal(get('whaleRestore(localStorage.getItem(WHALE_SAVE)).stage'),4);
+get('whale.x=314;whale.y=539;whaleRoomEnter()');
+const roomSave=storage.get('gmzh.whale-island.v1');
+assert.equal(get('whaleRestore(localStorage.getItem(WHALE_SAVE)).interior'),'mito_home','room location should persist');
+assert.equal(get('whaleRestore(localStorage.getItem(WHALE_SAVE)).homeNotes.length'),3,'home notes should persist');
+assert.equal(get('whaleRestore(JSON.stringify({version:1,scene:"whale_island_departure_slice",interior:"mito_home",roomX:600,roomY:458})).interior'),null,'invalid room coordinate must reset');
+assert.equal(JSON.parse(roomSave).stage,4);
 // Invalid fields and malicious progress skipping cannot bypass the story order.
 assert.equal(get('whaleRestore(JSON.stringify({version:1,scene:"whale_island_departure_slice",stage:4,x:1e99,y:1e99})).stage'),1);
 get('whaleExit()');assert.equal(get('whaleActive'),false);
-console.log('PASS Whale Island: 20 directed landmark routes, 4 stage gates, timing challenge, collision, unique scene save and legacy isolation.');
+console.log('PASS Whale Island: 20 outdoor landmark routes, 5 indoor target routes, 3 optional notes, 4 stage gates, save migration and legacy isolation.');

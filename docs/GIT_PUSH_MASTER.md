@@ -1,4 +1,4 @@
-# 将 V1.25 本地 master 推送到 Gitee
+# 将 V1.26 本地 master 安全推送到 Gitee
 
 目标仓库：`git@gitee.com:wen-jh/gmzh.git`，分支 `master`。
 
@@ -12,8 +12,8 @@
 
 ```bash
 # 在包含 bundle 的目录中执行（新建独立目录）
-git clone gmzh-v1.25-master.bundle gmzh-v1.25
-cd gmzh-v1.25
+git clone gmzh-v1.26-master.bundle gmzh-v1.26
+cd gmzh-v1.26
 # bundle clone 的 origin 默认指向本地 bundle，改到指定 Gitee SSH 地址
 git remote set-url origin git@gitee.com:wen-jh/gmzh.git
 git branch --show-current  # 应输出 master
@@ -35,12 +35,12 @@ git push -u origin master
 ```bash
 git fetch origin master
 # 把远端旧 master 备份成另一个远端分支（需要推送权限）
-git push origin refs/remotes/origin/master:refs/heads/backup/master-before-v1.25
+git push origin refs/remotes/origin/master:refs/heads/backup/master-before-v1.26
 # 复核 git status / git log / 备份分支存在，然后若确需替换：
 git push --force-with-lease -u origin master
 ```
 
-注意：最后一条会替换远端主分支历史，只有在你确认备份和分支保护规则后才应执行。如果不希望替换历史，可将本地快照推到 `v1.25-canon-world` 新分支，再发起合并请求。
+注意：最后一条会替换远端主分支历史，只有在你确认备份和分支保护规则后才应执行。如果不希望替换历史，可将本地快照推到 `v1.26-whale-home` 新分支，再发起合并请求。
 
 ## B. HTTPS + 私人令牌（无 SSH 密钥时）
 
@@ -58,7 +58,7 @@ git push -u origin master
 ```bash
 git init -b master
 git add .
-git commit -m "feat: Hunter canon-first Whale Island playable chapter v1.25"
+git commit -m "feat: Whale Island home interior exploration v1.26"
 git remote add origin git@gitee.com:wen-jh/gmzh.git
 git push -u origin master
 ```

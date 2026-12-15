@@ -109,7 +109,12 @@ def check():
     require(whale['layout_status']=='GAMEPLAY_ADAPTATION_NOT_OFFICIAL_MAP','Whale Island gameplay infill not labeled')
     require(whale['save_key']=='gmzh.whale-island.v1','Whale Island save key changed')
     require(len(whale['interactables'])>=5,'Whale Island too few interactions')
-    require({o['id'] for o in whale['interactables']}=={'mito','master_pond','wind_ridge','dock_worker','ship','villager'},'Whale Island interactable contract changed')
+    require({o['id'] for o in whale['interactables']}=={'mito','master_pond','wind_ridge','dock_worker','ship','villager','home_door'},'Whale Island interactable contract changed')
+    room=whale['interiors']['mito_home']
+    require(room['canonical_status']=='G' and room['layout_status']=='GAMEPLAY_INFILL_NOT_CANON_FLOORPLAN','indoor layout must not be mislabeled official')
+    require(len(room['interactables'])>=5 and len(room['optional_notes'])==3,'interior exploration checklist missing')
+    require({i['note'] for i in room['interactables'] if 'note' in i}==set(room['optional_notes']),'interior notes mismatch')
+    require('whale-interior' in (ROOT/'build.py').read_text(),'indoor runtime missing from build')
     require([q['stage'] for q in whale['quest']]==list(range(5)),'Whale Island quest gates not sequential')
     require([q['target'] for q in whale['quest']]==['mito','master_pond','mito','dock_worker','ship'],'Whale Island quest targets inconsistent')
     require(canon['chapters'][0]['play_status']=='PLAYABLE_CANON_ADAPTED_SLICE','Whale Island playable chapter status missing')

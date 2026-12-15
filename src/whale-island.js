@@ -5,7 +5,7 @@ const WHALE_DATA=/*WHALE_DATA*/null;
 const WHALE_SAVE='gmzh.whale-island.v1';
 const whaleObjects=Object.fromEntries(WHALE_DATA.interactables.map(item=>[item.id,item]));
 let whaleActive=false,whaleCanvas=null,whaleGrid=null,whaleCamera={scale:1,left:0,top:0};
-const whaleNewGame=()=>({version:1,scene:'whale_island_departure_slice',x:348,y:584,faceX:0,faceY:1,stage:0,fishCaught:false,permission:false,windSeen:false,embarked:false,found:['home'],casts:0,elapsed:0});
+const whaleNewGame=()=>({version:1,scene:'whale_island_departure_slice',x:348,y:584,faceX:0,faceY:1,stage:0,fishCaught:false,permission:false,windSeen:false,embarked:false,found:['home'],casts:0,elapsed:0,interior:null,roomX:500,roomY:546,homeNotes:[]});
 let whale=whaleNewGame(),whalePath=[],whaleFishing=null,whaleMessage='',whaleToast=0;
 function whaleRestore(raw){
  const v=whaleNewGame();
@@ -19,6 +19,16 @@ function whaleRestore(raw){
   v.casts=Number.isInteger(d.casts)?clamp(d.casts,0,999):0;
   for(const k of ['faceX','faceY'])if(Number.isFinite(d[k]))v[k]=clamp(d[k],-1,1);
   v.found=Array.isArray(d.found)?WHALE_DATA.landmarks.filter(p=>d.found.includes(p.id)).map(p=>p.id):['home'];
+  // Additive V1.26 fields: previous V1 saves continue to restore without migration.
+  v.homeNotes=Array.isArray(d.homeNotes)?WHALE_DATA.interiors.mito_home.optional_notes.filter(k=>d.homeNotes.includes(k)):[];
+  if(d.interior==='mito_home'){
+   const x=Number.isFinite(d.roomX)?d.roomX:v.roomX,y=Number.isFinite(d.roomY)?d.roomY:v.roomY;
+   const room=WHALE_DATA.interiors.mito_home, b=room.walk_bounds, margin=10;
+   // This runs before whale-interior.js initializes its consts; validate from data directly.
+   const walk=Number.isFinite(x)&&Number.isFinite(y)&&x>=b.left+margin&&x<=b.right-margin&&y>=b.top+margin&&y<=b.bottom-margin&&
+    room.obstacles.every(o=>!(x>=o.x-margin&&x<=o.x+o.w+margin&&y>=o.y-margin&&y<=o.y+o.h+margin));
+   if(walk){v.interior='mito_home';v.roomX=x;v.roomY=y}
+  }
   if(!v.found.includes('home'))v.found.unshift('home');
   // Restore only coherent progression: a corrupt or partial save must not skip the story gate.
   if(v.stage>=2&&!v.fishCaught)v.stage=1;
@@ -33,11 +43,11 @@ function whaleSave(){
 }
 function whaleEnter(){
  if(typeof A!=='undefined'&&(A.drill||A.spar))return false;
- whaleActive=true;whalePath.length=0;whaleFishing=null;A.menu='';A.dialog=null;A.keys.clear();A.joy=null;
+ whaleActive=true;whalePath.length=0;whaleRoomPath.length=0;whaleFishing=null;A.menu='';A.dialog=null;A.keys.clear();A.joy=null;
  A.route=[];A.target=null;whaleToast=0;return true;
 }
 function whaleExit(){
- whaleSave();whaleActive=false;A.menu='';A.keys.clear();A.joy=null;whalePath.length=0;
+ whaleSave();whaleActive=false;A.menu='';A.keys.clear();A.joy=null;whalePath.length=0;whaleRoomPath.length=0;
  tell('已切换到潮见岛：非原作技术测试区',3.8);return true;
 }
 const whaleQuest=()=>WHALE_DATA.quest[Math.min(whale.stage,4)];
@@ -127,6 +137,7 @@ function whaleObjective(){return whaleObjects[whaleQuest().target]}
 function whaleInteract(id){
  const obj=whaleObjects[id];if(!obj)return false;
  if(!whaleNear(obj)){whaleSay('先靠近「'+obj.name+'」再调查。');return false}
+ if(id==='home_door')return whaleRoomEnter();
  if(id==='mito'){
   if(whale.stage===0){whale.stage=1;whaleSave();whaleDialogue('米特','想去参加猎人考试，就先向我证明你有独自面对大自然的本领。去沼泽试试吧。');}
   else if(whale.stage===1)whaleDialogue('米特','先去沼泽看看。约定不是说说而已。');
@@ -163,17 +174,19 @@ function whaleInteract(id){
 }
 function whaleDialogue(title,body){A.menu='whaleTalk';A.dialog={title,body};whalePath.length=0;sound('menu')}
 function whaleInteractClosest(){
+ if(whaleInHome())return whaleRoomInteractClosest();
  const objs=WHALE_DATA.interactables.filter(o=>whaleDst(whale,o)<o.reach+8);
  objs.sort((a,b)=>whaleDst(whale,a)-whaleDst(whale,b));
  if(objs.length)return whaleInteract(objs[0].id);
  whaleSay('这附近没有可以调查的人或物。');return false;
 }
 function whaleBoard(){
- if(whale.stage<3||!whaleNear(whaleObjects.ship)){whaleSay('请先完成出发准备，走到船边。');A.menu='';return false}
+ if(whaleInHome()||whale.stage<3||!whaleNear(whaleObjects.ship)){whaleSay('请先完成出发准备，走到船边。');A.menu='';return false}
  whale.stage=4;whale.embarked=true;whaleSave();A.menu='whaleComplete';sound('card');return true;
 }
 function whaleTick(dt){
  if(A.menu)return;
+ if(whaleInHome()){whaleRoomTick(dt);return}
  whale.elapsed+=dt;whaleToast=Math.max(0,whaleToast-dt);
  if(whaleFishing&&whaleFishing.time>whaleFishing.biteAt+whaleFishing.open){whaleFishing=null;whaleSay('鱼漂平静了，错过了收线时机。可以再抛一次。')}
  if(whaleFishing)whaleFishing.time+=dt;
@@ -213,6 +226,7 @@ function whaleKey(k){
   if(k==='y'){A.menu='canonWorld';return true}
   return true;
  }
+ if(whaleInHome())return whaleRoomKey(k);
  if(k==='escape'||k==='h'){A.menu='whalePause';return true}
  if(k==='m'){A.menu='whaleMap';return true}
  if(k==='i'){A.menu='whaleJournal';return true}
@@ -225,6 +239,7 @@ function whaleKey(k){
  return false;
 }
 function whalePointer(x,y,id,type){
+ if(whaleInHome())return whaleRoomPointer(x,y,id,type);
  if(A.menu)return;
  if((type==='touch'||compact)&&x<VW*.40&&y>VH*.60){
   const fixed=Math.hypot(x-65,y-(VH-79))<57;
@@ -324,6 +339,11 @@ function whaleSceneCanvas(){
   g.strokeStyle='#6b483d';g.lineWidth=3;g.beginPath();g.moveTo(x-w*.55,y-h*.17);g.lineTo(x+w*.55,y-h*.17);g.stroke();
   // Porch step, window shutters, planter boxes and warm flower accents.
   R(b.door_x-24,b.door_y-2,48,5,'#a7835e');R(b.door_x-21,b.door_y+3,42,4,'#ccae7d');
+  if(b.id==='mito_home'){
+   // Door mat visually communicates the indoor transition, without placing a fake building marker.
+   R(b.door_x-26,b.door_y+8,52,14,'#a78461');
+   for(let u=0;u<5;u++)R(b.door_x-22+u*10,b.door_y+10,3,10,'#d9bd8b');
+  }
   for(let u=-1;u<=1;u+=2){
    const wx=x+u*w*.32;
    R(wx-16,y-h*.07-1,4,28,'#65947a');R(wx+12,y-h*.07-1,4,28,'#65947a');
@@ -444,6 +464,7 @@ function whaleActor(x,y,kind,t){
  c.restore();
 }
 function whalePaint(){
+ if(whaleInHome())return whaleRoomPaint();
  c.fillStyle='#287f8a';c.fillRect(0,0,VW,VH);
  // Fill tall screens instead of letterboxing the whole island into a small band.
  const scale=clamp(Math.max(VW/900,VH/700),.78,1.58),width=1024,height=760;
@@ -511,6 +532,7 @@ function whaleMinimap(x,y,r){
  hit('whaleMapHud','鲸鱼岛地图 M',x-r,y-r,r*2,r*2,()=>{A.menu='whaleMap'},true);
 }
 function whaleHUD(){
+ if(whaleInHome())return whaleRoomHUD();
  const small=VW<780||VH<500,veryNarrow=VW<500,shortScreen=VH<470;
  const x=small?10:22,y=small?10:20,avatar=small?20:29;
  const statusW=small?veryNarrow?194:205:225,statusH=small?51:65;
@@ -614,7 +636,7 @@ function whaleModal(){
   multiline(whaleQuest().objective,x+18,y+123,w-36,14,22);
   label('已发现：'+whale.found.length+'/'+WHALE_DATA.landmarks.length+'　已抛竿：'+whale.casts+' 次',x+18,y+194,12,cream,'left');
   label('沼泽之主：'+(whale.fishCaught?'已钓到':'尚未完成')+'　米特许可：'+(whale.permission?'已取得':'未取得'),x+18,y+225,12,muted,'left');
-  label('世界定位：原作事件 / 游戏场景布局为补全',x+18,y+253,11,muted,'left');
+  label('家中出发记事：'+whale.homeNotes.length+'/'+WHALE_DATA.interiors.mito_home.optional_notes.length+'　室内布局为游戏化补全',x+18,y+253,11,muted,'left');
   textButton('whaleJournalTrack','追踪当前目标',x+18,y+h-59,w-36,39,()=>{close();const o=whaleObjective();whaleTravel(o.x,o.y)},true,13);
  }else if(m==='whalePause'){
   multiline('当前为首张原作篇章可玩场景。潮见岛旧版本仍完整保留，但属于非原作技术测试区。独立存档不会覆盖旧岛进度。',x+18,y+88,w-36,14,23);

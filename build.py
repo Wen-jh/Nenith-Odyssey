@@ -6,7 +6,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent
 src = root / 'src'
-files = 'harbor-map island navigation terrain artwork actors hunters rig-sprites field-characters gon nen harbor-case deer-freight deer-case pair-exam exam north-road fog-rescue license-case trials world-systems canon-world whale-island game effects spirits render party-ui bestiary ui'.split()
+files = 'harbor-map island navigation terrain artwork actors hunters rig-sprites field-characters gon nen harbor-case deer-freight deer-case pair-exam exam north-road fog-rescue license-case trials world-systems canon-world whale-island whale-interior game effects spirits render party-ui bestiary ui'.split()
 
 def bundle(names=files):
     return '\n'.join((src / (name+'.js')).read_text(encoding='utf8') for name in names)

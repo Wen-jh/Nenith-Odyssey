@@ -1,3 +1,18 @@
+# HUNTER×HUNTER · 原作优先开放世界原型 V1.26
+
+![米特家室内场景 · 1280×720](docs/preview-whale-home-v1.26-desktop.png)
+
+**本轮新增：鲸鱼岛「米特家」可进入室内场景与出发记事。** 在室外靠近米特家木门按 `E` 进入，沿房间木地板移动，查看旅行背包、餐桌热茶、旧相框（3 项可选记录）和面海的窗户，再从门口回到村庄。**主线不变**：米特的出发约定 → 沼泽之主 → 取得许可 → 港口登船。室内布局为明确标记的游戏化补充，非原作官方户型。
+
+- **离线运行**：打开 `gmzh-tide-isle.html`；需要长期存档，建议固定在相同来源地址使用本地服务器 `python3 -m http.server 8000`。
+- **室内操作**：`WASD` / 方向键 / 触控摇杆；点地寻路；`E` 查看；`T` 追踪门口；`I` 手记；`Y` 原作航图；`H` 暂停。房间内不开放念能力。
+- **测试**：`python3 tools/validate_project.py && python3 build.py && node test/whale-island.cjs && python3 test/browser_whale_home.py`；完整浏览器回归另见 `CHANGELOG-1.26.md`。
+- **新模块**：`src/whale-interior.js`，室内物件和碰撞数据位于 `data/whale-island-v1.25.json` 的 `interiors.mito_home`；存档键仍是 `gmzh.whale-island.v1`，旧数据可以直接恢复。
+- **Git/Gitee**：本地完成版本提交后，按 `docs/GIT_PUSH_MASTER.md` 检查远端分支。远端网络如不可用，不视为已推送。
+- **美术验收**：`docs/WHALE_HOME_ART_RULES_V1.26.md`；本版是首个室内**黄金参考候选场景**，投影标准尚未冻结。
+
+---
+
 # HUNTER×HUNTER · 原作优先开放世界原型 V1.25
 
 **可玩内容：鲸鱼岛出发篇。** 默认进入鲸鱼岛：与米特对话 → 沿林间小路前往沼泽 → 在咬钩窗口按 `F` 钓到沼泽之主 → 回家取得许可 → 港口登船完成本章。本章包含独立的寻路、地图、环境和存档；**尚未制作海上旅程或猎人考试正式地图**。

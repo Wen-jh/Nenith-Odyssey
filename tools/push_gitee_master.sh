@@ -39,7 +39,7 @@ if git merge-base --is-ancestor "$remote_sha" master; then
   exit 0
 fi
 
-backup="backup/master-before-v1.25-$(date -u +%Y%m%d%H%M%S)"
+backup="backup/master-before-v1.26-$(date -u +%Y%m%d%H%M%S)"
 echo 'Remote master has different history. Creating a remote backup first:'
 echo "  $backup -> $remote_sha"
 git push origin "$remote_sha:refs/heads/$backup"
