@@ -1,0 +1,1022 @@
+{
+  "schema_version": "2.0.0",
+  "status": "M2_CONTACT_IK_TRIAL_NOT_APPROVED",
+  "art_acceptance": false,
+  "camera_frozen": false,
+  "m3_assets_approved": 0,
+  "method": "world-planted soles + analytic 2-bone IK, shared pelvis and root cycle delta",
+  "caveat": "nonlooping GLB root translation requires cycle delta extraction; UI/game unchanged",
+  "previous_legacy_warning_instances": 24,
+  "new_warning_instances": 0,
+  "floor_contact_adjustment_legacy_units": 0.025,
+  "characters": [
+    {
+      "stem": "courier",
+      "source_metric_sha256": "8be72ebc0a9e766ef592d9c727f8403af72cc646278af0cd26ed42284438e1c8",
+      "output_sha256": "7ab7437a020c0625e161d9115ff049cc6a0bd294ae344d5ba22646d0de722930",
+      "output_path": "character/contact_trials/courier-contact-experimental.glb",
+      "clips": {
+        "walk_contact": {
+          "duration_s": 0.82,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.48,
+          "stride_candidate_m": 0.265964,
+          "root_delta_discontinuous_without_extraction": true,
+          "maximum_hip_to_ankle_legacy_units": 0.96617,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.188391,
+          "new_max_foot_slide_m": 0.024555,
+          "slide_reduction_percent": 86.97,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.82,
+            "samples": 52,
+            "lowest_mesh_z_m": 0.000455,
+            "max_mesh_z_m": 1.681704,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.0005,
+            "grounded_foot_slide_m": {
+              "L": 0.024545,
+              "R": 0.024555
+            },
+            "contact_sample_count": {
+              "L": 36,
+              "R": 39
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000455,
+                0.100236
+              ],
+              "R": [
+                0.000455,
+                0.100236
+              ]
+            },
+            "warnings": []
+          }
+        },
+        "run_contact": {
+          "duration_s": 0.63,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.64,
+          "stride_candidate_m": 0.354619,
+          "root_delta_discontinuous_without_extraction": true,
+          "maximum_hip_to_ankle_legacy_units": 0.988781,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.221625,
+          "new_max_foot_slide_m": 0.03274,
+          "slide_reduction_percent": 85.23,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.63,
+            "samples": 51,
+            "lowest_mesh_z_m": 0.000405,
+            "max_mesh_z_m": 1.681704,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.0005,
+            "grounded_foot_slide_m": {
+              "L": 0.032726,
+              "R": 0.03274
+            },
+            "contact_sample_count": {
+              "L": 36,
+              "R": 38
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000405,
+                0.133482
+              ],
+              "R": [
+                0.000405,
+                0.133482
+              ]
+            },
+            "warnings": []
+          }
+        },
+        "turn_contact": {
+          "duration_s": 0.95,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.0,
+          "stride_candidate_m": 0.0,
+          "root_delta_discontinuous_without_extraction": false,
+          "maximum_hip_to_ankle_legacy_units": 0.941946,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.075567,
+          "new_max_foot_slide_m": 8.3e-05,
+          "slide_reduction_percent": 99.89,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.95,
+            "samples": 57,
+            "lowest_mesh_z_m": 0.000484,
+            "max_mesh_z_m": 1.672802,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.0005,
+            "grounded_foot_slide_m": {
+              "L": 8.3e-05,
+              "R": 8.1e-05
+            },
+            "contact_sample_count": {
+              "L": 57,
+              "R": 57
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000484,
+                0.0005
+              ],
+              "R": [
+                0.000484,
+                0.0005
+              ]
+            },
+            "warnings": []
+          }
+        }
+      },
+      "m3_approved": false
+    },
+    {
+      "stem": "gon",
+      "source_metric_sha256": "68c5edc99a0ce9008d116495f79a0d0c0ab67ec079272db4745286c3cc0afe5d",
+      "output_sha256": "b38b32b7dc16c989aa2c871f695e49d96e70337080884ce27656891eca33c319",
+      "output_path": "character/contact_trials/gon-contact-experimental.glb",
+      "clips": {
+        "walk_contact": {
+          "duration_s": 0.82,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.48,
+          "stride_candidate_m": 0.221845,
+          "root_delta_discontinuous_without_extraction": true,
+          "maximum_hip_to_ankle_legacy_units": 0.96617,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.15714,
+          "new_max_foot_slide_m": 0.034672,
+          "slide_reduction_percent": 77.94,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.82,
+            "samples": 52,
+            "lowest_mesh_z_m": 0.000379,
+            "max_mesh_z_m": 1.438175,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.000417,
+            "grounded_foot_slide_m": {
+              "L": 0.034663,
+              "R": 0.034672
+            },
+            "contact_sample_count": {
+              "L": 40,
+              "R": 41
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000379,
+                0.083609
+              ],
+              "R": [
+                0.000379,
+                0.083609
+              ]
+            },
+            "warnings": []
+          }
+        },
+        "run_contact": {
+          "duration_s": 0.63,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.64,
+          "stride_candidate_m": 0.295794,
+          "root_delta_discontinuous_without_extraction": true,
+          "maximum_hip_to_ankle_legacy_units": 0.988781,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.184861,
+          "new_max_foot_slide_m": 0.027309,
+          "slide_reduction_percent": 85.23,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.63,
+            "samples": 51,
+            "lowest_mesh_z_m": 0.000338,
+            "max_mesh_z_m": 1.438175,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.000417,
+            "grounded_foot_slide_m": {
+              "L": 0.027297,
+              "R": 0.027309
+            },
+            "contact_sample_count": {
+              "L": 36,
+              "R": 38
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000338,
+                0.111339
+              ],
+              "R": [
+                0.000338,
+                0.111339
+              ]
+            },
+            "warnings": []
+          }
+        },
+        "turn_contact": {
+          "duration_s": 0.95,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.0,
+          "stride_candidate_m": 0.0,
+          "root_delta_discontinuous_without_extraction": false,
+          "maximum_hip_to_ankle_legacy_units": 0.941946,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.062992,
+          "new_max_foot_slide_m": 6.8e-05,
+          "slide_reduction_percent": 99.89,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.95,
+            "samples": 57,
+            "lowest_mesh_z_m": 0.000404,
+            "max_mesh_z_m": 1.428524,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.000417,
+            "grounded_foot_slide_m": {
+              "L": 6.8e-05,
+              "R": 6.7e-05
+            },
+            "contact_sample_count": {
+              "L": 57,
+              "R": 57
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000404,
+                0.000417
+              ],
+              "R": [
+                0.000404,
+                0.000417
+              ]
+            },
+            "warnings": []
+          }
+        }
+      },
+      "m3_approved": false
+    },
+    {
+      "stem": "killua",
+      "source_metric_sha256": "65a93d90c40c4cc5ce41ed252df45a5bed60a9a415d8c1e60e1815ee1e52620f",
+      "output_sha256": "2b21baaf2e4eece81e5930c4d8dfe541ab13accc943fe24e200c4a0c1da246d5",
+      "output_path": "character/contact_trials/killua-contact-experimental.glb",
+      "clips": {
+        "walk_contact": {
+          "duration_s": 0.82,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.48,
+          "stride_candidate_m": 0.229595,
+          "root_delta_discontinuous_without_extraction": true,
+          "maximum_hip_to_ankle_legacy_units": 0.96617,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.16276,
+          "new_max_foot_slide_m": 0.035883,
+          "slide_reduction_percent": 77.95,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.82,
+            "samples": 52,
+            "lowest_mesh_z_m": 0.000393,
+            "max_mesh_z_m": 1.43955,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.000431,
+            "grounded_foot_slide_m": {
+              "L": 0.035874,
+              "R": 0.035883
+            },
+            "contact_sample_count": {
+              "L": 40,
+              "R": 41
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000393,
+                0.086529
+              ],
+              "R": [
+                0.000393,
+                0.086529
+              ]
+            },
+            "warnings": []
+          }
+        },
+        "run_contact": {
+          "duration_s": 0.63,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.64,
+          "stride_candidate_m": 0.306126,
+          "root_delta_discontinuous_without_extraction": true,
+          "maximum_hip_to_ankle_legacy_units": 0.988781,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.191319,
+          "new_max_foot_slide_m": 0.028263,
+          "slide_reduction_percent": 85.23,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.63,
+            "samples": 51,
+            "lowest_mesh_z_m": 0.00035,
+            "max_mesh_z_m": 1.43955,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.000431,
+            "grounded_foot_slide_m": {
+              "L": 0.028251,
+              "R": 0.028263
+            },
+            "contact_sample_count": {
+              "L": 36,
+              "R": 38
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.00035,
+                0.115229
+              ],
+              "R": [
+                0.00035,
+                0.115229
+              ]
+            },
+            "warnings": []
+          }
+        },
+        "turn_contact": {
+          "duration_s": 0.95,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.0,
+          "stride_candidate_m": 0.0,
+          "root_delta_discontinuous_without_extraction": false,
+          "maximum_hip_to_ankle_legacy_units": 0.941946,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.065192,
+          "new_max_foot_slide_m": 7.1e-05,
+          "slide_reduction_percent": 99.89,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.95,
+            "samples": 57,
+            "lowest_mesh_z_m": 0.000418,
+            "max_mesh_z_m": 1.430827,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.000431,
+            "grounded_foot_slide_m": {
+              "L": 7.1e-05,
+              "R": 7e-05
+            },
+            "contact_sample_count": {
+              "L": 57,
+              "R": 57
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000418,
+                0.000431
+              ],
+              "R": [
+                0.000418,
+                0.000431
+              ]
+            },
+            "warnings": []
+          }
+        }
+      },
+      "m3_approved": false
+    },
+    {
+      "stem": "kurapika",
+      "source_metric_sha256": "aa25566bd39c36ce0b468d1994a923168a1202b4d8959558c82901f33d215a0f",
+      "output_sha256": "c54c297631810446171ce1000db99cdd3a52f97d14acf96f844422d3362a527a",
+      "output_path": "character/contact_trials/kurapika-contact-experimental.glb",
+      "clips": {
+        "walk_contact": {
+          "duration_s": 0.82,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.48,
+          "stride_candidate_m": 0.265919,
+          "root_delta_discontinuous_without_extraction": true,
+          "maximum_hip_to_ankle_legacy_units": 0.96617,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.188359,
+          "new_max_foot_slide_m": 0.024551,
+          "slide_reduction_percent": 86.97,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.82,
+            "samples": 52,
+            "lowest_mesh_z_m": 0.000455,
+            "max_mesh_z_m": 1.681689,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.0005,
+            "grounded_foot_slide_m": {
+              "L": 0.02454,
+              "R": 0.024551
+            },
+            "contact_sample_count": {
+              "L": 36,
+              "R": 39
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000455,
+                0.100219
+              ],
+              "R": [
+                0.000455,
+                0.100219
+              ]
+            },
+            "warnings": []
+          }
+        },
+        "run_contact": {
+          "duration_s": 0.63,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.64,
+          "stride_candidate_m": 0.354559,
+          "root_delta_discontinuous_without_extraction": true,
+          "maximum_hip_to_ankle_legacy_units": 0.988781,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.221588,
+          "new_max_foot_slide_m": 0.032735,
+          "slide_reduction_percent": 85.23,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.63,
+            "samples": 51,
+            "lowest_mesh_z_m": 0.000405,
+            "max_mesh_z_m": 1.681689,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.0005,
+            "grounded_foot_slide_m": {
+              "L": 0.032721,
+              "R": 0.032735
+            },
+            "contact_sample_count": {
+              "L": 36,
+              "R": 38
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000405,
+                0.133459
+              ],
+              "R": [
+                0.000405,
+                0.133459
+              ]
+            },
+            "warnings": []
+          }
+        },
+        "turn_contact": {
+          "duration_s": 0.95,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.0,
+          "stride_candidate_m": 0.0,
+          "root_delta_discontinuous_without_extraction": false,
+          "maximum_hip_to_ankle_legacy_units": 0.941946,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.075555,
+          "new_max_foot_slide_m": 8.3e-05,
+          "slide_reduction_percent": 99.89,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.95,
+            "samples": 57,
+            "lowest_mesh_z_m": 0.000484,
+            "max_mesh_z_m": 1.672521,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.0005,
+            "grounded_foot_slide_m": {
+              "L": 8.3e-05,
+              "R": 8.1e-05
+            },
+            "contact_sample_count": {
+              "L": 57,
+              "R": 57
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000484,
+                0.0005
+              ],
+              "R": [
+                0.000484,
+                0.0005
+              ]
+            },
+            "warnings": []
+          }
+        }
+      },
+      "m3_approved": false
+    },
+    {
+      "stem": "leorio",
+      "source_metric_sha256": "326e7cd8570b89d8093303514239084c0fdf907267f7b61c8ffbfa14b67169f7",
+      "output_sha256": "493e5ec7fe2c0f859682e47087fbf9c0133f4e261aeb66fc6d8bc35df21ebe61",
+      "output_path": "character/contact_trials/leorio-contact-experimental.glb",
+      "clips": {
+        "walk_contact": {
+          "duration_s": 0.82,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.48,
+          "stride_candidate_m": 0.268961,
+          "root_delta_discontinuous_without_extraction": true,
+          "maximum_hip_to_ankle_legacy_units": 0.96617,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.190514,
+          "new_max_foot_slide_m": 0.024832,
+          "slide_reduction_percent": 86.97,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.82,
+            "samples": 52,
+            "lowest_mesh_z_m": 0.00046,
+            "max_mesh_z_m": 1.681256,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.000505,
+            "grounded_foot_slide_m": {
+              "L": 0.024821,
+              "R": 0.024832
+            },
+            "contact_sample_count": {
+              "L": 36,
+              "R": 39
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.00046,
+                0.101366
+              ],
+              "R": [
+                0.00046,
+                0.101366
+              ]
+            },
+            "warnings": []
+          }
+        },
+        "run_contact": {
+          "duration_s": 0.63,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.64,
+          "stride_candidate_m": 0.358615,
+          "root_delta_discontinuous_without_extraction": true,
+          "maximum_hip_to_ankle_legacy_units": 0.988781,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.224122,
+          "new_max_foot_slide_m": 0.033109,
+          "slide_reduction_percent": 85.23,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.63,
+            "samples": 51,
+            "lowest_mesh_z_m": 0.000409,
+            "max_mesh_z_m": 1.681256,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.000505,
+            "grounded_foot_slide_m": {
+              "L": 0.033095,
+              "R": 0.033109
+            },
+            "contact_sample_count": {
+              "L": 36,
+              "R": 38
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000409,
+                0.134986
+              ],
+              "R": [
+                0.000409,
+                0.134986
+              ]
+            },
+            "warnings": []
+          }
+        },
+        "turn_contact": {
+          "duration_s": 0.95,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.0,
+          "stride_candidate_m": 0.0,
+          "root_delta_discontinuous_without_extraction": false,
+          "maximum_hip_to_ankle_legacy_units": 0.941946,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.076419,
+          "new_max_foot_slide_m": 8.4e-05,
+          "slide_reduction_percent": 99.89,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.95,
+            "samples": 57,
+            "lowest_mesh_z_m": 0.000489,
+            "max_mesh_z_m": 1.672042,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.000505,
+            "grounded_foot_slide_m": {
+              "L": 8.4e-05,
+              "R": 8.2e-05
+            },
+            "contact_sample_count": {
+              "L": 57,
+              "R": 57
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000489,
+                0.000505
+              ],
+              "R": [
+                0.00049,
+                0.000505
+              ]
+            },
+            "warnings": []
+          }
+        }
+      },
+      "m3_approved": false
+    },
+    {
+      "stem": "resident",
+      "source_metric_sha256": "77de4eae85d4783466d52ad322513f560beccfcbea8aed05f770699963620a63",
+      "output_sha256": "004750cd144e35d927c79a8229712a1c169bda2bacde05faef429c708c2dd724",
+      "output_path": "character/contact_trials/resident-contact-experimental.glb",
+      "clips": {
+        "walk_contact": {
+          "duration_s": 0.82,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.48,
+          "stride_candidate_m": 0.265919,
+          "root_delta_discontinuous_without_extraction": true,
+          "maximum_hip_to_ankle_legacy_units": 0.96617,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.188359,
+          "new_max_foot_slide_m": 0.024551,
+          "slide_reduction_percent": 86.97,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.82,
+            "samples": 52,
+            "lowest_mesh_z_m": 0.000455,
+            "max_mesh_z_m": 1.681689,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.0005,
+            "grounded_foot_slide_m": {
+              "L": 0.02454,
+              "R": 0.024551
+            },
+            "contact_sample_count": {
+              "L": 36,
+              "R": 39
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000455,
+                0.100219
+              ],
+              "R": [
+                0.000455,
+                0.100219
+              ]
+            },
+            "warnings": []
+          }
+        },
+        "run_contact": {
+          "duration_s": 0.63,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.64,
+          "stride_candidate_m": 0.354559,
+          "root_delta_discontinuous_without_extraction": true,
+          "maximum_hip_to_ankle_legacy_units": 0.988781,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.221588,
+          "new_max_foot_slide_m": 0.032735,
+          "slide_reduction_percent": 85.23,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.63,
+            "samples": 51,
+            "lowest_mesh_z_m": 0.000405,
+            "max_mesh_z_m": 1.681689,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.0005,
+            "grounded_foot_slide_m": {
+              "L": 0.032721,
+              "R": 0.032735
+            },
+            "contact_sample_count": {
+              "L": 36,
+              "R": 38
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000405,
+                0.133459
+              ],
+              "R": [
+                0.000405,
+                0.133459
+              ]
+            },
+            "warnings": []
+          }
+        },
+        "turn_contact": {
+          "duration_s": 0.95,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.0,
+          "stride_candidate_m": 0.0,
+          "root_delta_discontinuous_without_extraction": false,
+          "maximum_hip_to_ankle_legacy_units": 0.941946,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.075555,
+          "new_max_foot_slide_m": 8.3e-05,
+          "slide_reduction_percent": 99.89,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.95,
+            "samples": 57,
+            "lowest_mesh_z_m": 0.000484,
+            "max_mesh_z_m": 1.672521,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.0005,
+            "grounded_foot_slide_m": {
+              "L": 8.3e-05,
+              "R": 8.1e-05
+            },
+            "contact_sample_count": {
+              "L": 57,
+              "R": 57
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000484,
+                0.0005
+              ],
+              "R": [
+                0.000484,
+                0.0005
+              ]
+            },
+            "warnings": []
+          }
+        }
+      },
+      "m3_approved": false
+    },
+    {
+      "stem": "stretcher",
+      "source_metric_sha256": "8b7258fb3789a4c9b30128705faefbdf06a8cae484836c052c08a9f981ef7c92",
+      "output_sha256": "01a1ba34b7c66b08ca85ffa21f5688f557822c734c6ec253829d99d39b22791c",
+      "output_path": "character/contact_trials/stretcher-contact-experimental.glb",
+      "clips": {
+        "walk_contact": {
+          "duration_s": 0.82,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.48,
+          "stride_candidate_m": 0.265964,
+          "root_delta_discontinuous_without_extraction": true,
+          "maximum_hip_to_ankle_legacy_units": 0.96617,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.188391,
+          "new_max_foot_slide_m": 0.024555,
+          "slide_reduction_percent": 86.97,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.82,
+            "samples": 52,
+            "lowest_mesh_z_m": 0.000455,
+            "max_mesh_z_m": 1.681704,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.0005,
+            "grounded_foot_slide_m": {
+              "L": 0.024545,
+              "R": 0.024555
+            },
+            "contact_sample_count": {
+              "L": 36,
+              "R": 39
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000455,
+                0.100236
+              ],
+              "R": [
+                0.000455,
+                0.100236
+              ]
+            },
+            "warnings": []
+          }
+        },
+        "run_contact": {
+          "duration_s": 0.63,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.64,
+          "stride_candidate_m": 0.354619,
+          "root_delta_discontinuous_without_extraction": true,
+          "maximum_hip_to_ankle_legacy_units": 0.988781,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.221625,
+          "new_max_foot_slide_m": 0.03274,
+          "slide_reduction_percent": 85.23,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.63,
+            "samples": 51,
+            "lowest_mesh_z_m": 0.000405,
+            "max_mesh_z_m": 1.681704,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.0005,
+            "grounded_foot_slide_m": {
+              "L": 0.032726,
+              "R": 0.03274
+            },
+            "contact_sample_count": {
+              "L": 36,
+              "R": 38
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000405,
+                0.133482
+              ],
+              "R": [
+                0.000405,
+                0.133482
+              ]
+            },
+            "warnings": []
+          }
+        },
+        "turn_contact": {
+          "duration_s": 0.95,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.0,
+          "stride_candidate_m": 0.0,
+          "root_delta_discontinuous_without_extraction": false,
+          "maximum_hip_to_ankle_legacy_units": 0.941946,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.075567,
+          "new_max_foot_slide_m": 8.3e-05,
+          "slide_reduction_percent": 99.89,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.95,
+            "samples": 57,
+            "lowest_mesh_z_m": 0.000484,
+            "max_mesh_z_m": 1.672802,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.0005,
+            "grounded_foot_slide_m": {
+              "L": 8.3e-05,
+              "R": 8.1e-05
+            },
+            "contact_sample_count": {
+              "L": 57,
+              "R": 57
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000484,
+                0.0005
+              ],
+              "R": [
+                0.000484,
+                0.0005
+              ]
+            },
+            "warnings": []
+          }
+        }
+      },
+      "m3_approved": false
+    },
+    {
+      "stem": "walker",
+      "source_metric_sha256": "fc5b662a430444b8dcf22c039fa876222e4e3c08332e402214d693f7e74dfd93",
+      "output_sha256": "41cac818f890a3b3325c98c3cd08189b8f778594e4d7fc6231a13dcb13e89e9d",
+      "output_path": "character/contact_trials/walker-contact-experimental.glb",
+      "clips": {
+        "walk_contact": {
+          "duration_s": 0.82,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.48,
+          "stride_candidate_m": 0.268961,
+          "root_delta_discontinuous_without_extraction": true,
+          "maximum_hip_to_ankle_legacy_units": 0.96617,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.190514,
+          "new_max_foot_slide_m": 0.024832,
+          "slide_reduction_percent": 86.97,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.82,
+            "samples": 52,
+            "lowest_mesh_z_m": 0.00046,
+            "max_mesh_z_m": 1.681256,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.000505,
+            "grounded_foot_slide_m": {
+              "L": 0.024821,
+              "R": 0.024832
+            },
+            "contact_sample_count": {
+              "L": 36,
+              "R": 39
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.00046,
+                0.101366
+              ],
+              "R": [
+                0.00046,
+                0.101366
+              ]
+            },
+            "warnings": []
+          }
+        },
+        "run_contact": {
+          "duration_s": 0.63,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.64,
+          "stride_candidate_m": 0.358615,
+          "root_delta_discontinuous_without_extraction": true,
+          "maximum_hip_to_ankle_legacy_units": 0.988781,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.224122,
+          "new_max_foot_slide_m": 0.033109,
+          "slide_reduction_percent": 85.23,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.63,
+            "samples": 51,
+            "lowest_mesh_z_m": 0.000409,
+            "max_mesh_z_m": 1.681256,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.000505,
+            "grounded_foot_slide_m": {
+              "L": 0.033095,
+              "R": 0.033109
+            },
+            "contact_sample_count": {
+              "L": 36,
+              "R": 38
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000409,
+                0.134986
+              ],
+              "R": [
+                0.000409,
+                0.134986
+              ]
+            },
+            "warnings": []
+          }
+        },
+        "turn_contact": {
+          "duration_s": 0.95,
+          "authored_frames": 33,
+          "stride_legacy_units": 0.0,
+          "stride_candidate_m": 0.0,
+          "root_delta_discontinuous_without_extraction": false,
+          "maximum_hip_to_ankle_legacy_units": 0.941946,
+          "limb_lengths_unchanged": true,
+          "old_max_foot_slide_m": 0.076419,
+          "new_max_foot_slide_m": 8.4e-05,
+          "slide_reduction_percent": 99.89,
+          "new_skinned_mesh_contact_diagnostic": {
+            "duration_s": 0.95,
+            "samples": 57,
+            "lowest_mesh_z_m": 0.000489,
+            "max_mesh_z_m": 1.672042,
+            "ground_penetration_m": 0.0,
+            "max_both_feet_hover_m": 0.000505,
+            "grounded_foot_slide_m": {
+              "L": 8.4e-05,
+              "R": 8.2e-05
+            },
+            "contact_sample_count": {
+              "L": 57,
+              "R": 57
+            },
+            "foot_z_bounds_m": {
+              "L": [
+                0.000489,
+                0.000505
+              ],
+              "R": [
+                0.00049,
+                0.000505
+              ]
+            },
+            "warnings": []
+          }
+        }
+      },
+      "m3_approved": false
+    }
+  ]
+}

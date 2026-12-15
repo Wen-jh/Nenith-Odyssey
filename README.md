@@ -1,3 +1,7 @@
+# V2.0 Pre7 · 实验性双腿 IK 脚底接触动作（新增）
+
+已为 8 套米制候选 GLB 各追加行走/跑步/转身三段带真实骨骼轨道的脚底接触动作（共 24 段）；保留原始六段。相同真实蒙皮 QA 下旧版 24 个滑步风险，新实验 0 个阈值警告，但不代表经过 Blender 美术验收。新动作包含须由未来运行时提取的根运动，不得直接放进现有 2D 游戏。详情见 `docs/FOOT_CONTACT_IK_V2.md`；离线对照工具：`tools/contact-motion-review.html`。当前 M2 未冻结、M3 正式资源 0。
+
 
 ## V2.0 Pre6: fixed-scale GLB model trials and real mesh ground contacts
 
