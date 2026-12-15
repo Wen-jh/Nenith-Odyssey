@@ -16,13 +16,13 @@
 | 旧版触控控制 115（共 8 份窗口样本），角色 skin 52,096 采样 | PASS |
 | 旧版 HTML 启动、战斗对练、刷新存档、猎人切换 | PASS |
 | 小杰旧图集 3,648 帧及出招、支撑脚检查 | PASS |
-| 试炼 `trials` 单切片索引 0 | PASS，4 项 |
+| 试炼 `trials` 8 个独立批次（索引 0–7） | PASS，共 202 项；0–6 各 4 项，7 为 174 项 |
 
 测试环境：Chromium headless、Python Playwright、Node.js 22。原始 `@napi-rs/canvas` 本机未预装，Node 栅格回归使用仅供本地 QA 的 `skia-canvas` 兼容适配器（不作为仓库运行时依赖）。
 
 ## 仍未完整完成
 
-- 完整 `node test/run.cjs trials` 多进程全量试炼：本环境超时；除索引 0 外不宣称全量通过。
+- 一次性运行 `node test/run.cjs trials` 在当前 Canvas 适配环境中曾超时；**拆分索引 0–7 执行已全部通过 202 项**，不能据此宣称单命令在任意设备上都能按时完成。
 - 手机真机触控、GPU/CPU 帧率预算、弱网及低内存设备验证。
 - 原生 Blender `.blend` 角色项目导入和资产一致性人工验收。
 - 官网原作素材授权和最终统一 Golden Scene 美术审查。
@@ -36,6 +36,8 @@ python3 build.py
 node test/whale-island.cjs
 node test/canon-world.cjs
 node test/world-director.cjs
+# 旧岛试炼可拆分避免低内存多进程耗时：
+for i in 0 1 2 3 4 5 6 7; do node test/run.cjs trials "$i"; done
 python3 test/browser_whale.py
 python3 test/browser_canon.py
 python3 test/browser_world.py
