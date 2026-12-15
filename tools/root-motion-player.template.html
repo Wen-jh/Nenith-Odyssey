@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Nenith Odyssey | Root Motion Continuity Laboratory</title>
+<style>
+:root{--ink:#193f47;--sand:#f3e7d0;--paper:#fffaf0;--soft:#dfd0b8;--accent:#bf6f4b;--teal:#477c75;--muted:#707468}
+*{box-sizing:border-box}body{background:var(--sand);color:var(--ink);margin:0;font:14px/1.5 system-ui,-apple-system,Arial,sans-serif}
+header{padding:26px max(20px,calc((100vw - 1180px)/2));background:var(--paper);border-bottom:1px solid var(--soft)}
+.eyebrow{font-size:11px;letter-spacing:.20em;font-weight:800;color:var(--accent)}
+h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,54px);letter-spacing:-.045em;line-height:1.07;margin:10px 0}
+.subtitle{max-width:830px;color:var(--muted);margin:7px 0 0;line-height:1.7}
+hr{border:0;border-top:1px solid var(--soft);margin:18px 0}
+main{max-width:1200px;margin:18px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:16px}
+.stage,.panel{background:var(--paper);border:1px solid var(--soft);border-radius:14px;padding:15px;overflow:hidden}
+.stagehead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.08em;margin:0 0 12px}
+.stage{align-self:start}canvas{width:100%;height:auto;border-radius:10px;border:1px solid #e1d1b7;display:block;aspect-ratio:auto}
+.mini{color:var(--muted);font-size:12px;line-height:1.65;margin:12px 0 0}
+.panel h2{margin:0 0 12px;text-transform:uppercase;letter-spacing:.11em;font-size:12px}
+label{font-weight:750;font-size:12px;display:block;margin-top:12px;margin-bottom:5px}
+select,input[type=range]{width:100%}select{border:1px solid var(--soft);border-radius:7px;background:white;color:var(--ink);padding:9px}
+.controls{display:flex;gap:8px;margin:17px 0 10px}button{border:1px solid var(--ink);background:var(--ink);color:white;border-radius:8px;cursor:pointer;font-weight:750;padding:10px 14px;flex:1}button.secondary{background:transparent;color:var(--ink)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.value{font-size:11px;float:right;font-variant-numeric:tabular-nums;color:var(--accent)}
+.readout{display:grid;grid-template-columns:1fr auto;gap:9px;padding:10px 0;border-top:1px solid #e3d8c8;font-size:12px}.readout strong{font-variant-numeric:tabular-nums}
+.warn{padding:11px;background:#f4e2cf;border-left:3px solid var(--accent);border-radius:4px;font-size:11px;line-height:1.6;margin-top:12px}
+footer{max-width:1200px;margin:0 auto;padding:0 18px 24px;font-size:11px;color:var(--muted)}
+@media(max-width:850px){main{display:flex;flex-direction:column}.panel{order:2}header{padding:21px 18px}h1{font-size:35px}.controls{max-width:420px}}
+@media(max-width:450px){main{padding:0 10px;margin:10px auto}.stage,.panel{padding:10px}.stagehead{font-size:10px;letter-spacing:.03em}canvas{border-radius:6px}.subtitle{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="eyebrow">NENITH ODYSSEY &nbsp; / &nbsp; MOTION ATLAS 008 &nbsp; / &nbsp; PREPRODUCTION</div>
+<h1>Walk forward.<br/>Never jump back.</h1>
+<p class="subtitle">An isolated experiment in continuous root-motion extraction, built from actual GLB channels and real CPU-skinned mesh frames. Every completed stride moves the entity once; the animation Root stays local. The walk/run/contact trials are <strong>not approved game assets.</strong></p></header>
+<main><section class="stage"><div class="stagehead"><span>WHALE ISLAND / TEST LIGHTHOUSE SHORE / GOLDEN LAB</span><span>METRIC CANDIDATE · NOT CANON MAP</span></div>
+<canvas id="world" width="980" height="452" role="img" aria-label="Experimental character travels continuously along the shoreline without teleporting at animation loop boundaries"></canvas>
+<p class="mini">The scenery is a diagnostic backdrop, not a finalized Whale Island map. Character frames are rendered from the actual GLB skin and bone poses for Gon and Killua; the trajectory comes from separately sampled true Root translation tracks for all eight experimental rigs. Pose frames are baked for this viewer only, not a runtime 3D model.</p>
+</section><aside class="panel"><h2>Root-motion laboratory</h2>
+<label for="actor">Skinned mesh preview</label><select id="actor"><option value="gon">GON · prototype</option><option value="killua">KILLUA · prototype</option></select>
+<label for="clip">GLB motion track</label><select id="clip"><option value="walk_contact">WALK · planted foot</option><option value="run_contact">RUN · planted foot</option><option value="turn_contact">TURN · in place</option></select>
+<label for="speed">Playback speed <span id="speedValue" class="value">1.00x</span></label><input id="speed" type="range" min="0.25" max="2" step="0.25" value="1"/>
+<div class="controls"><button id="toggle" type="button">Pause</button><button id="restart" type="button" class="secondary">Restart</button></div>
+<label for="scrub">Seek across 12 complete animation cycles <span id="scrubValue" class="value">0.00</span></label><input id="scrub" type="range" min="0" max="12" step="0.01" value="0"/>
+<div class="readout"><span>Continuous world travel</span><strong id="worldPosition">0.000 m</strong></div>
+<div class="readout"><span>Completed cycles</span><strong id="loops">0</strong></div>
+<div class="readout"><span>Current pose phase</span><strong id="phase">0.0%</strong></div>
+<div class="readout"><span>Extracted stride per cycle</span><strong id="stride">0.000 m</strong></div>
+<div class="readout"><span>Entity-cycle base</span><strong id="entityBase">0.000 m</strong></div>
+<div class="readout"><span>Pose-local root travel</span><strong id="localMotion">0.000 m</strong></div>
+<div class="warn">M2 EXPERIMENT ONLY. GLB animation drives a local Root; a parent entity accumulates complete-cycle displacement once. No M3 asset approval, no runtime gameplay integration, and no Blender artist sign-off.</div>
+</aside></main>
+<footer>NENITH ODYSSEY / PRE8 ENGINEERING NOTE &nbsp; · &nbsp; Twelve-cycle scrub and speed control test long-running precision and boundary continuity. Respect reduced-motion preferences. No existing playable game, save key, original GLB, or legacy WebP atlas is changed.</footer>
+<script>
+/*__ROOT_MOTION_ENGINE__*/
+const REPORT = __TRACK_DATA_JSON__;
+const SPRITE = '__ATLAS_BASE64__';
+(function() {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const canvas = $('world'), ctx = canvas.getContext('2d');
+  const compact = window.innerWidth < 520;
+  canvas.width = compact ? 620 : 980;
+  const atlas = new Image();atlas.src = 'data:image/png;base64,' + SPRITE;
+  const preview = REPORT.visualPreviewActors;
+  const clipNames = ['walk_contact','run_contact','turn_contact'];
+  const actorLookup = Object.fromEntries(REPORT.actors.map(a=>[a.stem,a]));
+  const {RootMotionPlayer} = window.NenithRootMotion;
+  let actor = 'gon', clip = 'walk_contact', player = new RootMotionPlayer(actorLookup.gon.clips[clip]);
+  let running = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lastFrame = null;
+  let userSeeking = false;
+  const scale = 142;
+  function groundX(worldMeters, cameraMeters) {return 235 + (worldMeters - cameraMeters) * scale;}
+  function scene() {
+    const s = player.getState(), worldX = s.worldMeters[1], W = canvas.width;
+    const camera = Math.max(0, worldX - 2.9);
+    const x = m => groundX(m,camera);
+    ctx.clearRect(0,0,W,452);
+    const sky = ctx.createLinearGradient(0,0,0,300);
+    sky.addColorStop(0,'#f8e8c7');sky.addColorStop(1,'#efddbb');
+    ctx.fillStyle=sky;ctx.fillRect(0,0,W,452);
+    ctx.fillStyle='#efb77a';ctx.beginPath();ctx.arc(W*.8 - camera*9,79,34,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#e4d5b6';ctx.beginPath();ctx.moveTo(0,245);ctx.bezierCurveTo(170,202,260,235,365,204);ctx.bezierCurveTo(W*.53,172,W*.78,242,W,204);ctx.lineTo(W,305);ctx.lineTo(0,305);ctx.fill();
+    ctx.fillStyle='#7da39c';ctx.fillRect(0,253,W,79);
+    for(let i=0;i<24;i++){const wave=(i*83-camera*10)%1100;ctx.strokeStyle='rgba(251,242,216,.50)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(wave,267+(i%5)*11);ctx.lineTo(wave+34,267+(i%5)*11);ctx.stroke();}
+    // Landmark, shoreline steps and tiny fishing craft are stationary.
+    function house(pos){const xx=x(pos);ctx.fillStyle='#f2d1a0';ctx.fillRect(xx-27,209,50,46);ctx.fillStyle='#c27857';ctx.beginPath();ctx.moveTo(xx-36,209);ctx.lineTo(xx-3,183);ctx.lineTo(xx+32,209);ctx.fill();ctx.fillStyle='#416967';ctx.fillRect(xx-5,229,14,26);}
+    house(-.8);if(!compact)house(8.1);
+    const lx=x(compact ? 2.35 : 6.5);ctx.fillStyle='#f6e9d0';ctx.fillRect(lx,142,28,111);ctx.fillStyle='#b46750';ctx.fillRect(lx-5,138,38,12);ctx.fillStyle='#365961';ctx.fillRect(lx+8,166,12,24);
+    ctx.strokeStyle='#e9d6ae';ctx.lineWidth=1.5;for(let b=0;b<4;b++){const bx=x(b*3.3+2.0);ctx.beginPath();ctx.arc(bx,250,2,0,Math.PI*2);ctx.stroke();}
+    ctx.fillStyle='#d8bc91';ctx.beginPath();ctx.moveTo(0,332);ctx.lineTo(980,323);ctx.lineTo(W,452);ctx.lineTo(0,452);ctx.fill();
+    ctx.fillStyle='#e9d0a8';ctx.fillRect(0,355,W,96);
+    ctx.strokeStyle='#b89972';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,365);ctx.lineTo(W,365);ctx.stroke();
+    for(let i=-2;i<24;i++){const m=i;const gx=x(m);if(gx<-30||gx>W+30)continue;ctx.strokeStyle='#c1a57d';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(gx,357);ctx.lineTo(gx,373);ctx.stroke();ctx.fillStyle='#776f58';ctx.font='12px sans-serif';ctx.fillText(m+' m',gx+5,390);}
+    // Character shadow stays on the physical surface line.
+    const heroX=x(worldX);ctx.fillStyle='rgba(41,75,70,.20)';ctx.beginPath();ctx.ellipse(heroX,358,38,9,0,0,Math.PI*2);ctx.fill();
+    if(atlas.complete&&atlas.naturalWidth){const cell=REPORT.spriteCell,frames=REPORT.spriteFramesPerClip;
+      const ai=preview.indexOf(actor),ci=clipNames.indexOf(clip);
+      const frame=Math.max(0,Math.min(frames-1,Math.floor(s.phase*frames)));
+      ctx.drawImage(atlas,frame*cell[0],(ai*3+ci)*cell[1],cell[0],cell[1],heroX-cell[0]*.5,358-(cell[1]-19),cell[0],cell[1]);
+    }
+    ctx.fillStyle='rgba(25,63,71,.85)';ctx.font='bold 12px system-ui';ctx.fillText(actor.toUpperCase()+' / '+clip.replace('_contact','').toUpperCase(),16,28);
+    ctx.fillStyle='rgba(25,63,71,.75)';ctx.font='12px system-ui';ctx.fillText('Entity world Y: '+worldX.toFixed(3)+'m | cycle '+s.completedCycles,16,48);
+    $('worldPosition').textContent=worldX.toFixed(3)+' m';
+    $('loops').textContent=s.completedCycles;
+    $('phase').textContent=(s.phase*100).toFixed(1)+'%';
+    $('stride').textContent=s.perCycleMeters[1].toFixed(3)+' m';
+    $('entityBase').textContent=s.cycleBaseMeters[1].toFixed(3)+' m';
+    $('localMotion').textContent=s.localMotionMeters[1].toFixed(3)+' m';
+    if(!userSeeking){$('scrub').value=Math.min(12,s.elapsedSeconds/player.track.durationSeconds).toFixed(2);$('scrubValue').textContent=Number($('scrub').value).toFixed(2);}
+    $('toggle').textContent=running?'Pause':'Play';
+  }
+  function tick(t){if(lastFrame===null)lastFrame=t;
+    if(running)player.advance(Math.max(0,Math.min((t-lastFrame)/1000,.10)));
+    lastFrame=t;scene();requestAnimationFrame(tick);
+  }
+  $('toggle').addEventListener('click',()=>{running=!running;lastFrame=null;scene();});
+  $('restart').addEventListener('click',()=>{player=new RootMotionPlayer(actorLookup[actor].clips[clip]);player.setSpeed(Number($('speed').value));lastFrame=null;scene();});
+  $('speed').addEventListener('input',()=>{player.setSpeed(Number($('speed').value));$('speedValue').textContent=player.speed.toFixed(2)+'x';scene();});
+  $('actor').addEventListener('change',()=>{const world=player.getState().worldMeters;actor=$('actor').value;player=new RootMotionPlayer(actorLookup[actor].clips[clip],world);player.setSpeed(Number($('speed').value));lastFrame=null;scene();});
+  $('clip').addEventListener('change',()=>{clip=$('clip').value;player.switchTrack(actorLookup[actor].clips[clip]);lastFrame=null;scene();});
+  $('scrub').addEventListener('input',()=>{userSeeking=true;running=false;player.seek(Number($('scrub').value)*player.track.durationSeconds);$('scrubValue').textContent=Number($('scrub').value).toFixed(2);scene();userSeeking=false;});
+  atlas.onload=scene;
+  window.__rootMotionDemo={
+    get:()=>({...player.getState(),actor,clip,running,imageWidth:atlas.naturalWidth,imageHeight:atlas.naturalHeight}),
+    seekCycles:n=>{running=false;player.seek(n*player.track.durationSeconds);scene();return player.getState();},
+    pause:()=>{running=false;scene();},
+    play:()=>{running=true;lastFrame=null;scene();},
+    setActor:n=>{$('actor').value=n;$('actor').dispatchEvent(new Event('change'));},
+    setClip:n=>{$('clip').value=n;$('clip').dispatchEvent(new Event('change'));},
+    setSpeed:n=>{$('speed').value=String(n);$('speed').dispatchEvent(new Event('input'));}
+  };
+  requestAnimationFrame(tick);
+})();
+</script></body></html>

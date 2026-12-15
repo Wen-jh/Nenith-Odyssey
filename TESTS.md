@@ -1,3 +1,7 @@
+## V2.0 pre8 root-motion playback
+
+Run `npm run test:root-motion`, `npm run test:browser:root-motion` and optional expensive `npm run test:root-motion:visual`. `npm run test:preproduction` includes the fast source-derived root-motion regression. Original game and visual gate remain unchanged.
+
 ## V2.0 pre7 / 新增测试
 
 `npm run test:contact`：8 套实验 GLB 逐字节重建、24 条新动画实际蒙皮接触、IK 骨长/世界着地点/循环接缝/不可到达目标拒绝、HTML 数据一致性。

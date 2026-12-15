@@ -1,3 +1,11 @@
+## Latest: V2.0 pre8 - the experimental Root translation loop is now continuous
+
+- [x] A separate Root-motion player consumes the actual `Root.translation` LINEAR tracks of eight GLB rigs, three clips each (24 real-source clips), accumulating each completed cycle exactly once. Deterministic `seek`, pause/speed and world-preserving clip switching tested.
+- [x] Fully offline live player for Gon and Killua with real CPU-skinned sprite poses and 12-cycle scrub; desktop/phone browsers tested. Not integrated into V1.26 gameplay.
+- [x] Clip extraction manifest, independent tests and CI checks. Existing games/saves and source art remain unchanged.
+- [ ] **M2 remains unfrozen, 0 M3 accepted assets.** Blender IK/knees/costume quality, human camera approval and hardware profiling remain outstanding.
+- [ ] Next: validate footroll and skin deformation in native Blender; adapt root-motion world vector for actor heading/collisions without touching prototype saves; approve a small golden standard before M3 production.
+
 ## 最新进度：V2.0 Pre7 · 支撑脚 IK 动作实验
 
 - [x] 8 套米制候选 GLB 各追加 walk_contact/run_contact/turn_contact，共 24 条真实新动画；最初 6 条保持原样。

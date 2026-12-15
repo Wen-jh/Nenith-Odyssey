@@ -1,8 +1,8 @@
 {
   "name": "gmzh-tide-isle",
-  "version": "2.0.0-pre.7",
+  "version": "2.0.0-pre.8",
   "private": true,
-  "description": "HUNTER x HUNTER M2: reversible contact-root + two-bone IK motion trials, real skinned-foot validation; game runtime unchanged",
+  "description": "HUNTER x HUNTER M2: isolated GLB-root cycle-safe playback, skinned sprite preview and quantitative animation QA; game remains unchanged",
   "scripts": {
     "build": "python3 build.py",
     "test": "npm run test:preproduction && node test/boot.cjs && node test/run.cjs && node test/gon.cjs",
@@ -15,7 +15,7 @@
     "test:canon": "node test/canon-world.cjs",
     "build:golden": "python3 tools/build_golden_scene.py",
     "test:foundation": "python3 tools/validate_foundation.py && python3 test/foundation/validators.py && node test/foundation/projection.cjs",
-    "test:preproduction": "npm run test:foundation && npm run test:camera && npm run test:assets && npm run test:rig-trials && npm run test:metric && npm run test:contact && python3 tools/validate_project.py && python3 build.py && python3 tools/audit_legacy_rigs.py && node test/canon-world.cjs && node test/whale-island.cjs && node test/world-director.cjs",
+    "test:preproduction": "npm run test:foundation && npm run test:camera && npm run test:assets && npm run test:rig-trials && npm run test:metric && npm run test:contact && npm run test:root-motion && python3 tools/validate_project.py && python3 build.py && python3 tools/audit_legacy_rigs.py && node test/canon-world.cjs && node test/whale-island.cjs && node test/world-director.cjs",
     "test:browser:foundation": "python3 test/browser_foundation.py",
     "gate:M2": "python3 tools/validate_foundation.py --gate M2",
     "gate:M3": "python3 tools/validate_foundation.py --gate M3",
@@ -31,7 +31,10 @@
     "test:metric:visual": "python3 tools/build_metric_review.py --check",
     "test:contact": "python3 tools/build_contact_motion_trials.py --check && python3 test/foundation/contact_motion_trials.py && python3 tools/validate_contact_motion_review.py",
     "test:browser:contact": "python3 test/browser_contact_motion_review.py",
-    "test:contact:visual": "python3 tools/build_contact_motion_review.py --check"
+    "test:contact:visual": "python3 tools/build_contact_motion_review.py --check",
+    "test:root-motion": "python3 tools/build_root_motion_player.py --check && python3 test/foundation/root_motion_glb.py && node test/foundation/root_motion_player.cjs",
+    "test:browser:root-motion": "python3 test/browser_root_motion_player.py",
+    "test:root-motion:visual": "python3 tools/build_root_motion_player.py --visual-check"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100"
