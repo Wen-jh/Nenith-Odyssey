@@ -29,4 +29,6 @@ node tools/generate_hud_occlusion.cjs --check
 python3 test/browser_hud_occlusion.py
 ```
 
-The current stage is M2 (V2.0 pre4), pending human review. New HUD composition preview: `tools/hud-occlusion.html`. No production camera or official game art is claimed to be approved.
+The current stage is M2 (V2.0 pre5), pending human review. New HUD composition preview: `tools/hud-occlusion.html`. No production camera or official game art is claimed to be approved.
+
+V2.0 pre5 includes `character/rig_trials/` prototypes, generator, viewer and tests. The original playable game is unchanged; these trials are NOT production assets.

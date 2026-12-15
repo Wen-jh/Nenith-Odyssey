@@ -17,3 +17,6 @@ captures/
 .DS_Store
 .vscode/
 .idea/
+
+# Editable Blender workfiles generated locally from M2 rig trials
+character/rig_trials/working/

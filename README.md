@@ -1,3 +1,7 @@
+## V2.0 pre5 · M2 rig animation feasibility (2026-12-15)
+
+8 character rigs now have **separate M2 trial GLBs** with real `turn/interact/hurt` skeletal animation channels (six clips total per trial). The original GLBs/WebP and game remain unchanged; these are **unapproved rig experiments**, not final characters. Open `tools/rig-motion-lab.html` and inspect `docs/rig-motion-mesh-contact-sheet-v2.png`; run `npm run test:rig-trials` and `npm run test:browser:rigs`. Details: `docs/RIG_MOTION_TRIAL_V2.md`. M2 camera/scale sign-off remains pending; M3 approved models: 0.
+
 > **当前最新：V2.0 pre4 / M2（未冻结）。** 新增 `tools/hud-occlusion.html`，可在 4 档俯角、3 种分辨率、2 种取景和 2 种 UI 状态之间检查投影物件裁切与旧鲸鱼岛 HUD 面板遮挡。`npm run test:camera` 包含 48 组新检查；`npm run test:browser:hud` 执行 Chromium 实测。未通过人工美术验收，不得进入正式资产批量生产。具体见 `docs/HUD_SAFE_ZONE_V2.md`。
 
 # Nenith Odyssey V2.0 pre3 / Camera comparison under M2
