@@ -1,0 +1,571 @@
+{
+  "schema_version": "1.25.0",
+  "data_contract": "CANON_FIRST",
+  "original_work": "HUNTER×HUNTER",
+  "project": "非官方同人技术原型",
+  "priority_order": [
+    "漫画明确事件",
+    "官方动画已公开信息",
+    "有依据的官方衍生设定",
+    "标注的游戏补完",
+    "明确隔离的原创扩展"
+  ],
+  "setting_policy": {
+    "canon_is_source_of_truth": true,
+    "unverified_coordinates_must_be_null": true,
+    "do_not_rewrite_major_events": true,
+    "do_not_place_fan_island_on_canon_map": true,
+    "time_model": "STORY_ARC_PHASE_NO_FAKE_CALENDAR_YEAR",
+    "player_mode_plan": [
+      "原作主线重温",
+      "原作世界旁观猎人",
+      "非原作技术测试区"
+    ],
+    "timeline_conflicts": "按章分区锁定 NPC 位置、声望、协会人员与剧情事件；不同时段不允许同时出现。"
+  },
+  "chapters": [
+    {
+      "id": "departure",
+      "title": "鲸鱼岛 · 出发",
+      "short": "从鲸鱼岛认识猎人职业，完成离岛与启程的首段体验。",
+      "primary_location_ids": [
+        "whale_island"
+      ],
+      "source_ids": [
+        "ntv_intro",
+        "ntv_ep1",
+        "viz_intro"
+      ],
+      "play_status": "PLAYABLE_CANON_ADAPTED_SLICE",
+      "goal": "已提供鲸鱼岛可玩序章：家园、沼泽钓鱼、许可与港口登船；海上旅程及正式考试仍待开发。",
+      "canon_rule": "以漫画与2011动画交集为准；不得把旧潮见岛冒充鲸鱼岛。 场景道路和村庄布局是游戏补全，并非原作精准地图。"
+    },
+    {
+      "id": "hunter_exam",
+      "title": "猎人考试 · 资格",
+      "short": "抵达当届考场，经历考官设计的多阶段选拔。",
+      "primary_location_ids": [
+        "exam_site"
+      ],
+      "source_ids": [
+        "ntv_terms",
+        "viz_intro"
+      ],
+      "play_status": "NOT_IMPLEMENTED",
+      "goal": "程序化考试阶段与选择后果；考场每届不同。",
+      "canon_rule": "不能将固定场景写成永远不变的唯一官方考场。"
+    },
+    {
+      "id": "zoldyck",
+      "title": "枯枯戮山 · 揍敌客",
+      "short": "家族宅邸外围、观光道路与危险边界。",
+      "primary_location_ids": [
+        "kukuroo_mountain"
+      ],
+      "source_ids": [
+        "ntv_terms",
+        "viz_arcs"
+      ],
+      "play_status": "NOT_IMPLEMENTED",
+      "goal": "区域通行限制、危险等级和守卫反应。",
+      "canon_rule": "不允许自由无代价进入揍敌客宅邸。"
+    },
+    {
+      "id": "heavens_arena",
+      "title": "天空竞技场 · 修炼",
+      "short": "通过赛事、念基础训练和楼层挑战成长。",
+      "primary_location_ids": [
+        "heavens_arena"
+      ],
+      "source_ids": [
+        "ntv_terms",
+        "viz_arcs"
+      ],
+      "play_status": "NOT_IMPLEMENTED",
+      "goal": "合法对战、缠/绝/练/发学习、条件型技能。",
+      "canon_rule": "念不是开局即可任意使用的通用魔法。"
+    },
+    {
+      "id": "yorknew",
+      "title": "友克鑫市 · 暗流",
+      "short": "城市调查、拍卖信息与危险势力间的博弈。",
+      "primary_location_ids": [
+        "yorknew_city",
+        "meteor_city"
+      ],
+      "source_ids": [
+        "viz_arcs"
+      ],
+      "play_status": "NOT_IMPLEMENTED",
+      "goal": "情报、伪装、阵营关系与多路径调查。",
+      "canon_rule": "原创小任务不得改写旅团与酷拉皮卡的原作重大事件。"
+    },
+    {
+      "id": "greed_island",
+      "title": "贪婪之岛 · 规则",
+      "short": "遵循游戏本身的进入条件、卡片与通关规则。",
+      "primary_location_ids": [
+        "greed_island"
+      ],
+      "source_ids": [
+        "viz_arcs"
+      ],
+      "play_status": "NOT_IMPLEMENTED",
+      "goal": "卡片系统与规则驱动的探索，不做普通大陆地形复制。",
+      "canon_rule": "它不是人人可直接坐船到达的普通旅游岛屿。"
+    },
+    {
+      "id": "chimera_ant",
+      "title": "NGL · 嵌合蚁事件",
+      "short": "在严格剧情阶段内体验生态调查与危机升级。",
+      "primary_location_ids": [
+        "ngl",
+        "east_gorteau"
+      ],
+      "source_ids": [
+        "viz_arcs",
+        "viz_chimera"
+      ],
+      "play_status": "NOT_IMPLEMENTED",
+      "goal": "调查与护送优先，重大事件由原作时间线约束。",
+      "canon_rule": "不将嵌合蚁设为新手区随机怪。"
+    },
+    {
+      "id": "election",
+      "title": "猎人协会 · 选举",
+      "short": "协会制度、执照权限及重大事件后的组织变化。",
+      "primary_location_ids": [],
+      "source_ids": [
+        "viz_arcs",
+        "ntv_terms"
+      ],
+      "play_status": "NOT_IMPLEMENTED",
+      "goal": "职业专精、委托等级与协会声望。",
+      "canon_rule": "不同时间线的协会职务与人物位置不可混用。"
+    },
+    {
+      "id": "succession",
+      "title": "黑鲸号 · 王位继承战",
+      "short": "远期篇章：卡金王位继承与远洋航行。",
+      "primary_location_ids": [
+        "black_whale",
+        "dark_continent"
+      ],
+      "source_ids": [
+        "viz_dark",
+        "viz_arcs",
+        "meoogo_world"
+      ],
+      "play_status": "REFERENCE_ONLY_LATE_ARC",
+      "goal": "只建立原作资料库，暂不制作黑暗大陆可玩地图。",
+      "canon_rule": "黑暗大陆尚未完整展示的地区、坐标和生物不得伪称官设。"
+    }
+  ],
+  "locations": [
+    {
+      "id": "whale_island",
+      "name": "鲸鱼岛",
+      "location_kind": "island",
+      "world_layer": "human_world",
+      "canonical_status": "C",
+      "provenance_level": "PRIMARY",
+      "world_coordinates": null,
+      "world_coordinates_status": "NOT_ESTABLISHED",
+      "scene_status": "PLAYABLE_CANON_ADAPTED",
+      "arc_ids": [
+        "departure"
+      ],
+      "source_ids": [
+        "ntv_intro",
+        "ntv_ep1",
+        "viz_intro"
+      ],
+      "description": "小杰的成长故乡，出发成为猎人的起点。",
+      "travel_constraint": "普通民居与港口须符合原作描述，未展示部分标游戏补全。",
+      "development_note": "鲸鱼岛序章已可探索：与米特交谈、钓沼泽之主、取得离岛许可、港口确认出航。游戏化布局，非官方地图。",
+      "layout_fidelity": "GAMEPLAY_ADAPTATION_NOT_OFFICIAL_MAP",
+      "scene_id": "whale_island_departure_slice"
+    },
+    {
+      "id": "exam_site",
+      "name": "猎人考试会场",
+      "location_kind": "variable_site",
+      "world_layer": "human_world",
+      "canonical_status": "C",
+      "provenance_level": "PRIMARY",
+      "world_coordinates": null,
+      "world_coordinates_status": "NOT_ESTABLISHED",
+      "scene_status": "NOT_IMPLEMENTED",
+      "arc_ids": [
+        "hunter_exam"
+      ],
+      "source_ids": [
+        "ntv_terms",
+        "viz_intro"
+      ],
+      "description": "猎人考试每年举办，考点与试题因届次而异。",
+      "travel_constraint": "不得硬编码成唯一、永久固定的官方地址。",
+      "development_note": "仅收录原作可核对信息；未制作可探索地图。"
+    },
+    {
+      "id": "kukuroo_mountain",
+      "name": "枯枯戮山",
+      "location_kind": "mountain",
+      "world_layer": "human_world",
+      "canonical_status": "C",
+      "provenance_level": "PRIMARY",
+      "world_coordinates": null,
+      "world_coordinates_status": "NOT_ESTABLISHED",
+      "scene_status": "NOT_IMPLEMENTED",
+      "arc_ids": [
+        "zoldyck"
+      ],
+      "source_ids": [
+        "ntv_terms",
+        "viz_arcs"
+      ],
+      "description": "揍敌客家族所在的山地与宅邸外围。",
+      "travel_constraint": "宅邸内部不可无条件进入。",
+      "development_note": "仅收录原作可核对信息；未制作可探索地图。"
+    },
+    {
+      "id": "heavens_arena",
+      "name": "天空竞技场",
+      "location_kind": "arena",
+      "world_layer": "human_world",
+      "canonical_status": "C",
+      "provenance_level": "PRIMARY",
+      "world_coordinates": null,
+      "world_coordinates_status": "NOT_ESTABLISHED",
+      "scene_status": "NOT_IMPLEMENTED",
+      "arc_ids": [
+        "heavens_arena"
+      ],
+      "source_ids": [
+        "ntv_terms",
+        "viz_arcs"
+      ],
+      "description": "层层递进的赛事竞技场，也是念能力修炼相关篇章的主要舞台。",
+      "travel_constraint": "楼层晋级和200层规则应在玩法中体现。",
+      "development_note": "仅收录原作可核对信息；未制作可探索地图。"
+    },
+    {
+      "id": "yorknew_city",
+      "name": "友克鑫市",
+      "location_kind": "city",
+      "world_layer": "human_world",
+      "canonical_status": "C",
+      "provenance_level": "PRIMARY",
+      "world_coordinates": null,
+      "world_coordinates_status": "NOT_ESTABLISHED",
+      "scene_status": "NOT_IMPLEMENTED",
+      "arc_ids": [
+        "yorknew"
+      ],
+      "source_ids": [
+        "viz_arcs"
+      ],
+      "description": "拍卖与地下势力活动相关的大城市。",
+      "travel_constraint": "原作事件与角色行动必须按时间线锁定。",
+      "development_note": "仅收录原作可核对信息；未制作可探索地图。"
+    },
+    {
+      "id": "meteor_city",
+      "name": "流星街",
+      "location_kind": "settlement",
+      "world_layer": "human_world",
+      "canonical_status": "C",
+      "provenance_level": "PRIMARY",
+      "world_coordinates": null,
+      "world_coordinates_status": "NOT_ESTABLISHED",
+      "scene_status": "NOT_IMPLEMENTED",
+      "arc_ids": [
+        "yorknew"
+      ],
+      "source_ids": [
+        "viz_arcs"
+      ],
+      "description": "与幻影旅团背景相关的特殊地区，原作未详尽描绘。",
+      "travel_constraint": "作为资料点，未建立可行走完整地形。",
+      "development_note": "仅收录原作可核对信息；未制作可探索地图。"
+    },
+    {
+      "id": "greed_island",
+      "name": "贪婪之岛",
+      "location_kind": "special_game_world",
+      "world_layer": "special_rules",
+      "canonical_status": "C",
+      "provenance_level": "PRIMARY",
+      "world_coordinates": null,
+      "world_coordinates_status": "NOT_ESTABLISHED",
+      "scene_status": "NOT_IMPLEMENTED",
+      "arc_ids": [
+        "greed_island"
+      ],
+      "source_ids": [
+        "viz_arcs"
+      ],
+      "description": "以特殊游戏规则运作的念能力游戏舞台。",
+      "travel_constraint": "必须经游戏机制进入；不得表现成公共航线岛屿。",
+      "development_note": "仅收录原作可核对信息；未制作可探索地图。"
+    },
+    {
+      "id": "ngl",
+      "name": "NGL 自治国",
+      "location_kind": "state",
+      "world_layer": "human_world",
+      "canonical_status": "C",
+      "provenance_level": "PRIMARY",
+      "world_coordinates": null,
+      "world_coordinates_status": "NOT_ESTABLISHED",
+      "scene_status": "NOT_IMPLEMENTED",
+      "arc_ids": [
+        "chimera_ant"
+      ],
+      "source_ids": [
+        "viz_arcs",
+        "viz_chimera"
+      ],
+      "description": "与嵌合蚁篇生物调查和危机有关的区域。",
+      "travel_constraint": "初期入境与器物限制不能当作普通现代都市处理。",
+      "development_note": "仅收录原作可核对信息；未制作可探索地图。"
+    },
+    {
+      "id": "east_gorteau",
+      "name": "东果陀共和国",
+      "location_kind": "state",
+      "world_layer": "human_world",
+      "canonical_status": "C",
+      "provenance_level": "PRIMARY",
+      "world_coordinates": null,
+      "world_coordinates_status": "NOT_ESTABLISHED",
+      "scene_status": "NOT_IMPLEMENTED",
+      "arc_ids": [
+        "chimera_ant"
+      ],
+      "source_ids": [
+        "viz_arcs"
+      ],
+      "description": "嵌合蚁篇后期危机涉及的地区。",
+      "travel_constraint": "危机期前后世界状态不同。",
+      "development_note": "仅收录原作可核对信息；未制作可探索地图。"
+    },
+    {
+      "id": "black_whale",
+      "name": "黑鲸号",
+      "location_kind": "vessel",
+      "world_layer": "voyage",
+      "canonical_status": "C",
+      "provenance_level": "PRIMARY",
+      "world_coordinates": null,
+      "world_coordinates_status": "NOT_ESTABLISHED",
+      "scene_status": "NOT_IMPLEMENTED",
+      "arc_ids": [
+        "succession"
+      ],
+      "source_ids": [
+        "viz_dark",
+        "viz_official"
+      ],
+      "description": "与卡金继承战、远洋航行相关的大型船只。",
+      "travel_constraint": "是航行载具，不是可任意放置在大陆上的固定城市。",
+      "development_note": "仅收录原作可核对信息；未制作可探索地图。"
+    },
+    {
+      "id": "dark_continent",
+      "name": "黑暗大陆",
+      "location_kind": "unknown_world",
+      "world_layer": "unknown",
+      "canonical_status": "C",
+      "provenance_level": "PRIMARY",
+      "world_coordinates": null,
+      "world_coordinates_status": "NOT_ESTABLISHED",
+      "scene_status": "NOT_IMPLEMENTED",
+      "arc_ids": [
+        "succession"
+      ],
+      "source_ids": [
+        "viz_dark",
+        "meoogo_world"
+      ],
+      "description": "人类已知世界之外的危险未知领域。",
+      "travel_constraint": "地图未知区必须保持未知；不生成自称官方的可玩全图。",
+      "development_note": "仅收录原作可核对信息；未制作可探索地图。"
+    }
+  ],
+  "source_register": [
+    {
+      "id": "viz_official",
+      "publisher": "VIZ Media",
+      "kind": "RIGHTSHOLDER_EDITION",
+      "title": "Hunter x Hunter series",
+      "url": "https://www.viz.com/hunter-x-hunter",
+      "authority": "PRIMARY"
+    },
+    {
+      "id": "viz_intro",
+      "publisher": "VIZ Media",
+      "kind": "OFFICIAL_ARC_OVERVIEW",
+      "title": "Welcome to Hunter x Hunter",
+      "url": "https://www.viz.com/blog/posts/welcome-to-hunter-x-hunter",
+      "authority": "PRIMARY"
+    },
+    {
+      "id": "viz_arcs",
+      "publisher": "VIZ Media",
+      "kind": "OFFICIAL_ARC_GUIDE",
+      "title": "Welcome to Hunter x Hunter!",
+      "url": "https://www.viz.com/blog/posts/welcome-to-hunter-x-hunter",
+      "authority": "PRIMARY"
+    },
+    {
+      "id": "viz_chimera",
+      "publisher": "VIZ Media",
+      "kind": "OFFICIAL_ARC_GUIDE",
+      "title": "Chimera Ants Arc",
+      "url": "https://www.viz.com/blog/posts/chimera-ants-arc-2130",
+      "authority": "PRIMARY"
+    },
+    {
+      "id": "ntv_intro",
+      "publisher": "日本电视台",
+      "kind": "OFFICIAL_ANIME_INTRO",
+      "title": "HUNTER×HUNTER (2011)",
+      "url": "https://www.ntv.co.jp/english/pc/2011/08/hunter-x-hunter.html",
+      "authority": "PRIMARY"
+    },
+    {
+      "id": "ntv_ep1",
+      "publisher": "日本电视台",
+      "kind": "OFFICIAL_ANIME_EPISODE",
+      "title": "第1话 · 出发",
+      "url": "https://www.ntv.co.jp/hunterhunter/story/001.html",
+      "authority": "PRIMARY"
+    },
+    {
+      "id": "ntv_terms",
+      "publisher": "日本电视台",
+      "kind": "OFFICIAL_ANIME_TERMS",
+      "title": "用语解说",
+      "url": "https://www.ntv.co.jp/hunterhunter/dictionary/",
+      "authority": "PRIMARY"
+    },
+    {
+      "id": "meoogo_world",
+      "publisher": "MEOOGO",
+      "kind": "FAN_REFERENCE",
+      "title": "猎人世界概览",
+      "url": "https://meoogo.com/worldview/info/0255dc209a6b90f0",
+      "authority": "SECONDARY"
+    },
+    {
+      "id": "hunterpedia_maps",
+      "publisher": "Hunterpedia / Fandom",
+      "kind": "UNVERIFIED_INDEX",
+      "title": "Special:AllMaps",
+      "url": "https://hunterxhunter.fandom.com/zh/wiki/Special:AllMaps",
+      "authority": "REFERENCE_ONLY",
+      "note": "页面在本次环境未能打开，不把未验证坐标当成原作事实。"
+    },
+    {
+      "id": "viz_dark",
+      "publisher": "VIZ Media",
+      "kind": "OFFICIAL_VOLUME_GUIDE",
+      "title": "Hunter x Hunter Vol. 33",
+      "url": "https://www.viz.com/blog/posts/hunter-x-hunter-vol-33",
+      "authority": "PRIMARY"
+    }
+  ],
+  "canon_factions": [
+    {
+      "id": "hunter_association",
+      "name": "猎人协会",
+      "type": "C",
+      "note": "持照猎人和考试制度，不把岛内新组织冒充协会分部。"
+    },
+    {
+      "id": "phantom_troupe",
+      "name": "幻影旅团",
+      "type": "C",
+      "note": "原作行为与时间线优先，不能被任意任务重写。"
+    },
+    {
+      "id": "zoldyck_family",
+      "name": "揍敌客家族",
+      "type": "C",
+      "note": "危险等级及空间限制保持可信。"
+    },
+    {
+      "id": "kakin",
+      "name": "卡金相关势力",
+      "type": "C",
+      "note": "晚期漫画设定；只能在相应篇章解锁。"
+    }
+  ],
+  "nen_design": {
+    "base": [
+      "缠",
+      "绝",
+      "练",
+      "发"
+    ],
+    "other_techniques": [
+      "凝",
+      "圆",
+      "周",
+      "隐",
+      "坚",
+      "流",
+      "硬"
+    ],
+    "categories": [
+      "强化系",
+      "变化系",
+      "放出系",
+      "具现化系",
+      "操作系",
+      "特质系"
+    ],
+    "constraints": [
+      "天赋与训练门槛",
+      "气量及体力管理",
+      "能力限制与代价",
+      "角色差异",
+      "不能开局任意切换六系"
+    ],
+    "source_ids": [
+      "viz_arcs",
+      "ntv_terms"
+    ]
+  },
+  "existing_demo": {
+    "scene_id": "tide_isle",
+    "title": "潮见岛旧版玩法测试区",
+    "canonical_status": "F/G",
+    "world_coordinates": "LOCAL_ONLY",
+    "separate_from_canon_map": true,
+    "existing_save_key": "gmzh.tide-isle.v1",
+    "keep_existing_tasks": true,
+    "never_display_as_canon": true,
+    "entry_in_canon_chapters": false
+  },
+  "release_status": {
+    "canon_world_atlas": "IMPLEMENTED_REFERENCE_VIEW",
+    "canon_world_scenes": "NOT_IMPLEMENTED",
+    "legacy_tide_isle": "PLAYABLE_LEGACY_SANDBOX",
+    "original_expansion": "DEFERRED"
+  },
+  "copyright_note": "非官方同人原型，不表示获得商用授权；未经授权不应直接公开商业发行。",
+  "scene_registry_version": "1.25.0",
+  "playable_scenes": [
+    {
+      "scene_id": "whale_island_departure_slice",
+      "location_id": "whale_island",
+      "scene_data": "data/whale-island-v1.25.json",
+      "adapter_status": "CANON_EVENT_WITH_GAMEPLAY_INFILL",
+      "world_coordinates": null,
+      "is_complete_world": false,
+      "save_key": "gmzh.whale-island.v1"
+    }
+  ]
+}

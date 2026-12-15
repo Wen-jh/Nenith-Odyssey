@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "id": "GMZH_ART_RULES_V1",
+  "document": "潮见岛｜世界设定与强制美术规范 V1.0",
+  "status": "PROPOSED_PENDING_GOLDEN_SCENE",
+  "status_note": "世界观/美术原则可采用；相机俯角、尺寸、性能阈值须在标准场景实测后冻结，不得把本候选参数冒充已验证。",
+  "canonical_policy": {
+    "allowed_status": [
+      "C",
+      "F",
+      "G"
+    ],
+    "geography": "Tide Isle is fan-original inside the human known world; no fixed canonical world-map coordinates",
+    "source_of_truth": [
+      "原作直接信息",
+      "已核实世界背景",
+      "项目冻结设定",
+      "创作提案"
+    ]
+  },
+  "world": {
+    "width_world_units": 1440,
+    "height_world_units": 960,
+    "terrain_cache_chunk_world_units": 32,
+    "world_unit": "existing_game_world_unit",
+    "baseline_canvas_px_per_WU_at_zoom_1": 10
+  },
+  "projection": {
+    "id": "GMZH_ORTHO_60_V1",
+    "projection_type": "orthographic",
+    "elevation_degrees_candidate": 60,
+    "north_screen": "up",
+    "rotation_runtime": false,
+    "individual_asset_camera_overrides": false,
+    "default_light_direction": "screen_upper_left"
+  },
+  "body_scale": {
+    "reference_adult_visible_height_px_at_zoom1": [
+      120,
+      136
+    ],
+    "adult_npc_ratio": [
+      0.92,
+      1.08
+    ],
+    "child_npc_ratio": [
+      0.65,
+      0.8
+    ],
+    "door_clearance_min_adult_height_ratio": 1.18,
+    "visual_contact_slip_max_px_at_zoom1": 2.0
+  },
+  "grounding": {
+    "pivot": "feet_contact",
+    "sorting": "ground_contact_depth",
+    "shadow": "foot_contact_projection",
+    "required_for": [
+      "characters",
+      "npc",
+      "monsters",
+      "vehicles",
+      "movable_props"
+    ]
+  },
+  "human_rig": {
+    "id": "GMZH_BIPED_COMPAT17_V1",
+    "base_bones": [
+      "Root",
+      "Pelvis",
+      "Torso",
+      "Neck",
+      "Head",
+      "Thigh.L",
+      "Shin.L",
+      "Foot.L",
+      "Thigh.R",
+      "Shin.R",
+      "Foot.R",
+      "UpperArm.L",
+      "Forearm.L",
+      "Hand.L",
+      "UpperArm.R",
+      "Forearm.R",
+      "Hand.R"
+    ],
+    "mandatory_animation_clips": [
+      "idle",
+      "walk",
+      "run",
+      "turn",
+      "interact",
+      "hurt"
+    ],
+    "directions": 8,
+    "direction_order": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "allow_extra_bones": true
+  },
+  "palette": {
+    "outline": "#24434B",
+    "sea": "#3D8C86",
+    "sage": "#84A989",
+    "sand": "#E8C993",
+    "ivory": "#F6F0E1",
+    "coral": "#DA8365",
+    "rust": "#BA7051",
+    "night": "#4A526C"
+  },
+  "asset_manifest_required_fields": [
+    "asset_id",
+    "canonical_status",
+    "region_id",
+    "asset_type",
+    "art_profile_id",
+    "scale_class",
+    "camera_profile_id",
+    "palette_profile_id",
+    "ground_pivot",
+    "qa_status",
+    "version"
+  ],
+  "asset_types": [
+    "character",
+    "npc",
+    "monster",
+    "building",
+    "terrain",
+    "prop",
+    "ui",
+    "audio"
+  ],
+  "qa_gates": [
+    "source_classification",
+    "camera_profile",
+    "scale_bounds",
+    "ground_pivot",
+    "rig_motion_if_biped",
+    "terrain_seams",
+    "door_clearance",
+    "render_golden_scene",
+    "save_compatibility",
+    "mobile_layout"
+  ],
+  "notes": [
+    "A manifest-only validator can catch structured violations, not image silhouette or visual perspective defects.",
+    "P0 numeric targets become locked only after Golden Scene acceptance."
+  ]
+}

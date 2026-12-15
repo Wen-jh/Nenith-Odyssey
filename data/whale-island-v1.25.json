@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.25.0",
+  "scene_id": "whale_island_departure_slice",
+  "name": "鲸鱼岛 · 出发篇",
+  "canon_location_id": "whale_island",
+  "layout_status": "GAMEPLAY_ADAPTATION_NOT_OFFICIAL_MAP",
+  "canonical_status": "C_WITH_DECLARED_GAMEPLAY_INFILL",
+  "narrative_sources": ["crunchyroll_2011_ep1", "apple_2011_ep1"],
+  "design_disclaimer": "原作地点和出发事件有依据；场景道路、房屋位置、村民与小游戏是可玩化补全，并非官方精准地图。",
+  "playable_scope": "从米特家到沼泽之主、返家得到许可、港口出发；不宣称海上考试或猎人考试已实装。",
+  "dimension": {"width": 1024, "height": 760, "unit": "SCENE_PIXEL", "official_world_position": null},
+  "reference_camera": {"projection": "ORTHOGRAPHIC_2D", "world_down_is_screen_down": true, "pixel_per_scene_unit": 1, "character_height": 77, "adult_npc_height": 80, "character_atlas_draw_height": 93, "door_clearance_height": 91, "status": "VERTICAL_SLICE_VALIDATED_NOT_FINAL_GOLDEN_SCENE"},
+  "coastline": [[70,476],[85,358],[127,265],[206,166],[320,113],[435,119],[568,81],[695,113],[838,149],[931,221],[962,333],[950,474],[912,578],[862,659],[764,690],[664,694],[542,728],[394,701],[249,708],[127,643]],
+  "swamp": {"x": 672, "y": 306, "rx": 91, "ry": 66},
+  "piers": [{"x": 828,"y": 593,"w": 171,"h": 58}],
+  "buildings": [
+    {"id":"mito_home","x":277,"y":474,"w":183,"h":107,"style":"cottage","door_x":317,"door_y":519,"canonical_status":"G"},
+    {"id":"fisher_store","x":483,"y":474,"w":103,"h":75,"style":"shed","door_x":493,"door_y":497,"canonical_status":"G"},
+    {"id":"hill_hut","x":396,"y":305,"w":84,"h":72,"style":"hut","door_x":411,"door_y":331,"canonical_status":"G"}
+  ],
+  "paths": [
+    [[321,569],[416,536],[476,522],[567,538],[694,573],[822,598],[934,621]],
+    [[453,525],[468,457],[526,403],[579,359],[589,326]],
+    [[475,463],[485,362],[512,279],[523,205]],
+    [[460,449],[411,385],[404,340]]
+  ],
+  "interactables": [
+    {"id":"mito","name":"米特","x":328,"y":544,"reach":59,"canonical_status":"C","role":"guardian","action":"TALK"},
+    {"id":"master_pond","name":"沼泽之主 · 钓点","x":581,"y":340,"reach":53,"canonical_status":"C","role":"fishing","action":"FISH"},
+    {"id":"wind_ridge","name":"观风岭","x":520,"y":209,"reach":56,"canonical_status":"G","role":"observation","action":"OBSERVE"},
+    {"id":"dock_worker","name":"码头水手","x":796,"y":579,"reach":58,"canonical_status":"G","role":"travel","action":"TALK"},
+    {"id":"ship","name":"离岛航船","x":937,"y":623,"reach":64,"canonical_status":"G","role":"departure","action":"BOARD"},
+    {"id":"villager","name":"村民","x":436,"y":556,"reach":56,"canonical_status":"G","role":"conversation","action":"TALK"}
+  ],
+  "landmarks": [
+    {"id":"home","name":"米特的家","x":326,"y":556},
+    {"id":"forest","name":"村北林地","x":386,"y":355},
+    {"id":"swamp","name":"沼泽","x":583,"y":350},
+    {"id":"ridge","name":"观风岭","x":516,"y":222},
+    {"id":"harbor","name":"出航港","x":816,"y":603}
+  ],
+  "quest": [
+    {"stage":0,"title":"故乡的约定","objective":"先向米特问好，打听参加猎人考试的条件。","target":"mito"},
+    {"stage":1,"title":"沼泽之主","objective":"沿林间路前往沼泽钓点，等待鱼咬钩再收线。","target":"master_pond"},
+    {"stage":2,"title":"带回证明","objective":"把捕到沼泽之主的消息带回家告诉米特。","target":"mito"},
+    {"stage":3,"title":"启航之前","objective":"去码头与水手交谈，登上离岛航船。","target":"dock_worker"},
+    {"stage":4,"title":"离岛约定完成","objective":"出发篇试玩完成；猎人考试旅程将在后续版本制作。","target":"ship"}
+  ],
+  "save_key":"gmzh.whale-island.v1",
+  "completion_handoff":"HUNTER_EXAM_SCENE_NOT_IMPLEMENTED"
+}

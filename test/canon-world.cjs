@@ -1,0 +1,48 @@
+// Canon-first data contract and runtime tests, independent of browser canvas.
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.join(__dirname,'..');
+const world=JSON.parse(fs.readFileSync(path.join(root,'data/canon-world-v1.24.json'),'utf8'));
+const original=JSON.parse(fs.readFileSync(path.join(root,'data/world-v1.23.json'),'utf8'));
+const registered=new Map(world.source_register.map(s=>[s.id,s]));
+assert.equal(world.data_contract,'CANON_FIRST');
+assert.equal(world.chapters.length,9);
+assert.equal(world.locations.length,11);
+assert(world.setting_policy.canon_is_source_of_truth);
+assert(world.setting_policy.do_not_place_fan_island_on_canon_map);
+assert.equal(world.existing_demo.canonical_status,'F/G');
+assert(world.existing_demo.separate_from_canon_map);
+assert.equal(world.existing_demo.existing_save_key,'gmzh.tide-isle.v1');
+assert(world.locations.every(p=>p.world_coordinates===null));
+assert(world.locations.filter(p=>p.id!=='whale_island').every(p=>p.scene_status==='NOT_IMPLEMENTED'));
+assert.equal(world.locations.find(p=>p.id==='whale_island').scene_status,'PLAYABLE_CANON_ADAPTED');
+assert(world.locations.every(p=>p.canonical_status==='C'));
+assert(original.regions.every(r=>r.canonical_status==='F'));
+assert.equal(world.chapters[0].id,'departure');
+assert.equal(world.chapters[0].primary_location_ids[0],'whale_island');
+assert(!world.chapters.some(c=>c.primary_location_ids.includes('tide_isle')));
+const ids=new Set(world.locations.map(p=>p.id));
+assert.equal(ids.size,world.locations.length);
+for(const chapter of world.chapters){
+ assert(chapter.source_ids.some(id=>registered.get(id)?.authority==='PRIMARY'),chapter.id);
+ for(const id of chapter.primary_location_ids)assert(ids.has(id),`${chapter.id} -> ${id}`);
+}
+const msgs=[];
+const src=fs.readFileSync(path.join(root,'src/canon-world.js'),'utf8').replace('/*CANON_DATA*/null',JSON.stringify(world));
+const ctx={tell:t=>msgs.push(t),WHALE_DATA:JSON.parse(fs.readFileSync(path.join(root,'data/whale-island-v1.25.json'),'utf8')),whaleEnter:()=>{msgs.push('ENTER_WHALE');return true}};vm.createContext(ctx);vm.runInContext(src,ctx);
+const invoke=code=>vm.runInContext(code,ctx);
+assert.equal(invoke('canonChapterAt(-1).id'),'succession');
+assert.equal(invoke('canonChapterAt(9).id'),'departure');
+assert.equal(invoke('canonChapterPlaces(0)[0].id'),'whale_island');
+assert.equal(invoke('canonSceneReady(canonPlaceById.whale_island)'),true);
+assert.equal(invoke('canonTryEnter("whale_island")'),true);
+assert.equal(msgs.at(-1),'ENTER_WHALE');
+assert.equal(invoke('canonTryEnter("no-such-place")'),false);
+assert.equal(invoke('canonInfoStatus(canonPlaceById.heavens_arena)'),'原作资料 · 场景待制作');
+const html=fs.readFileSync(path.join(root,'gmzh-tide-isle.html'),'utf8');
+assert(html.includes('HUNTER×HUNTER · 鲸鱼岛出发篇'));
+assert(html.includes('/*WHALE_DATA*/')===false);
+assert(html.includes('鲸鱼岛 · 出发篇'));
+assert(html.includes('/*CANON_DATA*/')===false);
+assert(html.includes('原作世界航图 Y'));
+console.log('Canon-first OK: 9 story chapters, 11 sourced places, zero invented coordinates, only Whale Island scene registered playable; other 10 locations locked; legacy island isolated.');

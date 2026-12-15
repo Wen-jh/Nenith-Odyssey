@@ -1,0 +1,70 @@
+{
+  "version": "1.23.0",
+  "arc_title": "七夜灯号",
+  "canonical_status": "F/G",
+  "acts": [
+    {
+      "id": "prologue",
+      "name": "白鹿与空货签",
+      "existing_modules": [
+        "deer-case",
+        "deer-freight"
+      ],
+      "planned_hooks": [
+        "cross-check evidence fields"
+      ]
+    },
+    {
+      "id": "act1",
+      "name": "三栈桥的误灯",
+      "existing_modules": [
+        "harbor-case"
+      ],
+      "planned_hooks": [
+        "public harbor notices"
+      ]
+    },
+    {
+      "id": "act2",
+      "name": "借来的执照",
+      "existing_modules": [
+        "exam",
+        "pair-exam"
+      ],
+      "planned_hooks": [
+        "distinguish local checks from Hunter License"
+      ]
+    },
+    {
+      "id": "act3",
+      "name": "路签与病人",
+      "existing_modules": [
+        "license-case",
+        "north-road"
+      ],
+      "planned_hooks": [
+        "route consequence and clinic stock"
+      ]
+    },
+    {
+      "id": "act4",
+      "name": "雾班交接",
+      "existing_modules": [
+        "fog-rescue"
+      ],
+      "planned_hooks": [
+        "evidence comparison"
+      ]
+    },
+    {
+      "id": "finale",
+      "name": "灯塔下的第八页",
+      "existing_modules": [],
+      "status": "DESIGN_ONLY",
+      "planned_hooks": [
+        "three evidence-dependent endings"
+      ]
+    }
+  ],
+  "narrative_contract": "Existing quest events stay save-compatible. Finale is not implemented in this release."
+}

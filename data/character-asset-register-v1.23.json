@@ -1,0 +1,135 @@
+{
+  "version": "1.23.0",
+  "qa_policy": "PROTOTYPE_UNTIL_6_CLIPS_AND_GOLDEN_SCENE",
+  "rigs": [
+    {
+      "id": "gon",
+      "model_path": "character/studio/output/gon.glb",
+      "atlas_path": "character/studio/output/gon.webp",
+      "animation_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "directions": 8,
+      "rig_bones": 17,
+      "art_profile_id": "GMZH_ART_RULES_V1",
+      "camera_profile_id": "GMZH_ORTHO_60_V1",
+      "qa_status": "PROTOTYPE_PENDING_GOLDEN_SCENE",
+      "canonical_status": "C"
+    },
+    {
+      "id": "killua",
+      "model_path": "character/studio/output/killua.glb",
+      "atlas_path": "character/studio/output/killua.webp",
+      "animation_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "directions": 8,
+      "rig_bones": 17,
+      "art_profile_id": "GMZH_ART_RULES_V1",
+      "camera_profile_id": "GMZH_ORTHO_60_V1",
+      "qa_status": "PROTOTYPE_PENDING_GOLDEN_SCENE",
+      "canonical_status": "C"
+    },
+    {
+      "id": "kurapika",
+      "model_path": "character/studio/output/kurapika.glb",
+      "atlas_path": "character/studio/output/kurapika.webp",
+      "animation_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "directions": 8,
+      "rig_bones": 17,
+      "art_profile_id": "GMZH_ART_RULES_V1",
+      "camera_profile_id": "GMZH_ORTHO_60_V1",
+      "qa_status": "PROTOTYPE_PENDING_GOLDEN_SCENE",
+      "canonical_status": "C"
+    },
+    {
+      "id": "leorio",
+      "model_path": "character/studio/output/leorio.glb",
+      "atlas_path": "character/studio/output/leorio.webp",
+      "animation_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "directions": 8,
+      "rig_bones": 17,
+      "art_profile_id": "GMZH_ART_RULES_V1",
+      "camera_profile_id": "GMZH_ORTHO_60_V1",
+      "qa_status": "PROTOTYPE_PENDING_GOLDEN_SCENE",
+      "canonical_status": "C"
+    },
+    {
+      "id": "resident",
+      "model_path": "character/studio/output/resident.glb",
+      "atlas_path": "character/studio/output/resident.webp",
+      "animation_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "directions": 8,
+      "rig_bones": 17,
+      "art_profile_id": "GMZH_ART_RULES_V1",
+      "camera_profile_id": "GMZH_ORTHO_60_V1",
+      "qa_status": "PROTOTYPE_PENDING_GOLDEN_SCENE",
+      "canonical_status": "F"
+    },
+    {
+      "id": "courier",
+      "model_path": "character/studio/output/courier.glb",
+      "atlas_path": "character/studio/output/courier.webp",
+      "animation_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "directions": 8,
+      "rig_bones": 17,
+      "art_profile_id": "GMZH_ART_RULES_V1",
+      "camera_profile_id": "GMZH_ORTHO_60_V1",
+      "qa_status": "PROTOTYPE_PENDING_GOLDEN_SCENE",
+      "canonical_status": "F"
+    },
+    {
+      "id": "walker",
+      "model_path": "character/studio/output/walker.glb",
+      "atlas_path": "character/studio/output/walker.webp",
+      "animation_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "directions": 8,
+      "rig_bones": 17,
+      "art_profile_id": "GMZH_ART_RULES_V1",
+      "camera_profile_id": "GMZH_ORTHO_60_V1",
+      "qa_status": "PROTOTYPE_PENDING_GOLDEN_SCENE",
+      "canonical_status": "F"
+    },
+    {
+      "id": "stretcher",
+      "model_path": "character/studio/output/stretcher.glb",
+      "atlas_path": "character/studio/output/stretcher.webp",
+      "animation_clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "directions": 8,
+      "rig_bones": 17,
+      "art_profile_id": "GMZH_ART_RULES_V1",
+      "camera_profile_id": "GMZH_ORTHO_60_V1",
+      "qa_status": "PROTOTYPE_PENDING_GOLDEN_SCENE",
+      "canonical_status": "F"
+    }
+  ],
+  "note": "Character sprites and GLB are preexisting V1.22 assets; no claim of new Blizzard, Blender validation or full six-clip compliance."
+}

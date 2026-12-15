@@ -1,0 +1,20 @@
+{
+  "name": "gmzh-tide-isle",
+  "version": "1.25.0",
+  "private": true,
+  "description": "HUNTER×HUNTER 非官方同人 · 鲸鱼岛出发篇可玩场景 + 原作航图 + 旧岛游戏沙盒",
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "npm run validate && npm run build && node test/canon-world.cjs && node test/whale-island.cjs && node test/world-director.cjs && node test/boot.cjs && node test/run.cjs && node test/gon.cjs",
+    "validate": "python3 tools/validate_project.py",
+    "test:world": "node test/world-director.cjs",
+    "test:whale": "node test/whale-island.cjs",
+    "test:browser:whale": "python3 test/browser_whale.py",
+    "trials": "node test/run.cjs trials",
+    "capture": "node test/capture.cjs",
+    "test:canon": "node test/canon-world.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "version": "1.23.0",
+  "recommendation_type": "inspiration_only_not_replication",
+  "reference_games": [
+    {
+      "id": "botw",
+      "title": "塞尔达传说：旷野之息",
+      "influence_weight": 35,
+      "system": "exploration",
+      "borrow_mechanism": "发现导向、远景引导、非线性行动",
+      "must_not_copy": "不复制神庙、希卡之石或地图布局",
+      "official_source": "https://zelda.nintendo.com/features/"
+    },
+    {
+      "id": "wilds",
+      "title": "怪物猎人：荒野",
+      "influence_weight": 25,
+      "system": "ecology",
+      "borrow_mechanism": "生境/天气/调查准备、追踪与生物互动",
+      "must_not_copy": "不复制怪物外观、招式和武器树",
+      "official_source": "https://www.playstation.com/en-us/games/monster-hunter-wilds/"
+    },
+    {
+      "id": "bg3",
+      "title": "博德之门3",
+      "influence_weight": 15,
+      "system": "social",
+      "borrow_mechanism": "势力关系、证据分流、选择有可观察的后果",
+      "must_not_copy": "不照搬种族、D&D 职业与对话文本",
+      "official_source": "https://baldursgate3.game/about/"
+    },
+    {
+      "id": "outer_wilds",
+      "title": "星际拓荒",
+      "influence_weight": 15,
+      "system": "investigation",
+      "borrow_mechanism": "知识门槛、线索交叉核验、探索记录",
+      "must_not_copy": "不复制时间循环、星系和原作谜底",
+      "official_source": "https://new.annapurnainteractive.com/en/games/outer-wilds"
+    },
+    {
+      "id": "elden_ring",
+      "title": "艾尔登法环",
+      "influence_weight": 10,
+      "system": "challenge",
+      "borrow_mechanism": "危险区域梯度、手工隐藏路线、谨慎探险",
+      "must_not_copy": "不把游戏做成高惩罚 Boss 刷怪循环",
+      "official_source": "https://en.bandainamcoent.eu/elden-ring/elden-ring"
+    }
+  ],
+  "activity_target_percent": {
+    "exploration": 35,
+    "investigation": 25,
+    "nen_combat": 20,
+    "social_factions": 15,
+    "gathering_crafting": 5
+  },
+  "development_pillars": [
+    "自由探索优先于线性主线",
+    "线索必须标注事实/口述/推论",
+    "念能力要有使用条件与代价",
+    "珍兽生态与念兽不混为一谈",
+    "选择造成可验证的世界反馈",
+    "单一世界坐标、投影和美术准入规则"
+  ],
+  "gate_status": {
+    "camera_elevation": "PROPOSED_60_DEG_PENDING_GOLDEN_SCENE",
+    "rig_clips": "PROTOTYPE_3_OF_6",
+    "mobile_hardware": "NOT_TESTED"
+  },
+  "scope_v1_23": "Interactive investigation journal + eight regions + sixteen field observations + ambient time/weather/tide + one irreversible report choice. No full NPC AI or ecology simulation."
+}

@@ -1,0 +1,543 @@
+{
+  "schema_version": "1.23.0",
+  "kind": "tide-isle-exploration",
+  "canonical_status": "F/G",
+  "world_dimensions": {
+    "width_world_units": 1440,
+    "height_world_units": 960,
+    "origin": "original-v1.22",
+    "do_not_reproject_save_xy": true
+  },
+  "clock": {
+    "day_length_seconds": 720,
+    "start_elapsed_seconds": 240,
+    "phases": [
+      "清晨",
+      "正午",
+      "黄昏",
+      "深夜"
+    ],
+    "tide_phases": [
+      "低潮",
+      "涨潮",
+      "高潮",
+      "落潮"
+    ],
+    "weather_patterns": [
+      "晴朗",
+      "阵雨",
+      "海雾"
+    ],
+    "note": "Visual ambience prototype; weather does not yet change pathfinding or NPC routines."
+  },
+  "regions": [
+    {
+      "id": "A",
+      "name": "晴帆港生活圈",
+      "anchor": {
+        "x": 350,
+        "y": 770
+      },
+      "survey_ids": [
+        "A01",
+        "A02"
+      ],
+      "site_ids": [
+        0
+      ],
+      "tone": "海风、叫卖、航海绳索与暖色屋檐",
+      "theme": "贸易与守望",
+      "ecology": "涨落潮会改变堤岸露出的痕迹",
+      "faction_id": "port",
+      "visibility": "开放",
+      "weather_bias": 0,
+      "canonical_status": "F"
+    },
+    {
+      "id": "B",
+      "name": "风铃坡与磨坊",
+      "anchor": {
+        "x": 565,
+        "y": 604
+      },
+      "survey_ids": [
+        "B01",
+        "B02"
+      ],
+      "site_ids": [
+        1,
+        2
+      ],
+      "tone": "麦田、铜铃与浅丘的宁静",
+      "theme": "白鹿和失踪的货签",
+      "ecology": "鹿的足迹需区分雨痕与车辙",
+      "faction_id": "wardens",
+      "visibility": "开放",
+      "weather_bias": 0,
+      "canonical_status": "F"
+    },
+    {
+      "id": "C",
+      "name": "苔光林与白鹿潭",
+      "anchor": {
+        "x": 730,
+        "y": 475
+      },
+      "survey_ids": [
+        "C01",
+        "C02"
+      ],
+      "site_ids": [
+        3,
+        4
+      ],
+      "tone": "透亮苔绿、露水和潮湿林冠",
+      "theme": "珍兽与生境保护",
+      "ecology": "林地环境异象不必来自念",
+      "faction_id": "wardens",
+      "visibility": "隐蔽",
+      "weather_bias": 2,
+      "canonical_status": "F"
+    },
+    {
+      "id": "D",
+      "name": "镜湖与雾松祠",
+      "anchor": {
+        "x": 310,
+        "y": 375
+      },
+      "survey_ids": [
+        "D01",
+        "D02"
+      ],
+      "site_ids": [
+        11,
+        12
+      ],
+      "tone": "水面回声、寂静木祠",
+      "theme": "感知错位与传闻",
+      "ecology": "山雾影响视觉证词可靠性",
+      "faction_id": "research",
+      "visibility": "隐蔽",
+      "weather_bias": 2,
+      "canonical_status": "F"
+    },
+    {
+      "id": "E",
+      "name": "琥珀市集与驿站",
+      "anchor": {
+        "x": 985,
+        "y": 555
+      },
+      "survey_ids": [
+        "E01",
+        "E02"
+      ],
+      "site_ids": [
+        7,
+        8
+      ],
+      "tone": "旗帜、旧秤、装货的车辙",
+      "theme": "人情与物流",
+      "ecology": "粮盐、木材和药品形成一张供应网",
+      "faction_id": "freight",
+      "visibility": "开放",
+      "weather_bias": 0,
+      "canonical_status": "F"
+    },
+    {
+      "id": "F",
+      "name": "北道救援带",
+      "anchor": {
+        "x": 795,
+        "y": 435
+      },
+      "survey_ids": [
+        "F01",
+        "F02"
+      ],
+      "site_ids": [],
+      "tone": "湿石、风灯与急救绳",
+      "theme": "责任与路径选择",
+      "ecology": "雨后路面和绳桩决定救援效率",
+      "faction_id": "rescue",
+      "visibility": "危险",
+      "weather_bias": 1,
+      "canonical_status": "F"
+    },
+    {
+      "id": "G",
+      "name": "远山试炼带",
+      "anchor": {
+        "x": 910,
+        "y": 240
+      },
+      "survey_ids": [
+        "G01",
+        "G02"
+      ],
+      "site_ids": [
+        5,
+        9,
+        13
+      ],
+      "tone": "枫色、星石与石阵静默",
+      "theme": "观察和应对念兽",
+      "ecology": "试炼机关不是自由繁殖的野生物种",
+      "faction_id": "research",
+      "visibility": "危险",
+      "weather_bias": 1,
+      "canonical_status": "F"
+    },
+    {
+      "id": "H",
+      "name": "灯塔与星砂海岸",
+      "anchor": {
+        "x": 1190,
+        "y": 640
+      },
+      "survey_ids": [
+        "H01",
+        "H02"
+      ],
+      "site_ids": [
+        6,
+        10
+      ],
+      "tone": "夕照长影、海潮与守夜灯",
+      "theme": "航路记忆与最终抉择",
+      "ecology": "涨潮淹没的贝壳痕迹需要重新观察",
+      "faction_id": "lighthouse",
+      "visibility": "开放",
+      "weather_bias": 1,
+      "canonical_status": "F"
+    }
+  ],
+  "observations": [
+    {
+      "id": "A01",
+      "region_id": "A",
+      "title": "码头潮痕",
+      "point": {
+        "x": 350,
+        "y": 770
+      },
+      "evidence_type": "fact",
+      "required_nen": "none",
+      "radius": 18,
+      "hint": "去晴帆港石堤，按 F 记录落潮留下的盐线。",
+      "finding": "石堤的两道盐线相隔约一个值夜周期；潮位不是静止的。",
+      "journal_tag": "航路",
+      "canonical_status": "F"
+    },
+    {
+      "id": "A02",
+      "region_id": "A",
+      "title": "卸货台的换签说法",
+      "point": {
+        "x": 357,
+        "y": 769
+      },
+      "evidence_type": "testimony",
+      "required_nen": "none",
+      "radius": 18,
+      "hint": "靠近领航员澄，按 F 记录一份可疑口述。",
+      "finding": "有人声称所有货签都在日落前收齐；仍需与实物核对。",
+      "journal_tag": "口述",
+      "canonical_status": "F"
+    },
+    {
+      "id": "B01",
+      "region_id": "B",
+      "title": "坡铃上的细纹",
+      "point": {
+        "x": 395,
+        "y": 662
+      },
+      "evidence_type": "fact",
+      "required_nen": "gyo",
+      "radius": 18,
+      "hint": "风铃坡按 G 展开凝，再按 F 对照旧铃纹。",
+      "finding": "铃口的刻痕与风磨痕方向不同，存在人工调整迹象。",
+      "journal_tag": "实物",
+      "canonical_status": "F"
+    },
+    {
+      "id": "B02",
+      "region_id": "B",
+      "title": "磨坊车辙",
+      "point": {
+        "x": 565,
+        "y": 604
+      },
+      "evidence_type": "fact",
+      "required_nen": "none",
+      "radius": 18,
+      "hint": "到蜜穗磨坊附近记录车辙，按 F。",
+      "finding": "沉陷最深的痕迹来自装载后的车辆，不能当作鹿蹄印。",
+      "journal_tag": "交通",
+      "canonical_status": "F"
+    },
+    {
+      "id": "C01",
+      "region_id": "C",
+      "title": "苔光异色",
+      "point": {
+        "x": 695,
+        "y": 506
+      },
+      "evidence_type": "fact",
+      "required_nen": "gyo",
+      "radius": 18,
+      "hint": "到苔光林按 G 再 F，比较蘑菇周围的微弱念流。",
+      "finding": "苔光和残留念并不完全同步，异光具有自然成分。",
+      "journal_tag": "生态",
+      "canonical_status": "F"
+    },
+    {
+      "id": "C02",
+      "region_id": "C",
+      "title": "白鹿保持距离",
+      "point": {
+        "x": 785,
+        "y": 425
+      },
+      "evidence_type": "inference",
+      "required_nen": "zetsu",
+      "radius": 18,
+      "hint": "靠近白鹿潭，先按 Z 保持绝，再按 F。",
+      "finding": "降低自身气息后，白鹿更愿意在远处停留；还不能推断它相信任何人。",
+      "journal_tag": "生境",
+      "canonical_status": "F"
+    },
+    {
+      "id": "D01",
+      "region_id": "D",
+      "title": "镜湖倒影",
+      "point": {
+        "x": 225,
+        "y": 458
+      },
+      "evidence_type": "testimony",
+      "required_nen": "none",
+      "radius": 18,
+      "hint": "靠近镜湖西岸，按 F 记下关于倒影的传言。",
+      "finding": "守湖人的说法提及“倒影先动”；仍缺少重复观测。",
+      "journal_tag": "传言",
+      "canonical_status": "F"
+    },
+    {
+      "id": "D02",
+      "region_id": "D",
+      "title": "雾松祠石纹",
+      "point": {
+        "x": 379,
+        "y": 287
+      },
+      "evidence_type": "fact",
+      "required_nen": "gyo",
+      "radius": 18,
+      "hint": "到雾松祠按 G，再按 F 检查石纹。",
+      "finding": "旧石纹记录了方向，而非绝对的神谕或预言。",
+      "journal_tag": "档案",
+      "canonical_status": "F"
+    },
+    {
+      "id": "E01",
+      "region_id": "E",
+      "title": "驿站货秤",
+      "point": {
+        "x": 856,
+        "y": 641
+      },
+      "evidence_type": "fact",
+      "required_nen": "none",
+      "radius": 18,
+      "hint": "到白桦驿站附近，按 F 记录秤盘痕迹。",
+      "finding": "秤盘受力与货签载重不完全一致；可能涉及补签或换货。",
+      "journal_tag": "经济",
+      "canonical_status": "F"
+    },
+    {
+      "id": "E02",
+      "region_id": "E",
+      "title": "市集的供货传闻",
+      "point": {
+        "x": 1060,
+        "y": 493
+      },
+      "evidence_type": "testimony",
+      "required_nen": "none",
+      "radius": 18,
+      "hint": "到琥珀市集，按 F 记下商人们的说法。",
+      "finding": "不同商人对北道断供时间的说法不一致，不能直接定责。",
+      "journal_tag": "口述",
+      "canonical_status": "F"
+    },
+    {
+      "id": "F01",
+      "region_id": "F",
+      "title": "医棚补给记录",
+      "point": {
+        "x": 781,
+        "y": 433
+      },
+      "evidence_type": "fact",
+      "required_nen": "none",
+      "radius": 18,
+      "hint": "到北道医棚按 F，记录药品到达时间。",
+      "finding": "医棚的药箱与车账可能存在时间差；伤员仍需要优先处理。",
+      "journal_tag": "救援",
+      "canonical_status": "F"
+    },
+    {
+      "id": "F02",
+      "region_id": "F",
+      "title": "岔口绳桩承力",
+      "point": {
+        "x": 842,
+        "y": 452
+      },
+      "evidence_type": "fact",
+      "required_nen": "gyo",
+      "radius": 18,
+      "hint": "到南坡绳桩按 G，再按 F 查验。",
+      "finding": "薄泥下有新旧两层桩眼，必须以现场测试决定通行。",
+      "journal_tag": "风险",
+      "canonical_status": "F"
+    },
+    {
+      "id": "G01",
+      "region_id": "G",
+      "title": "落星遗迹刻度",
+      "point": {
+        "x": 680,
+        "y": 172
+      },
+      "evidence_type": "fact",
+      "required_nen": "none",
+      "radius": 18,
+      "hint": "到落星遗迹按 F 记录石影与刻度。",
+      "finding": "石柱刻度用于观察季节变化，不能据此认定有黑暗大陆科技。",
+      "journal_tag": "遗迹",
+      "canonical_status": "F"
+    },
+    {
+      "id": "G02",
+      "region_id": "G",
+      "title": "赤枫试炼的残留",
+      "point": {
+        "x": 1132,
+        "y": 294
+      },
+      "evidence_type": "inference",
+      "required_nen": "gyo",
+      "radius": 18,
+      "hint": "去赤枫台地按 G 再按 F 观察阵眼。",
+      "finding": "训练装置留下的念痕具有重复性，不能当作天然生物踪迹。",
+      "journal_tag": "念兽",
+      "canonical_status": "F"
+    },
+    {
+      "id": "H01",
+      "region_id": "H",
+      "title": "灯塔值夜灯影",
+      "point": {
+        "x": 1154,
+        "y": 714
+      },
+      "evidence_type": "fact",
+      "required_nen": "none",
+      "radius": 18,
+      "hint": "到望潮灯塔按 F，记下灯影对岸线的方向。",
+      "finding": "灯影与旧航路图存在小角度偏差，需要更多夜班记录确认。",
+      "journal_tag": "灯号",
+      "canonical_status": "F"
+    },
+    {
+      "id": "H02",
+      "region_id": "H",
+      "title": "星砂湾潮差",
+      "point": {
+        "x": 1255,
+        "y": 555
+      },
+      "evidence_type": "fact",
+      "required_nen": "none",
+      "radius": 18,
+      "hint": "到星砂湾按 F，记录滩面沉积。",
+      "finding": "潮水冲刷后留下了两套贝壳边界，足以用于对比不同潮期。",
+      "journal_tag": "潮汐",
+      "canonical_status": "F"
+    }
+  ],
+  "factions": [
+    {
+      "id": "port",
+      "name": "港务公所",
+      "initial_trust": 40,
+      "canonical_status": "F"
+    },
+    {
+      "id": "wardens",
+      "name": "林野守护者",
+      "initial_trust": 40,
+      "canonical_status": "F"
+    },
+    {
+      "id": "research",
+      "name": "潮痕研究会",
+      "initial_trust": 35,
+      "canonical_status": "F"
+    },
+    {
+      "id": "freight",
+      "name": "潮链货运社",
+      "initial_trust": 35,
+      "canonical_status": "F"
+    },
+    {
+      "id": "rescue",
+      "name": "北道互助队",
+      "initial_trust": 45,
+      "canonical_status": "F"
+    },
+    {
+      "id": "lighthouse",
+      "name": "灯塔守望团",
+      "initial_trust": 40,
+      "canonical_status": "F"
+    }
+  ],
+  "reports": [
+    {
+      "id": "port",
+      "title": "向港务公所提交",
+      "requires_observations": 5,
+      "changes": {
+        "port": 12,
+        "wardens": -6,
+        "freight": 4
+      },
+      "response": "公所收到了异常潮位报告，增派查灯员，但林野守护者希望补充生态证据。"
+    },
+    {
+      "id": "wardens",
+      "title": "向林野守护者提交",
+      "requires_observations": 5,
+      "changes": {
+        "wardens": 12,
+        "port": -6,
+        "research": 4
+      },
+      "response": "守护者开始联合观察白鹿与苔光异色，港务仍要求核对正式航运记录。"
+    }
+  ],
+  "evidence_semantics": {
+    "fact": "实物／重复观察",
+    "testimony": "口述／记录中的说法",
+    "inference": "尚未证实的推论"
+  },
+  "integration_note": "Independent side investigation. Does not override original deer/exam/license/fog quest state machines.",
+  "license_policy": "Local candidate checks are not a Hunter Association-issued global Hunter License."
+}
