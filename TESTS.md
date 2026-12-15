@@ -1,3 +1,5 @@
+Pre9 added `npm run test:traversal` and `npm run test:browser:traversal`. Run both before claiming the full playable integration passes. `test/foundation/whale_traversal.cjs` requires all 156 exact route parity hashes, all 8 real GLB actor records, frame-step determinism, collision and the whole departure path with independent save.
+
 ## V2.0 pre8 root-motion playback
 
 Run `npm run test:root-motion`, `npm run test:browser:root-motion` and optional expensive `npm run test:root-motion:visual`. `npm run test:preproduction` includes the fast source-derived root-motion regression. Original game and visual gate remain unchanged.

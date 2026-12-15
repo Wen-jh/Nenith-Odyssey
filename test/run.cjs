@@ -20,7 +20,7 @@ if(!process.argv[2]){
  const {createCanvas,Path2D}=require('@napi-rs/canvas');
  const read=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
  const document={createElement:()=>createCanvas(1,1)};
- const gameplay='hunters gon nen harbor-case deer-freight deer-case pair-exam exam north-road fog-rescue license-case trials world-systems canon-world whale-island whale-interior game';
+ const gameplay='hunters gon nen harbor-case deer-freight deer-case pair-exam exam north-road fog-rescue license-case trials world-systems canon-world whale-navigation whale-island whale-interior game';
  const canvasGroups=['field-characters','controls','combat','trials','skin','deer-case','exam','pair','license-case','forest-revisit','north-road','fog-rescue'];
  const sources=group==='geometry'?'harbor-map island navigation':canvasGroups.includes(group)?
    `harbor-map island navigation terrain artwork actors rig-sprites field-characters ${gameplay} effects spirits render party-ui bestiary ui`:`harbor-map island navigation rig-sprites field-characters ${gameplay}`;

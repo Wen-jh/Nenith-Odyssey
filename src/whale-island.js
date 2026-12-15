@@ -4,7 +4,7 @@
 const WHALE_DATA=/*WHALE_DATA*/null;
 const WHALE_SAVE='gmzh.whale-island.v1';
 const whaleObjects=Object.fromEntries(WHALE_DATA.interactables.map(item=>[item.id,item]));
-let whaleActive=false,whaleCanvas=null,whaleGrid=null,whaleCamera={scale:1,left:0,top:0};
+let whaleActive=false,whaleCanvas=null,whaleCamera={scale:1,left:0,top:0};
 const whaleNewGame=()=>({version:1,scene:'whale_island_departure_slice',x:348,y:584,faceX:0,faceY:1,stage:0,fishCaught:false,permission:false,windSeen:false,embarked:false,found:['home'],casts:0,elapsed:0,interior:null,roomX:500,roomY:546,homeNotes:[]});
 let whale=whaleNewGame(),whalePath=[],whaleFishing=null,whaleMessage='',whaleToast=0;
 function whaleRestore(raw){
@@ -52,81 +52,12 @@ function whaleExit(){
 }
 const whaleQuest=()=>WHALE_DATA.quest[Math.min(whale.stage,4)];
 const whaleDst=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-function whaleInsidePoly(x,y,points=WHALE_DATA.coastline){
- let inside=false;
- for(let i=0,j=points.length-1;i<points.length;j=i++){
-  const a=points[i],b=points[j];
-  if(((a[1]>y)!==(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]))inside=!inside;
- }
- return inside;
-}
-function whaleWalkable(x,y){
- if(!Number.isFinite(x)||!Number.isFinite(y)||x<22||x>1010||y<65||y>747)return false;
- const dock=WHALE_DATA.piers.some(p=>x>=p.x-12&&x<=p.x+p.w-5&&y>=p.y+7&&y<=p.y+p.h-9);
- if(!dock&&!whaleInsidePoly(x,y))return false;
- const pond=WHALE_DATA.swamp;
- if(((x-pond.x)/(pond.rx+7))**2+((y-pond.y)/(pond.ry+5))**2<1)return false;
- for(const b of WHALE_DATA.buildings){
-  // Collision footprints stop actors entering roofs/walls; door approaches remain traversable.
-  if(x>b.x-b.w*.5-8&&x<b.x+b.w*.5+8&&y>b.y-b.h*.48-16&&y<b.y+20)return false;
- }
- return true;
-}
-function whaleBuildGrid(){
- if(whaleGrid)return whaleGrid;
- const step=16,cols=64,rows=48,pass=new Uint8Array(cols*rows);
- for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)pass[y*cols+x]=+whaleWalkable((x+.5)*step,(y+.5)*step);
- return whaleGrid={step,cols,rows,pass};
-}
-function whaleCell(x,y){const g=whaleBuildGrid();return clamp(Math.floor(y/g.step),0,g.rows-1)*g.cols+clamp(Math.floor(x/g.step),0,g.cols-1)}
-function whaleNearestCell(x,y){
- const g=whaleBuildGrid(),raw=whaleCell(x,y);if(g.pass[raw])return raw;
- const cx=raw%g.cols,cy=Math.floor(raw/g.cols);
- for(let radius=1;radius<=16;radius++){
-  let winner=-1,best=Infinity;
-  for(let j=-radius;j<=radius;j++)for(let i=-radius;i<=radius;i++){
-   if(Math.max(Math.abs(i),Math.abs(j))!==radius)continue;
-   const xx=cx+i,yy=cy+j;if(xx<0||yy<0||xx>=g.cols||yy>=g.rows)continue;
-   const k=yy*g.cols+xx;if(!g.pass[k])continue;
-   const d=(xx+.5-x/g.step)**2+(yy+.5-y/g.step)**2;
-   if(d<best){winner=k;best=d}
-  }
-  if(winner>=0)return winner;
- }
- return -1;
-}
-function whaleRoute(start,end){
- const g=whaleBuildGrid(),source=whaleNearestCell(start.x,start.y),dest=whaleNearestCell(end.x,end.y);
- if(source<0||dest<0)return [];
- if(source===dest)return whaleWalkable(end.x,end.y)?[{x:end.x,y:end.y}]:[];
- const N=g.cols*g.rows,dist=new Float64Array(N),parent=new Int32Array(N),visited=new Uint8Array(N);
- dist.fill(Infinity);parent.fill(-1);dist[source]=0;
- // Binary heap: A* on 3072 or fewer fixed cells, no extra runtime dependencies.
- const heap=[];
- function push(node,cost){let p=heap.length;heap.push([node,cost]);while(p>0){const q=(p-1)>>1;if(heap[q][1]<=cost)break;heap[p]=heap[q];p=q}heap[p]=[node,cost]}
- function pop(){const item=heap[0],tail=heap.pop();if(heap.length){let p=0;while(true){let q=p*2+1;if(q>=heap.length)break;if(q+1<heap.length&&heap[q+1][1]<heap[q][1])q++;if(tail[1]<=heap[q][1])break;heap[p]=heap[q];p=q}heap[p]=tail}return item}
- const tx=dest%g.cols,ty=Math.floor(dest/g.cols);
- push(source,Math.hypot(source%g.cols-tx,Math.floor(source/g.cols)-ty));
- const directions=[[-1,0,1],[1,0,1],[0,-1,1],[0,1,1],[-1,-1,Math.SQRT2],[1,-1,Math.SQRT2],[-1,1,Math.SQRT2],[1,1,Math.SQRT2]];
- while(heap.length){
-  const [node]=pop();if(visited[node])continue;visited[node]=1;if(node===dest)break;
-  const x=node%g.cols,y=Math.floor(node/g.cols);
-  for(const [dx,dy,weight] of directions){
-   const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=g.cols||ny>=g.rows)continue;
-   const next=ny*g.cols+nx;if(!g.pass[next]||visited[next])continue;
-   if(dx&&dy&&(!g.pass[y*g.cols+nx]||!g.pass[ny*g.cols+x]))continue;
-   const nd=dist[node]+weight;
-   if(nd>=dist[next])continue;
-   dist[next]=nd;parent[next]=node;
-   push(next,nd+Math.hypot(nx-tx,ny-ty));
-  }
- }
- if(parent[dest]===-1)return [];
- let n=dest,route=[],guard=0;
- while(n!==source&&guard++<N){route.push({x:(n%g.cols+.5)*g.step,y:(Math.floor(n/g.cols)+.5)*g.step});n=parent[n];if(n<0)return []}
- route.reverse();if(whaleWalkable(end.x,end.y))route.push({x:end.x,y:end.y});
- return route;
-}
+// The V1.26 game and M2 traversal integration now share exact collision and A* rules.
+// The original scene-pixel coordinates remain intentionally NON-CANONICAL.
+const whaleNavigation=NenithWhaleNavigation.createNavigation(WHALE_DATA);
+function whaleInsidePoly(x,y,points=WHALE_DATA.coastline){return whaleNavigation.insidePoly(x,y,points)}
+function whaleWalkable(x,y){return whaleNavigation.walkable(x,y)}
+function whaleRoute(start,end){return whaleNavigation.route(start,end)}
 function whaleTravel(x,y){
  const path=whaleRoute(whale,{x,y});if(!path.length){whaleSay('那边无法通行，请沿小路走。');return false}
  whalePath=path;return true;

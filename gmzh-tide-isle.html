@@ -4128,13 +4128,123 @@ function canonInfoStatus(place){
  return canonSceneReady(place)?'鲸鱼岛序章可玩 · 非官方地形布局':'原作资料 · 场景待制作';
 }
 
+/* Nenith Odyssey: one source of truth for the existing Whale Island gameplay
+ * collision and A* navigation. The supplied island coordinates are explicitly
+ * NON-CANON gameplay pixels, never official world metre coordinates.
+ * This module is deliberately usable by the V1.26 game and the M2 traversal lab.
+ */
+(function(root, factory) {
+  'use strict';
+  const api=factory();
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  if(root)root.NenithWhaleNavigation=api;
+})(typeof globalThis==='object'?globalThis:null,function(){
+  'use strict';
+  const clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
+  function createNavigation(data){
+    if(!data||!Array.isArray(data.coastline)||!Array.isArray(data.buildings)||
+       !Array.isArray(data.piers)||!data.swamp||data.dimension?.unit!=='SCENE_PIXEL')
+      throw new TypeError('Whale Island needs the documented, noncanonical SCENE_PIXEL layout');
+    let grid=null;
+    function insidePoly(x,y,points=data.coastline){
+      let inside=false;
+      for(let i=0,j=points.length-1;i<points.length;j=i++){
+        const a=points[i],b=points[j];
+        if(((a[1]>y)!==(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]))inside=!inside;
+      }
+      return inside;
+    }
+    function walkable(x,y){
+      if(!Number.isFinite(x)||!Number.isFinite(y)||x<22||x>1010||y<65||y>747)return false;
+      const dock=data.piers.some(p=>x>=p.x-12&&x<=p.x+p.w-5&&y>=p.y+7&&y<=p.y+p.h-9);
+      if(!dock&&!insidePoly(x,y))return false;
+      const pond=data.swamp;
+      if(((x-pond.x)/(pond.rx+7))**2+((y-pond.y)/(pond.ry+5))**2<1)return false;
+      for(const b of data.buildings){
+        if(x>b.x-b.w*.5-8&&x<b.x+b.w*.5+8&&y>b.y-b.h*.48-16&&y<b.y+20)return false;
+      }
+      return true;
+    }
+    function walkableRadius(x,y,radius=0){
+      if(!Number.isFinite(radius)||radius<0||radius>24)throw new RangeError('Invalid actor radius');
+      if(!walkable(x,y))return false;
+      if(radius===0)return true;
+      // Four 45-degree probes supplement the cardinal probes for corner safety.
+      for(let i=0;i<8;i++){
+        const a=i*Math.PI/4;
+        if(!walkable(x+Math.cos(a)*radius,y+Math.sin(a)*radius))return false;
+      }
+      return true;
+    }
+    function buildGrid(){
+      if(grid)return grid;
+      const step=16,cols=64,rows=48,pass=new Uint8Array(cols*rows);
+      for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)pass[y*cols+x]=+walkable((x+.5)*step,(y+.5)*step);
+      return grid={step,cols,rows,pass};
+    }
+    function cell(x,y){
+      const g=buildGrid();
+      return clamp(Math.floor(y/g.step),0,g.rows-1)*g.cols+clamp(Math.floor(x/g.step),0,g.cols-1);
+    }
+    function nearestCell(x,y){
+      const g=buildGrid(),raw=cell(x,y);if(g.pass[raw])return raw;
+      const cx=raw%g.cols,cy=Math.floor(raw/g.cols);
+      for(let radius=1;radius<=16;radius++){
+        let winner=-1,best=Infinity;
+        for(let j=-radius;j<=radius;j++)for(let i=-radius;i<=radius;i++){
+          if(Math.max(Math.abs(i),Math.abs(j))!==radius)continue;
+          const xx=cx+i,yy=cy+j;if(xx<0||yy<0||xx>=g.cols||yy>=g.rows)continue;
+          const k=yy*g.cols+xx;if(!g.pass[k])continue;
+          const d=(xx+.5-x/g.step)**2+(yy+.5-y/g.step)**2;
+          if(d<best){winner=k;best=d}
+        }
+        if(winner>=0)return winner;
+      }
+      return -1;
+    }
+    function route(start,end){
+      if(!start||!end||![start.x,start.y,end.x,end.y].every(Number.isFinite))return [];
+      const g=buildGrid(),source=nearestCell(start.x,start.y),dest=nearestCell(end.x,end.y);
+      if(source<0||dest<0)return [];
+      if(source===dest)return walkable(end.x,end.y)?[{x:end.x,y:end.y}]:[];
+      const N=g.cols*g.rows,dist=new Float64Array(N),parent=new Int32Array(N),visited=new Uint8Array(N);
+      dist.fill(Infinity);parent.fill(-1);dist[source]=0;
+      const heap=[];
+      function push(node,cost){let p=heap.length;heap.push([node,cost]);while(p>0){const q=(p-1)>>1;if(heap[q][1]<=cost)break;heap[p]=heap[q];p=q}heap[p]=[node,cost]}
+      function pop(){const item=heap[0],tail=heap.pop();if(heap.length){let p=0;while(true){let q=p*2+1;if(q>=heap.length)break;if(q+1<heap.length&&heap[q+1][1]<heap[q][1])q++;if(tail[1]<=heap[q][1])break;heap[p]=heap[q];p=q}heap[p]=tail}return item}
+      const tx=dest%g.cols,ty=Math.floor(dest/g.cols);
+      push(source,Math.hypot(source%g.cols-tx,Math.floor(source/g.cols)-ty));
+      const dirs=[[-1,0,1],[1,0,1],[0,-1,1],[0,1,1],[-1,-1,Math.SQRT2],[1,-1,Math.SQRT2],[-1,1,Math.SQRT2],[1,1,Math.SQRT2]];
+      while(heap.length){
+        const [node]=pop();if(visited[node])continue;visited[node]=1;if(node===dest)break;
+        const x=node%g.cols,y=Math.floor(node/g.cols);
+        for(const [dx,dy,weight] of dirs){
+          const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=g.cols||ny>=g.rows)continue;
+          const next=ny*g.cols+nx;if(!g.pass[next]||visited[next])continue;
+          if(dx&&dy&&(!g.pass[y*g.cols+nx]||!g.pass[ny*g.cols+x]))continue;
+          const nd=dist[node]+weight;
+          if(nd>=dist[next])continue;
+          dist[next]=nd;parent[next]=node;push(next,nd+Math.hypot(nx-tx,ny-ty));
+        }
+      }
+      if(parent[dest]===-1)return [];
+      let n=dest,points=[],guard=0;
+      while(n!==source&&guard++<N){points.push({x:(n%g.cols+.5)*g.step,y:(Math.floor(n/g.cols)+.5)*g.step});n=parent[n];if(n<0)return []}
+      points.reverse();if(walkable(end.x,end.y))points.push({x:end.x,y:end.y});
+      return points;
+    }
+    return Object.freeze({insidePoly,walkable,walkableRadius,route,buildGrid,nearestCell});
+  }
+  return Object.freeze({createNavigation});
+});
+
 // Whale Island episode-one playable slice. Coordinates are local design units, NOT canonical global coordinates.
 // Canon: Gon lives here, catches the Master of the Swamp, wins Mito's permission and sails for the Hunter Exam.
 // Game infill: local paths, the fisherman, outlook and shore NPC are explicitly non-canon gameplay additions.
 const WHALE_DATA={"schema_version":"1.26.0","scene_id":"whale_island_departure_slice","name":"鲸鱼岛 · 出发篇","canon_location_id":"whale_island","layout_status":"GAMEPLAY_ADAPTATION_NOT_OFFICIAL_MAP","canonical_status":"C_WITH_DECLARED_GAMEPLAY_INFILL","narrative_sources":["crunchyroll_2011_ep1","apple_2011_ep1"],"design_disclaimer":"原作地点和出发事件有依据；场景道路、房屋位置、村民与小游戏是可玩化补全，并非官方精准地图。","playable_scope":"出发篇主线与米特家可进入的游戏化室内探索；不宣称任何房间布局为官方设定。","dimension":{"width":1024,"height":760,"unit":"SCENE_PIXEL","official_world_position":null},"reference_camera":{"projection":"ORTHOGRAPHIC_2D","world_down_is_screen_down":true,"pixel_per_scene_unit":1,"character_height":77,"adult_npc_height":80,"character_atlas_draw_height":93,"door_clearance_height":91,"status":"VERTICAL_SLICE_VALIDATED_NOT_FINAL_GOLDEN_SCENE"},"coastline":[[70,476],[85,358],[127,265],[206,166],[320,113],[435,119],[568,81],[695,113],[838,149],[931,221],[962,333],[950,474],[912,578],[862,659],[764,690],[664,694],[542,728],[394,701],[249,708],[127,643]],"swamp":{"x":672,"y":306,"rx":91,"ry":66},"piers":[{"x":828,"y":593,"w":171,"h":58}],"buildings":[{"id":"mito_home","x":277,"y":474,"w":183,"h":107,"style":"cottage","door_x":317,"door_y":519,"canonical_status":"G"},{"id":"fisher_store","x":483,"y":474,"w":103,"h":75,"style":"shed","door_x":493,"door_y":497,"canonical_status":"G"},{"id":"hill_hut","x":396,"y":305,"w":84,"h":72,"style":"hut","door_x":411,"door_y":331,"canonical_status":"G"}],"paths":[[[321,569],[416,536],[476,522],[567,538],[694,573],[822,598],[934,621]],[[453,525],[468,457],[526,403],[579,359],[589,326]],[[475,463],[485,362],[512,279],[523,205]],[[460,449],[411,385],[404,340]]],"interactables":[{"id":"mito","name":"米特","x":328,"y":544,"reach":59,"canonical_status":"C","role":"guardian","action":"TALK"},{"id":"master_pond","name":"沼泽之主 · 钓点","x":581,"y":340,"reach":53,"canonical_status":"C","role":"fishing","action":"FISH"},{"id":"wind_ridge","name":"观风岭","x":520,"y":209,"reach":56,"canonical_status":"G","role":"observation","action":"OBSERVE"},{"id":"dock_worker","name":"码头水手","x":796,"y":579,"reach":58,"canonical_status":"G","role":"travel","action":"TALK"},{"id":"ship","name":"离岛航船","x":937,"y":623,"reach":64,"canonical_status":"G","role":"departure","action":"BOARD"},{"id":"villager","name":"村民","x":436,"y":556,"reach":56,"canonical_status":"G","role":"conversation","action":"TALK"},{"id":"home_door","name":"进入米特家","x":314,"y":539,"reach":44,"canonical_status":"G","role":"interior_entry","action":"ENTER_HOME"}],"landmarks":[{"id":"home","name":"米特的家","x":326,"y":556},{"id":"forest","name":"村北林地","x":386,"y":355},{"id":"swamp","name":"沼泽","x":583,"y":350},{"id":"ridge","name":"观风岭","x":516,"y":222},{"id":"harbor","name":"出航港","x":816,"y":603}],"quest":[{"stage":0,"title":"故乡的约定","objective":"先向米特问好，打听参加猎人考试的条件。","target":"mito"},{"stage":1,"title":"沼泽之主","objective":"沿林间路前往沼泽钓点，等待鱼咬钩再收线。","target":"master_pond"},{"stage":2,"title":"带回证明","objective":"把捕到沼泽之主的消息带回家告诉米特。","target":"mito"},{"stage":3,"title":"启航之前","objective":"去码头与水手交谈，登上离岛航船。","target":"dock_worker"},{"stage":4,"title":"离岛约定完成","objective":"出发篇试玩完成；猎人考试旅程将在后续版本制作。","target":"ship"}],"save_key":"gmzh.whale-island.v1","completion_handoff":"HUNTER_EXAM_SCENE_NOT_IMPLEMENTED","interiors":{"mito_home":{"id":"mito_home","name":"米特家 · 客厅","canonical_status":"G","layout_status":"GAMEPLAY_INFILL_NOT_CANON_FLOORPLAN","dimensions":{"width":1024,"height":760},"spawn":{"x":500,"y":546},"walk_bounds":{"left":150,"top":405,"right":920,"bottom":693},"obstacles":[{"id":"kitchen_counter","x":172,"y":427,"w":193,"h":55},{"id":"dining_table","x":521,"y":435,"w":157,"h":64},{"id":"sleeping_bench","x":788,"y":506,"w":134,"h":129},{"id":"satchel_bench","x":367,"y":503,"w":90,"h":41}],"interactables":[{"id":"satchel","name":"旅行背包","x":465,"y":562,"reach":67,"action":"PREPARE","note":"satchel","canonical_status":"G","desc":"你整理好一小包换洗衣物、绳子和路上能吃的点心。轻装出发，比什么都带上更重要。"},{"id":"tea","name":"餐桌与热茶","x":607,"y":536,"reach":67,"action":"PREPARE","note":"tea","canonical_status":"G","desc":"餐桌上还留着热茶。旅途开始前，熟悉的家常气味让人安心。"},{"id":"family_photo","name":"旧相框","x":433,"y":413,"reach":65,"action":"PREPARE","note":"photo","canonical_status":"G","desc":"木框里是一张旧日合影。你决定把它留在原处，因为故乡永远会在这里。"},{"id":"window","name":"向海的窗","x":731,"y":415,"reach":69,"action":"OBSERVE","canonical_status":"G","desc":"窗外能看见树影和闪亮的海面。远方的天气和船期会成为下一段旅途的重要线索。"},{"id":"exit","name":"推门回村","x":510,"y":656,"reach":67,"action":"LEAVE","canonical_status":"G"}],"optional_notes":["satchel","tea","photo"]}}};
 const WHALE_SAVE='gmzh.whale-island.v1';
 const whaleObjects=Object.fromEntries(WHALE_DATA.interactables.map(item=>[item.id,item]));
-let whaleActive=false,whaleCanvas=null,whaleGrid=null,whaleCamera={scale:1,left:0,top:0};
+let whaleActive=false,whaleCanvas=null,whaleCamera={scale:1,left:0,top:0};
 const whaleNewGame=()=>({version:1,scene:'whale_island_departure_slice',x:348,y:584,faceX:0,faceY:1,stage:0,fishCaught:false,permission:false,windSeen:false,embarked:false,found:['home'],casts:0,elapsed:0,interior:null,roomX:500,roomY:546,homeNotes:[]});
 let whale=whaleNewGame(),whalePath=[],whaleFishing=null,whaleMessage='',whaleToast=0;
 function whaleRestore(raw){
@@ -4182,81 +4292,12 @@ function whaleExit(){
 }
 const whaleQuest=()=>WHALE_DATA.quest[Math.min(whale.stage,4)];
 const whaleDst=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-function whaleInsidePoly(x,y,points=WHALE_DATA.coastline){
- let inside=false;
- for(let i=0,j=points.length-1;i<points.length;j=i++){
-  const a=points[i],b=points[j];
-  if(((a[1]>y)!==(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]))inside=!inside;
- }
- return inside;
-}
-function whaleWalkable(x,y){
- if(!Number.isFinite(x)||!Number.isFinite(y)||x<22||x>1010||y<65||y>747)return false;
- const dock=WHALE_DATA.piers.some(p=>x>=p.x-12&&x<=p.x+p.w-5&&y>=p.y+7&&y<=p.y+p.h-9);
- if(!dock&&!whaleInsidePoly(x,y))return false;
- const pond=WHALE_DATA.swamp;
- if(((x-pond.x)/(pond.rx+7))**2+((y-pond.y)/(pond.ry+5))**2<1)return false;
- for(const b of WHALE_DATA.buildings){
-  // Collision footprints stop actors entering roofs/walls; door approaches remain traversable.
-  if(x>b.x-b.w*.5-8&&x<b.x+b.w*.5+8&&y>b.y-b.h*.48-16&&y<b.y+20)return false;
- }
- return true;
-}
-function whaleBuildGrid(){
- if(whaleGrid)return whaleGrid;
- const step=16,cols=64,rows=48,pass=new Uint8Array(cols*rows);
- for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)pass[y*cols+x]=+whaleWalkable((x+.5)*step,(y+.5)*step);
- return whaleGrid={step,cols,rows,pass};
-}
-function whaleCell(x,y){const g=whaleBuildGrid();return clamp(Math.floor(y/g.step),0,g.rows-1)*g.cols+clamp(Math.floor(x/g.step),0,g.cols-1)}
-function whaleNearestCell(x,y){
- const g=whaleBuildGrid(),raw=whaleCell(x,y);if(g.pass[raw])return raw;
- const cx=raw%g.cols,cy=Math.floor(raw/g.cols);
- for(let radius=1;radius<=16;radius++){
-  let winner=-1,best=Infinity;
-  for(let j=-radius;j<=radius;j++)for(let i=-radius;i<=radius;i++){
-   if(Math.max(Math.abs(i),Math.abs(j))!==radius)continue;
-   const xx=cx+i,yy=cy+j;if(xx<0||yy<0||xx>=g.cols||yy>=g.rows)continue;
-   const k=yy*g.cols+xx;if(!g.pass[k])continue;
-   const d=(xx+.5-x/g.step)**2+(yy+.5-y/g.step)**2;
-   if(d<best){winner=k;best=d}
-  }
-  if(winner>=0)return winner;
- }
- return -1;
-}
-function whaleRoute(start,end){
- const g=whaleBuildGrid(),source=whaleNearestCell(start.x,start.y),dest=whaleNearestCell(end.x,end.y);
- if(source<0||dest<0)return [];
- if(source===dest)return whaleWalkable(end.x,end.y)?[{x:end.x,y:end.y}]:[];
- const N=g.cols*g.rows,dist=new Float64Array(N),parent=new Int32Array(N),visited=new Uint8Array(N);
- dist.fill(Infinity);parent.fill(-1);dist[source]=0;
- // Binary heap: A* on 3072 or fewer fixed cells, no extra runtime dependencies.
- const heap=[];
- function push(node,cost){let p=heap.length;heap.push([node,cost]);while(p>0){const q=(p-1)>>1;if(heap[q][1]<=cost)break;heap[p]=heap[q];p=q}heap[p]=[node,cost]}
- function pop(){const item=heap[0],tail=heap.pop();if(heap.length){let p=0;while(true){let q=p*2+1;if(q>=heap.length)break;if(q+1<heap.length&&heap[q+1][1]<heap[q][1])q++;if(tail[1]<=heap[q][1])break;heap[p]=heap[q];p=q}heap[p]=tail}return item}
- const tx=dest%g.cols,ty=Math.floor(dest/g.cols);
- push(source,Math.hypot(source%g.cols-tx,Math.floor(source/g.cols)-ty));
- const directions=[[-1,0,1],[1,0,1],[0,-1,1],[0,1,1],[-1,-1,Math.SQRT2],[1,-1,Math.SQRT2],[-1,1,Math.SQRT2],[1,1,Math.SQRT2]];
- while(heap.length){
-  const [node]=pop();if(visited[node])continue;visited[node]=1;if(node===dest)break;
-  const x=node%g.cols,y=Math.floor(node/g.cols);
-  for(const [dx,dy,weight] of directions){
-   const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=g.cols||ny>=g.rows)continue;
-   const next=ny*g.cols+nx;if(!g.pass[next]||visited[next])continue;
-   if(dx&&dy&&(!g.pass[y*g.cols+nx]||!g.pass[ny*g.cols+x]))continue;
-   const nd=dist[node]+weight;
-   if(nd>=dist[next])continue;
-   dist[next]=nd;parent[next]=node;
-   push(next,nd+Math.hypot(nx-tx,ny-ty));
-  }
- }
- if(parent[dest]===-1)return [];
- let n=dest,route=[],guard=0;
- while(n!==source&&guard++<N){route.push({x:(n%g.cols+.5)*g.step,y:(Math.floor(n/g.cols)+.5)*g.step});n=parent[n];if(n<0)return []}
- route.reverse();if(whaleWalkable(end.x,end.y))route.push({x:end.x,y:end.y});
- return route;
-}
+// The V1.26 game and M2 traversal integration now share exact collision and A* rules.
+// The original scene-pixel coordinates remain intentionally NON-CANONICAL.
+const whaleNavigation=NenithWhaleNavigation.createNavigation(WHALE_DATA);
+function whaleInsidePoly(x,y,points=WHALE_DATA.coastline){return whaleNavigation.insidePoly(x,y,points)}
+function whaleWalkable(x,y){return whaleNavigation.walkable(x,y)}
+function whaleRoute(start,end){return whaleNavigation.route(start,end)}
 function whaleTravel(x,y){
  const path=whaleRoute(whale,{x,y});if(!path.length){whaleSay('那边无法通行，请沿小路走。');return false}
  whalePath=path;return true;

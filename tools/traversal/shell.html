@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Nenith Odyssey · Whale Island Traversal Slice</title><style>
+/*__TRAVERSAL_STYLE__*/
+</style></head><body>
+<div class="page">
+<header class="masthead"><div class="meta"><span class="brand">NENITH ODYSSEY <em>/</em> 研究旅行志</span><span>M2 → M4 / TRAVERSAL PROTOTYPE 009</span></div>
+<h1>鲸鱼岛 · <i>从家门走向大海</i></h1>
+<p class="lede">道路会引导脚步，海风会指向远方。这是连接真实根运动、寻路、碰撞与原有出航任务数据的<span>可操作技术样板</span>。</p>
+</header>
+<div class="layout"><section class="scenePanel"><div class="sceneTop"><span>WHALE ISLAND / EXISTING GAME LAYOUT</span><span id="sceneMeter">SCENE PIXELS ≠ CANON METRES</span></div>
+<div class="canvasWrap" id="canvasWrap"><canvas id="scene" aria-label="可以使用方向键、触控按钮或点击地面行走的鲸鱼岛实验场景"></canvas><div class="canvasHint">点击地面：自动寻路 · 点击标记：靠近目标 · 按 E：互动</div></div>
+<div class="sceneFooter"><span><i class="dot"></i> 真实 GLB 根骨骼轨道</span><span><i class="dot"></i> 原鲸鱼岛 A* 与障碍</span><span><i class="dot"></i> 独立测试存档</span></div>
+</section>
+<aside class="sidebar"><div class="chapter">CURRENT CHAPTER / 出发篇功能流程</div><div id="progress" class="progress"><span>1</span> / 4</div>
+<h2 id="questTitle">故乡的约定</h2><p id="questText">向米特问好，打听参加猎人考试的条件。</p>
+<div class="actionLine"><button id="navigate" type="button" class="mainBtn">前往目标 <span>➜</span></button><button id="interact" type="button" class="secondaryBtn">互动 E</button></div>
+<div class="message" id="message" role="status" aria-live="polite">正在加载场景…</div>
+<div class="hairline"></div>
+<div class="metricTitle">MOVEMENT ENGINE / 运动引擎</div>
+<div class="stat"><span>角色</span><strong>Gon / 实验模型</strong></div>
+<div class="stat"><span>动作与状态</span><strong id="mode">待机</strong></div>
+<div class="stat"><span>当前方向</span><strong id="heading">-90°</strong></div>
+<div class="stat"><span>累计路程</span><strong id="distance">0.00 场景单位</strong></div>
+<div class="stat"><span>根运动周期</span><strong id="cycles">0</strong></div>
+<div class="stat"><span>碰撞状态</span><strong id="collisions">可通行</strong></div>
+<div class="stat"><span>剩余路径节点</span><strong id="waypoints">0</strong></div>
+<div class="settings"><label><input id="run" type="checkbox"/> 奔跑模式（Shift）</label><label><input id="showRoute" type="checkbox" checked/> 显示 A* 路线</label></div>
+<button id="reset" type="button" class="resetBtn">重新开始独立样板</button>
+</aside></div>
+<section class="touchBar" aria-label="触控方向和互动操作"><div class="dpad"><button data-dx="0" data-dy="-1" aria-label="向上移动">↑</button><div><button data-dx="-1" data-dy="0" aria-label="向左移动">←</button><button data-dx="0" data-dy="1" aria-label="向下移动">↓</button><button data-dx="1" data-dy="0" aria-label="向右移动">→</button></div></div><div class="touchActions"><button id="touchRun" type="button">步行 / 奔跑</button><button id="touchInteract" type="button">互动 · E</button></div></section>
+<footer class="footer">NENITH ODYSSEY / M2 FUNCTIONAL VERTICAL SLICE <span>地图与任务坐标为既有游戏化补全，并非原作官方地图；人物、动画及相机均未获得正式美术验收。原版可玩游戏及其存档保持独立。</span></footer>
+</div><script>
+/*__ROOT_ENGINE__*/
+/*__NAV_ENGINE__*/
+/*__TRAVERSAL_ENGINE__*/
+const ISLAND=/*__ISLAND_DATA__*/null;
+const RIG_REPORT=/*__RIG_DATA__*/null;
+const MAP_IMAGE='/*__MAP_BASE64__*/';
+const SPRITE_IMAGE='/*__SPRITE_BASE64__*/';
+/*__TRAVERSAL_APP__*/
+</script></body></html>

@@ -1,3 +1,11 @@
+## 当前真实成果：Pre9 · 可玩运动整合里程碑（非正式美术）
+
+- 本轮不是独立检测仪表板：`tools/whale-traversal.html` 中已有可实际操作的鲸鱼岛整合样板，使用原地图图像、地图数据、A* 路线、房屋/沼泽/海岸碰撞，使用 GLB 真实根轨道驱动小杰的移动、奔跑与转身，支持 PC/触控、目标导航、互动、钓鱼时机及登船完整流程。
+- 与 V1.26 游戏共享同一份 `src/whale-navigation.js`，历史路线交叉验证 156 条零差异；旧任务仍需单独实测并保留原有存档。
+- 技术垂直切片已经具备 **互动→寻路→运动→障碍→任务→保存** 的端到端流程，弥补之前长期只增加检查工具、无法把系统连起来的问题。
+- **工程验收 != 正式美术验收：** 既有角色与地图仍是研究/功能原型；正式米制镜头和 Blender 美术仍未冻结，M3 资产通过数仍为 0，不能宣称高品质鲸鱼岛正式地图完成。
+- 下一项大目标：将该控制器的实际动作和原有游戏角色碰撞/输入统一，验证真实镜头和稳定脚底后，选定一套可编辑正式角色与建筑样板，开始 M3 小批量资源生产。禁止再按小工具频繁发布版本。
+
 ## Latest: V2.0 pre8 - the experimental Root translation loop is now continuous
 
 - [x] A separate Root-motion player consumes the actual `Root.translation` LINEAR tracks of eight GLB rigs, three clips each (24 real-source clips), accumulating each completed cycle exactly once. Deterministic `seek`, pause/speed and world-preserving clip switching tested.

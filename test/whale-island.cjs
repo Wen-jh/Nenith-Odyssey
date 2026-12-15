@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.join(__dirname,'..');
 const scene=JSON.parse(fs.readFileSync(path.join(root,'data/whale-island-v1.25.json'),'utf8'));
 const world=JSON.parse(fs.readFileSync(path.join(root,'data/canon-world-v1.24.json'),'utf8'));
-const source=fs.readFileSync(path.join(root,'src/whale-island.js'),'utf8').replace('/*WHALE_DATA*/null',JSON.stringify(scene))+'\n'+fs.readFileSync(path.join(root,'src/whale-interior.js'),'utf8');
+const source=fs.readFileSync(path.join(root,'src/whale-navigation.js'),'utf8')+'\n'+fs.readFileSync(path.join(root,'src/whale-island.js'),'utf8').replace('/*WHALE_DATA*/null',JSON.stringify(scene))+'\n'+fs.readFileSync(path.join(root,'src/whale-interior.js'),'utf8');
 const storage=new Map([['gmzh.tide-isle.v1','EXISTING_LEGACY_SAVE']]);
 const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
 const A={menu:'',dialog:null,keys:new Set(),joy:null,route:[],target:null,drill:false,spar:false};

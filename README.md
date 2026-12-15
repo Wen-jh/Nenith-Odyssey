@@ -1,3 +1,17 @@
+# Latest: V2.0 Pre9 — playable Whale Island traversal integration (M2/M4 experimental)
+
+**This is a gameplay milestone, not merely a QA dashboard.** The shared island collision + A* source was extracted from V1.26 without changing any of 156 audited historical routes. A new offline playable `tools/whale-traversal.html` combines the EXISTING island map and quest data with Gon’s real GLB-derived, cycle-safe root motion, heading-coupled movement, in-place turning, walk/run, wall blocking/sliding, click-to-path, keyboard/touch controls, moving camera, task interaction, fishing timing, departure, and a separate save namespace.
+
+- Open `tools/whale-traversal.html` after unpacking the project; no server or internet needed.
+- `npm run test:traversal` verifies the exact original route results, 8 experimental GLB actors, movement determinism, collision, 4 story gates, save isolation, and the generated standalone HTML.
+- `npm run test:browser:traversal` exercises all stages in desktop, phone portrait and landscape Chromium.
+- The original playable game `gmzh-tide-isle.html` now invokes the same shared navigation module. Its generated HTML hash **changes because of the code refactor**; it must be judged by actual game regressions, not by pretending the file is identical.
+- **Still not approved:** the old art, GLB animation quality, camera metres, native Blender inspection, mobile device performance and original Hunter Exam map. The new lab has its own `nenith.m2.whale-traversal-lab.v1` save and does NOT write old Whale Island or legacy saves. This existing game map remains a gameplay adaptation, not official canon coordinates.
+
+## How to play the new integrated slice
+
+Move with **WASD / arrows**, hold **Shift** or select run, click map to auto-route, press **E** to interact. Follow the objective card through Mito → Swamp Master (reel when the water splashes) → Mito → dock worker → ship. Mobile direction buttons and action buttons are included. The route/collider is exactly the same as the legacy Whale Island map. Visit the original `gmzh-tide-isle.html` for the existing house interior and the original gameplay.
+
 # V2.0 Pre8 - continuous root-motion playback (experimental)
 
 An independent M2 player now consumes actual GLB Root sampler keyframes from eight contact-motion prototype rigs and accumulates completed-cycle translation without teleporting. **Open `tools/root-motion-player.html` offline** to play/pause, seek 12 cycles, adjust speed and inspect genuine skinned mesh snapshots for Gon and Killua. The original game is untouched. Run `npm run test:root-motion`, `npm run test:browser:root-motion`; see `docs/ROOT_MOTION_PLAYBACK_V2.md`. **M2 is not frozen, M3 production assets approved: 0.**

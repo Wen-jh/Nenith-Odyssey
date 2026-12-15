@@ -164,6 +164,9 @@ def check_data(standards: dict, registry: dict, scene: dict, modules: dict) -> l
                         "whale-island", "whale-interior"}
     need(required_modules.issubset(set(module_names)),
          "build manifest: dropped working world/game module")
+    need("whale-navigation" in module_names and module_names.index("whale-navigation") < module_names.index("whale-island")
+         if "whale-island" in module_names else False,
+         "build manifest: shared Whale Island navigation must precede scene")
     need(module_names.index("whale-island") < module_names.index("whale-interior") <
          module_names.index("game") < module_names.index("ui")
          if required_modules.issubset(set(module_names)) else False,

@@ -2,9 +2,61 @@
   "schema_version": "2.0.0",
   "purpose": "Explicit legacy and canon module boundaries. Preserve execution order until each module is migrated.",
   "groups": [
-    {"id":"legacy_field_runtime", "stage":"LEGACY_SANDBOX", "modules":["harbor-map","island","navigation","terrain","artwork","actors","hunters","rig-sprites","field-characters","gon","nen","harbor-case","deer-freight","deer-case","pair-exam","exam","north-road","fog-rescue","license-case","trials"]},
-    {"id":"legacy_and_canon_services", "stage":"INTEGRATION", "modules":["world-systems","canon-world"]},
-    {"id":"whale_prototype", "stage":"NON_PRODUCTION_REFERENCE", "modules":["whale-island","whale-interior"]},
-    {"id":"legacy_game_and_ui", "stage":"LEGACY_COMPATIBILITY", "modules":["game","effects","spirits","render","party-ui","bestiary","ui"]}
+    {
+      "id": "legacy_field_runtime",
+      "stage": "LEGACY_SANDBOX",
+      "modules": [
+        "harbor-map",
+        "island",
+        "navigation",
+        "terrain",
+        "artwork",
+        "actors",
+        "hunters",
+        "rig-sprites",
+        "field-characters",
+        "gon",
+        "nen",
+        "harbor-case",
+        "deer-freight",
+        "deer-case",
+        "pair-exam",
+        "exam",
+        "north-road",
+        "fog-rescue",
+        "license-case",
+        "trials"
+      ]
+    },
+    {
+      "id": "legacy_and_canon_services",
+      "stage": "INTEGRATION",
+      "modules": [
+        "world-systems",
+        "canon-world"
+      ]
+    },
+    {
+      "id": "whale_prototype",
+      "stage": "NON_PRODUCTION_REFERENCE",
+      "modules": [
+        "whale-navigation",
+        "whale-island",
+        "whale-interior"
+      ]
+    },
+    {
+      "id": "legacy_game_and_ui",
+      "stage": "LEGACY_COMPATIBILITY",
+      "modules": [
+        "game",
+        "effects",
+        "spirits",
+        "render",
+        "party-ui",
+        "bestiary",
+        "ui"
+      ]
+    }
   ]
 }

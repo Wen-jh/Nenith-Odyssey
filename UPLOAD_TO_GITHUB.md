@@ -1,3 +1,5 @@
+**Current full-project handoff:** V2.0 Pre9 includes the working M2/M4 Whale Island traversal scene and all Git history. This ZIP contains an actual `.git` directory. The GitHub remote may still need a credential/connection from the recipient computer; a local commit is NOT proof of a remote push.
+
 # Nenith Odyssey · one-ZIP GitHub delivery
 
 This delivery ZIP contains the **entire checked-in source AND `.git/` history**. Unlike a plain source ZIP or Git bundle, the extracted directory is already a real Git working tree.
