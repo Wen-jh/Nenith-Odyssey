@@ -1,6 +1,6 @@
 {
   "name": "gmzh-tide-isle",
-  "version": "2.0.0-pre.2",
+  "version": "2.0.0-pre.3",
   "private": true,
   "description": "HUNTER x HUNTER fan prototype: M2 preproduction Golden Scene, legacy gameplay preserved",
   "scripts": {
@@ -15,12 +15,14 @@
     "test:canon": "node test/canon-world.cjs",
     "build:golden": "python3 tools/build_golden_scene.py",
     "test:foundation": "python3 tools/validate_foundation.py && python3 test/foundation/validators.py && node test/foundation/projection.cjs",
-    "test:preproduction": "npm run test:foundation && npm run test:assets && python3 tools/validate_project.py && python3 build.py && python3 tools/audit_legacy_rigs.py && node test/canon-world.cjs && node test/whale-island.cjs && node test/world-director.cjs",
+    "test:preproduction": "npm run test:foundation && npm run test:camera && npm run test:assets && python3 tools/validate_project.py && python3 build.py && python3 tools/audit_legacy_rigs.py && node test/canon-world.cjs && node test/whale-island.cjs && node test/world-director.cjs",
     "test:browser:foundation": "python3 test/browser_foundation.py",
     "gate:M2": "python3 tools/validate_foundation.py --gate M2",
     "gate:M3": "python3 tools/validate_foundation.py --gate M3",
     "test:assets": "python3 tools/audit_asset_pipeline.py --check && python3 test/foundation/asset_pipeline.py",
-    "test:browser:assets": "python3 test/browser_asset_readiness.py"
+    "test:browser:assets": "python3 test/browser_asset_readiness.py",
+    "test:camera": "node test/foundation/camera_audit.cjs && node tools/generate_camera_matrix.cjs --check",
+    "test:browser:camera": "python3 test/browser_camera_matrix.py"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100"

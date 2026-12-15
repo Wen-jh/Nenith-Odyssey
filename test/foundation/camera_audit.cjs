@@ -1,0 +1,38 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const data = path.resolve(__dirname, '../../data/foundation');
+const read = name => JSON.parse(fs.readFileSync(path.join(data, name),'utf8'));
+const S=read('standards-v2.json'), A=read('assets-v2.json'), L=read('golden-scene-v2.json');
+const QA=require('../../src/foundation/camera-audit.js');
+const m=QA.matrix(S,L,A);
+assert.equal(m.entries.length,12);
+assert.deepEqual(m.candidate_angles_deg,[35,45,55,60]);
+assert.equal(m.acceptance,'BLOCKED_REQUIRES_HUMAN_VISUAL_AND_DEVICE_REVIEW');
+assert(m.entries.every(e=>e.review_status==='CANDIDATE_NOT_VISUALLY_APPROVED'));
+assert.equal(QA.samplePoints(L,A).length,4+9*8);
+for(const e of m.entries){
+  assert(e.full_lot_fit.pixels_per_meter > 0);
+  assert(e.full_lot_fit.adult_px > e.full_lot_fit.teen_px);
+  assert(e.hero_follow.adult_px > e.hero_follow.teen_px);
+  assert(e.hero_follow.visible_ground_anchors > 0);
+  assert(e.hero_follow.visible_ground_anchors <= e.hero_follow.total_ground_anchors);
+  assert.equal(e.hero_follow.pixels_per_meter,S.camera.pixels_per_meter_reference);
+  assert.equal(e.safe_margin_px,24);
+}
+const get=(angle,width,height)=>m.entries.find(e=>e.elevation_deg===angle&&e.viewport[0]===width&&e.viewport[1]===height);
+assert(get(45,390,844).full_lot_fit.adolescent_below_candidate_legibility);
+assert(get(60,390,844).hero_follow.adolescent_below_candidate_legibility);
+assert(!get(45,1280,720).full_lot_fit.adolescent_below_candidate_legibility);
+assert(get(45,390,844).hero_follow.teen_px>get(45,390,844).full_lot_fit.teen_px);
+assert(get(35,390,844).hero_follow.teen_px>get(60,390,844).hero_follow.teen_px);
+assert.equal(read('acceptance-v2.json').status,'PENDING_VISUAL_ACCEPTANCE');
+const invalid = fn=>assert.throws(fn,Error);
+invalid(()=>QA.frame(S,L,A,{width:0,height:844},45));
+invalid(()=>QA.frame(S,L,A,{width:390,height:844},45,{safe_margin_px:195}));
+invalid(()=>QA.frame(S,L,A,{width:390,height:844},52));
+invalid(()=>QA.frame(S,{...L,objects:L.objects.filter(o=>o.id!=='teen_01')},A,{width:390,height:844},45));
+invalid(()=>QA.frame(S,L,{...A,assets:A.assets.filter(a=>a.asset_id!=='REF_ADULT')},{width:390,height:844},45));
+invalid(()=>QA.frame(S,L,A,{width:390,height:844},NaN));
+console.log('PASS M2 camera audit: 12 viewport/elevation cases, framing risk checks, 6 negative cases, gate remains closed');

@@ -22,4 +22,4 @@ jobs:
       - name: Foundation, code and world-data checks
         run: npm run test:preproduction
       - name: Verify no generated build drift
-        run: git diff --exit-code -- gmzh-tide-isle.html tools/golden-scene.html docs/asset-gap-report-v2.json docs/ASSET_GAPS_V2.md tools/asset-readiness.html
+        run: git diff --exit-code -- gmzh-tide-isle.html tools/golden-scene.html docs/asset-gap-report-v2.json docs/ASSET_GAPS_V2.md tools/asset-readiness.html docs/camera-matrix-v2.json docs/CAMERA_MATRIX_V2.md tools/camera-matrix.html

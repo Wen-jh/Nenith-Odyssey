@@ -1,3 +1,9 @@
+# Nenith Odyssey V2.0 pre3 / Camera comparison under M2
+
+**NEW:** Open [`tools/camera-matrix.html`](tools/camera-matrix.html) to compare 4 camera angles, 3 screen layouts and 2 framing choices. Machine-generated figures: [`docs/CAMERA_MATRIX_V2.md`](docs/CAMERA_MATRIX_V2.md). They expose mobile legibility risks **without approving or freezing art**. Run `npm run test:camera`; full QA: [`docs/QA_M2_PRE3.md`](docs/QA_M2_PRE3.md). For the one-ZIP GitHub workflow: [`UPLOAD_TO_GITHUB.md`](UPLOAD_TO_GITHUB.md).
+
+---
+
 # Nenith Odyssey | HUNTER x HUNTER Open-world Fan Game
 
 **NEW · V2.0 pre2：资源标准门禁持续开发（不扩图）**。先打开 [`tools/asset-readiness.html`](tools/asset-readiness.html) 查看 8 套旧角色、缺少的动画和 5 类正式资产缺口。机器审计：`npm run test:assets`；总体进度：[`docs/ROADMAP_AND_STATUS.md`](docs/ROADMAP_AND_STATUS.md)；修改与质量报告：[`CHANGELOG-2.0.0-pre2.md`](CHANGELOG-2.0.0-pre2.md)。旧游戏仍可在原 `gmzh-tide-isle.html` 试玩，世界观/存档没有改变。M2/M3 仍未通过艺术验收。

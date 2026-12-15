@@ -1,0 +1,408 @@
+{
+  "schema_version": "2.0.3",
+  "phase": "M2_CANDIDATE_NOT_FROZEN",
+  "methodology": "Projected axis-aligned proxy corners plus ground lot; orthographic. Full-fit accounts for 24px safe margins. Hero-follow centers teen foot at 50% width/70% height. No actual HUD occlusion or visual art judgment.",
+  "proposed_adult_legibility_px": 48,
+  "candidate_angles_deg": [
+    35,
+    45,
+    55,
+    60
+  ],
+  "entries": [
+    {
+      "elevation_deg": 35,
+      "viewport": [
+        1280,
+        720
+      ],
+      "safe_margin_px": 24,
+      "lot_unit_bounds": {
+        "width_m_projected": 12.73,
+        "height_m_projected": 9.07
+      },
+      "full_lot_fit": {
+        "pixels_per_meter": 74.11,
+        "adult_px": 104.42,
+        "teen_px": 89.24,
+        "adult_below_candidate_legibility": false,
+        "adolescent_below_candidate_legibility": false
+      },
+      "hero_follow": {
+        "pixels_per_meter": 62,
+        "adult_px": 87.35,
+        "teen_px": 74.66,
+        "adolescent_below_candidate_legibility": false,
+        "visible_ground_anchors": 8,
+        "total_ground_anchors": 8,
+        "missing_ground_anchors": []
+      },
+      "review_status": "CANDIDATE_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "elevation_deg": 35,
+      "viewport": [
+        390,
+        844
+      ],
+      "safe_margin_px": 24,
+      "lot_unit_bounds": {
+        "width_m_projected": 12.73,
+        "height_m_projected": 9.07
+      },
+      "full_lot_fit": {
+        "pixels_per_meter": 26.87,
+        "adult_px": 37.86,
+        "teen_px": 32.36,
+        "adult_below_candidate_legibility": true,
+        "adolescent_below_candidate_legibility": true
+      },
+      "hero_follow": {
+        "pixels_per_meter": 62,
+        "adult_px": 87.35,
+        "teen_px": 74.66,
+        "adolescent_below_candidate_legibility": false,
+        "visible_ground_anchors": 3,
+        "total_ground_anchors": 8,
+        "missing_ground_anchors": [
+          "house_01",
+          "child_01",
+          "tree_01",
+          "crate_01",
+          "lamp_01"
+        ]
+      },
+      "review_status": "CANDIDATE_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "elevation_deg": 35,
+      "viewport": [
+        844,
+        390
+      ],
+      "safe_margin_px": 24,
+      "lot_unit_bounds": {
+        "width_m_projected": 12.73,
+        "height_m_projected": 9.07
+      },
+      "full_lot_fit": {
+        "pixels_per_meter": 37.72,
+        "adult_px": 53.14,
+        "teen_px": 45.42,
+        "adult_below_candidate_legibility": false,
+        "adolescent_below_candidate_legibility": true
+      },
+      "hero_follow": {
+        "pixels_per_meter": 62,
+        "adult_px": 87.35,
+        "teen_px": 74.66,
+        "adolescent_below_candidate_legibility": false,
+        "visible_ground_anchors": 5,
+        "total_ground_anchors": 8,
+        "missing_ground_anchors": [
+          "child_01",
+          "tree_01",
+          "lamp_01"
+        ]
+      },
+      "review_status": "CANDIDATE_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "elevation_deg": 45,
+      "viewport": [
+        1280,
+        720
+      ],
+      "safe_margin_px": 24,
+      "lot_unit_bounds": {
+        "width_m_projected": 12.73,
+        "height_m_projected": 10.32
+      },
+      "full_lot_fit": {
+        "pixels_per_meter": 65.15,
+        "adult_px": 79.23,
+        "teen_px": 67.72,
+        "adult_below_candidate_legibility": false,
+        "adolescent_below_candidate_legibility": false
+      },
+      "hero_follow": {
+        "pixels_per_meter": 62,
+        "adult_px": 75.41,
+        "teen_px": 64.45,
+        "adolescent_below_candidate_legibility": false,
+        "visible_ground_anchors": 8,
+        "total_ground_anchors": 8,
+        "missing_ground_anchors": []
+      },
+      "review_status": "CANDIDATE_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "elevation_deg": 45,
+      "viewport": [
+        390,
+        844
+      ],
+      "safe_margin_px": 24,
+      "lot_unit_bounds": {
+        "width_m_projected": 12.73,
+        "height_m_projected": 10.32
+      },
+      "full_lot_fit": {
+        "pixels_per_meter": 26.87,
+        "adult_px": 32.68,
+        "teen_px": 27.93,
+        "adult_below_candidate_legibility": true,
+        "adolescent_below_candidate_legibility": true
+      },
+      "hero_follow": {
+        "pixels_per_meter": 62,
+        "adult_px": 75.41,
+        "teen_px": 64.45,
+        "adolescent_below_candidate_legibility": false,
+        "visible_ground_anchors": 3,
+        "total_ground_anchors": 8,
+        "missing_ground_anchors": [
+          "house_01",
+          "child_01",
+          "tree_01",
+          "crate_01",
+          "lamp_01"
+        ]
+      },
+      "review_status": "CANDIDATE_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "elevation_deg": 45,
+      "viewport": [
+        844,
+        390
+      ],
+      "safe_margin_px": 24,
+      "lot_unit_bounds": {
+        "width_m_projected": 12.73,
+        "height_m_projected": 10.32
+      },
+      "full_lot_fit": {
+        "pixels_per_meter": 33.15,
+        "adult_px": 40.32,
+        "teen_px": 34.46,
+        "adult_below_candidate_legibility": true,
+        "adolescent_below_candidate_legibility": true
+      },
+      "hero_follow": {
+        "pixels_per_meter": 62,
+        "adult_px": 75.41,
+        "teen_px": 64.45,
+        "adolescent_below_candidate_legibility": false,
+        "visible_ground_anchors": 4,
+        "total_ground_anchors": 8,
+        "missing_ground_anchors": [
+          "adult_01",
+          "child_01",
+          "tree_01",
+          "lamp_01"
+        ]
+      },
+      "review_status": "CANDIDATE_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "elevation_deg": 55,
+      "viewport": [
+        1280,
+        720
+      ],
+      "safe_margin_px": 24,
+      "lot_unit_bounds": {
+        "width_m_projected": 12.73,
+        "height_m_projected": 11.25
+      },
+      "full_lot_fit": {
+        "pixels_per_meter": 59.73,
+        "adult_px": 58.93,
+        "teen_px": 50.37,
+        "adult_below_candidate_legibility": false,
+        "adolescent_below_candidate_legibility": false
+      },
+      "hero_follow": {
+        "pixels_per_meter": 62,
+        "adult_px": 61.17,
+        "teen_px": 52.28,
+        "adolescent_below_candidate_legibility": false,
+        "visible_ground_anchors": 8,
+        "total_ground_anchors": 8,
+        "missing_ground_anchors": []
+      },
+      "review_status": "CANDIDATE_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "elevation_deg": 55,
+      "viewport": [
+        390,
+        844
+      ],
+      "safe_margin_px": 24,
+      "lot_unit_bounds": {
+        "width_m_projected": 12.73,
+        "height_m_projected": 11.25
+      },
+      "full_lot_fit": {
+        "pixels_per_meter": 26.87,
+        "adult_px": 26.51,
+        "teen_px": 22.66,
+        "adult_below_candidate_legibility": true,
+        "adolescent_below_candidate_legibility": true
+      },
+      "hero_follow": {
+        "pixels_per_meter": 62,
+        "adult_px": 61.17,
+        "teen_px": 52.28,
+        "adolescent_below_candidate_legibility": false,
+        "visible_ground_anchors": 3,
+        "total_ground_anchors": 8,
+        "missing_ground_anchors": [
+          "house_01",
+          "child_01",
+          "tree_01",
+          "crate_01",
+          "lamp_01"
+        ]
+      },
+      "review_status": "CANDIDATE_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "elevation_deg": 55,
+      "viewport": [
+        844,
+        390
+      ],
+      "safe_margin_px": 24,
+      "lot_unit_bounds": {
+        "width_m_projected": 12.73,
+        "height_m_projected": 11.25
+      },
+      "full_lot_fit": {
+        "pixels_per_meter": 30.4,
+        "adult_px": 29.99,
+        "teen_px": 25.63,
+        "adult_below_candidate_legibility": true,
+        "adolescent_below_candidate_legibility": true
+      },
+      "hero_follow": {
+        "pixels_per_meter": 62,
+        "adult_px": 61.17,
+        "teen_px": 52.28,
+        "adolescent_below_candidate_legibility": false,
+        "visible_ground_anchors": 4,
+        "total_ground_anchors": 8,
+        "missing_ground_anchors": [
+          "adult_01",
+          "child_01",
+          "tree_01",
+          "lamp_01"
+        ]
+      },
+      "review_status": "CANDIDATE_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "elevation_deg": 60,
+      "viewport": [
+        1280,
+        720
+      ],
+      "safe_margin_px": 24,
+      "lot_unit_bounds": {
+        "width_m_projected": 12.73,
+        "height_m_projected": 11.59
+      },
+      "full_lot_fit": {
+        "pixels_per_meter": 57.98,
+        "adult_px": 49.86,
+        "teen_px": 42.61,
+        "adult_below_candidate_legibility": false,
+        "adolescent_below_candidate_legibility": true
+      },
+      "hero_follow": {
+        "pixels_per_meter": 62,
+        "adult_px": 53.32,
+        "teen_px": 45.57,
+        "adolescent_below_candidate_legibility": true,
+        "visible_ground_anchors": 7,
+        "total_ground_anchors": 8,
+        "missing_ground_anchors": [
+          "lamp_01"
+        ]
+      },
+      "review_status": "CANDIDATE_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "elevation_deg": 60,
+      "viewport": [
+        390,
+        844
+      ],
+      "safe_margin_px": 24,
+      "lot_unit_bounds": {
+        "width_m_projected": 12.73,
+        "height_m_projected": 11.59
+      },
+      "full_lot_fit": {
+        "pixels_per_meter": 26.87,
+        "adult_px": 23.11,
+        "teen_px": 19.75,
+        "adult_below_candidate_legibility": true,
+        "adolescent_below_candidate_legibility": true
+      },
+      "hero_follow": {
+        "pixels_per_meter": 62,
+        "adult_px": 53.32,
+        "teen_px": 45.57,
+        "adolescent_below_candidate_legibility": true,
+        "visible_ground_anchors": 3,
+        "total_ground_anchors": 8,
+        "missing_ground_anchors": [
+          "house_01",
+          "child_01",
+          "tree_01",
+          "crate_01",
+          "lamp_01"
+        ]
+      },
+      "review_status": "CANDIDATE_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "elevation_deg": 60,
+      "viewport": [
+        844,
+        390
+      ],
+      "safe_margin_px": 24,
+      "lot_unit_bounds": {
+        "width_m_projected": 12.73,
+        "height_m_projected": 11.59
+      },
+      "full_lot_fit": {
+        "pixels_per_meter": 29.51,
+        "adult_px": 25.38,
+        "teen_px": 21.69,
+        "adult_below_candidate_legibility": true,
+        "adolescent_below_candidate_legibility": true
+      },
+      "hero_follow": {
+        "pixels_per_meter": 62,
+        "adult_px": 53.32,
+        "teen_px": 45.57,
+        "adolescent_below_candidate_legibility": true,
+        "visible_ground_anchors": 4,
+        "total_ground_anchors": 8,
+        "missing_ground_anchors": [
+          "adult_01",
+          "child_01",
+          "tree_01",
+          "lamp_01"
+        ]
+      },
+      "review_status": "CANDIDATE_NOT_VISUALLY_APPROVED"
+    }
+  ],
+  "acceptance": "BLOCKED_REQUIRES_HUMAN_VISUAL_AND_DEVICE_REVIEW"
+}

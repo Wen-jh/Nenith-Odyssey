@@ -1,0 +1,30 @@
+# Nenith Odyssey · one-ZIP GitHub delivery
+
+This delivery ZIP contains the **entire checked-in source AND `.git/` history**. Unlike a plain source ZIP or Git bundle, the extracted directory is already a real Git working tree.
+
+## Upload from a computer with Git and access to GitHub
+
+1. Extract the ZIP. Open a terminal **inside the `Nenith-Odyssey` folder** (the folder that contains `.git`, `README.md` and `package.json`).
+2. Use a new GitHub token (do not re-use any token previously shared in chat), or your SSH key. Never paste credentials into the repository.
+3. Run:
+
+```sh
+git status
+git log -1 --oneline
+git remote set-url origin https://github.com/Wen-jh/Nenith-Odyssey.git
+bash tools/push_github.sh
+```
+
+The supplied push helper first checks GitHub's current `main`. It does **not** force-push: if histories conflict, it pushes a separate `import/` branch instead of replacing `main`. The helper prompts invisibly for a *new* token when running interactively with HTTPS. On Windows, use Git Bash.
+
+Do not upload the ZIP as a single file to a GitHub repository page: that would store an archive, not populate the repository. The correct action is to **extract, then Git push**.
+
+## Local verification
+
+```sh
+npm run test:preproduction
+npm run test:camera
+node tools/generate_camera_matrix.cjs --check
+```
+
+The current stage is M2, pending human review. No production camera or official game art is claimed to be approved.
