@@ -2,3 +2,18 @@ node_modules/
 __pycache__/
 *.pyc
 captures/
+
+# Local credentials, packaging and editor state
+.env
+.env.*
+!.env.example
+*.pat
+*.pem
+*.key
+*.p12
+*.bundle
+*.zip
+*.tar.gz
+.DS_Store
+.vscode/
+.idea/

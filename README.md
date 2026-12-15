@@ -1,3 +1,9 @@
+# Nenith Odyssey | HUNTER x HUNTER Open-world Fan Game
+
+**GitHub migration:** [Wen-jh/Nenith-Odyssey](https://github.com/Wen-jh/Nenith-Odyssey). The latest working project is the **V2.0 preproduction foundation**; M2 visual and camera acceptance is pending. The code, earlier story prototypes, tests and model sources are preserved. See [GitHub migration instructions](docs/GITHUB_MIGRATION.md) and run `npm run test:preproduction` before further changes. This project is an unofficial fan prototype; review IP permissions before any public release.
+
+---
+
 # HUNTER x HUNTER Game Prototype / V2.0 Foundation Preview
 
 ![Golden reference stage preview](docs/golden-scene-v2-desktop.png)
