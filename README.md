@@ -1,3 +1,10 @@
+
+## V2.0 Pre6: fixed-scale GLB model trials and real mesh ground contacts
+
+Current technical phase remains **M2 / NOT APPROVED**. Eight experimental metric-candidate GLBs in `character/metric_trials/` use **one fixed uniform scene scale** per character, rather than re-sizing every animation frame. They preserve legacy source meshes/bones/animations exactly. The measurements are based on game-side candidate height classes, not claimed official character heights. The new `tools/metric-rig-review.html` is a self-contained visual review of actual skinned poses (8 actors × 6 actions) against one reference doorway. `data/foundation/rig-metric-audit-v2.json` records 24 foot-slide warnings for walk/run/turn clips. No visual approval or Blender-native review occurred; production acceptance stays zero.
+
+Run `npm run test:metric` and optional browser review `npm run test:browser:metric`. See `docs/METRIC_RIG_CALIBRATION_V2.md` and `CHANGELOG-2.0.0-pre6.md`.
+
 ## V2.0 pre5 · M2 rig animation feasibility (2026-12-15)
 
 8 character rigs now have **separate M2 trial GLBs** with real `turn/interact/hurt` skeletal animation channels (six clips total per trial). The original GLBs/WebP and game remain unchanged; these are **unapproved rig experiments**, not final characters. Open `tools/rig-motion-lab.html` and inspect `docs/rig-motion-mesh-contact-sheet-v2.png`; run `npm run test:rig-trials` and `npm run test:browser:rigs`. Details: `docs/RIG_MOTION_TRIAL_V2.md`. M2 camera/scale sign-off remains pending; M3 approved models: 0.

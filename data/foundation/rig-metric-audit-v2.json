@@ -1,0 +1,1533 @@
+{
+  "schema_version": "2.0.0",
+  "status": "DIAGNOSTIC_ONLY_NO_PRODUCTION_APPROVAL",
+  "source_class": "G",
+  "source_standards": "GMZH_FOUNDATION_CANDIDATE_V2",
+  "camera_accepted": false,
+  "scale_accepted": false,
+  "m3_assets_approved": 0,
+  "unit_note": "Experimental visual conversion; not canonical character heights",
+  "diagnostic_method": "actual skinned GLB mesh and Foot.L/R influence, 25+ samples/clip",
+  "thresholds_m": {
+    "ground_penetration": 0.025,
+    "grounded_foot_slide": 0.055,
+    "both_feet_hover": 0.055
+  },
+  "total_rigs": 8,
+  "total_clips": 48,
+  "warning_clip_instances": 24,
+  "characters": [
+    {
+      "stem": "courier",
+      "human_class": "adult",
+      "target_display_height_m": 1.72,
+      "measured_idle_authoring_height_units": 3.10418,
+      "measured_idle_base_z_units": -0.074,
+      "meters_per_legacy_authoring_unit_candidate": 0.5540915569,
+      "ground_origin_adjustment_m_candidate": 0.0410028003,
+      "idle_normalized_height_m": 1.72,
+      "source_sha256": "827056ae0c2bf3b3d6a05594b0845f25818606a83ada02756bd141cc8c81b866",
+      "candidate_sha256": "8be72ebc0a9e766ef592d9c727f8403af72cc646278af0cd26ed42284438e1c8",
+      "candidate_path": "character/metric_trials/courier-metric-candidate.glb",
+      "clip_diagnostics": {
+        "idle": {
+          "duration_s": 1.2,
+          "samples": 37,
+          "lowest_mesh_z_m": -0.007203,
+          "max_mesh_z_m": 1.727158,
+          "ground_penetration_m": 0.007203,
+          "max_both_feet_hover_m": 0.007203,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 37,
+            "R": 37
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              -0.007203,
+              0.007203
+            ],
+            "R": [
+              -0.007203,
+              0.007203
+            ]
+          },
+          "warnings": []
+        },
+        "walk": {
+          "duration_s": 0.82,
+          "samples": 36,
+          "lowest_mesh_z_m": 0.010801,
+          "max_mesh_z_m": 1.7199,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.011082,
+          "grounded_foot_slide_m": {
+            "L": 0.168395,
+            "R": 0.188391
+          },
+          "contact_sample_count": {
+            "L": 27,
+            "R": 24
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.010801,
+              0.081404
+            ],
+            "R": [
+              0.010801,
+              0.081404
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "run": {
+          "duration_s": 0.63,
+          "samples": 35,
+          "lowest_mesh_z_m": 0.010469,
+          "max_mesh_z_m": 1.7199,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.011111,
+          "grounded_foot_slide_m": {
+            "L": 0.199298,
+            "R": 0.221625
+          },
+          "contact_sample_count": {
+            "L": 26,
+            "R": 24
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.010469,
+              0.136813
+            ],
+            "R": [
+              0.010469,
+              0.136813
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "turn": {
+          "duration_s": 0.95,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.7199,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.075567,
+            "R": 0.075567
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "interact": {
+          "duration_s": 1.28,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.7199,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": []
+        },
+        "hurt": {
+          "duration_s": 1.12,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.719976,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": []
+        }
+      },
+      "warning_clips": [
+        "walk",
+        "run",
+        "turn"
+      ],
+      "approval": "BLOCKED_PENDING_BLENDER_AND_VISUAL_QA"
+    },
+    {
+      "stem": "gon",
+      "human_class": "adolescent",
+      "target_display_height_m": 1.47,
+      "measured_idle_authoring_height_units": 3.180595,
+      "measured_idle_base_z_units": -0.074,
+      "meters_per_legacy_authoring_unit_candidate": 0.4621776434,
+      "ground_origin_adjustment_m_candidate": 0.0342011666,
+      "idle_normalized_height_m": 1.47,
+      "source_sha256": "4252be2009c059d11134740b9600b4a7fd387f5870845a85e240bf79cd65aad1",
+      "candidate_sha256": "68c5edc99a0ce9008d116495f79a0d0c0ab67ec079272db4745286c3cc0afe5d",
+      "candidate_path": "character/metric_trials/gon-metric-candidate.glb",
+      "clip_diagnostics": {
+        "idle": {
+          "duration_s": 1.2,
+          "samples": 37,
+          "lowest_mesh_z_m": -0.006008,
+          "max_mesh_z_m": 1.477222,
+          "ground_penetration_m": 0.006008,
+          "max_both_feet_hover_m": 0.006008,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 37,
+            "R": 37
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              -0.006008,
+              0.006008
+            ],
+            "R": [
+              -0.006008,
+              0.006008
+            ]
+          },
+          "warnings": []
+        },
+        "walk": {
+          "duration_s": 0.82,
+          "samples": 36,
+          "lowest_mesh_z_m": 0.009009,
+          "max_mesh_z_m": 1.46849,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.009244,
+          "grounded_foot_slide_m": {
+            "L": 0.13161,
+            "R": 0.15714
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 28
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.009009,
+              0.067901
+            ],
+            "R": [
+              0.009009,
+              0.067901
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "run": {
+          "duration_s": 0.63,
+          "samples": 35,
+          "lowest_mesh_z_m": 0.008732,
+          "max_mesh_z_m": 1.467809,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.009268,
+          "grounded_foot_slide_m": {
+            "L": 0.168114,
+            "R": 0.184861
+          },
+          "contact_sample_count": {
+            "L": 26,
+            "R": 24
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.008732,
+              0.114118
+            ],
+            "R": [
+              0.008732,
+              0.114118
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "turn": {
+          "duration_s": 0.95,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.467809,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.062992,
+            "R": 0.062992
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "interact": {
+          "duration_s": 1.28,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.497175,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": []
+        },
+        "hurt": {
+          "duration_s": 1.12,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.480736,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": []
+        }
+      },
+      "warning_clips": [
+        "walk",
+        "run",
+        "turn"
+      ],
+      "approval": "BLOCKED_PENDING_BLENDER_AND_VISUAL_QA"
+    },
+    {
+      "stem": "killua",
+      "human_class": "adolescent",
+      "target_display_height_m": 1.47,
+      "measured_idle_authoring_height_units": 3.073241,
+      "measured_idle_base_z_units": -0.074,
+      "meters_per_legacy_authoring_unit_candidate": 0.4783224513,
+      "ground_origin_adjustment_m_candidate": 0.0353958831,
+      "idle_normalized_height_m": 1.47,
+      "source_sha256": "0a0c790e8e20fd85b102ca01829c7e4f82d2b77bacbf5d7d0a4cfa1870d79b60",
+      "candidate_sha256": "65a93d90c40c4cc5ce41ed252df45a5bed60a9a415d8c1e60e1815ee1e52620f",
+      "candidate_path": "character/metric_trials/killua-metric-candidate.glb",
+      "clip_diagnostics": {
+        "idle": {
+          "duration_s": 1.2,
+          "samples": 37,
+          "lowest_mesh_z_m": -0.006218,
+          "max_mesh_z_m": 1.474376,
+          "ground_penetration_m": 0.006218,
+          "max_both_feet_hover_m": 0.006218,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 37,
+            "R": 37
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              -0.006218,
+              0.006218
+            ],
+            "R": [
+              -0.006218,
+              0.006218
+            ]
+          },
+          "warnings": []
+        },
+        "walk": {
+          "duration_s": 0.82,
+          "samples": 36,
+          "lowest_mesh_z_m": 0.009324,
+          "max_mesh_z_m": 1.471484,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.009566,
+          "grounded_foot_slide_m": {
+            "L": 0.133476,
+            "R": 0.16276
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 28
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.009324,
+              0.070272
+            ],
+            "R": [
+              0.009324,
+              0.070272
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "run": {
+          "duration_s": 0.63,
+          "samples": 35,
+          "lowest_mesh_z_m": 0.009037,
+          "max_mesh_z_m": 1.471484,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.009592,
+          "grounded_foot_slide_m": {
+            "L": 0.173339,
+            "R": 0.191319
+          },
+          "contact_sample_count": {
+            "L": 26,
+            "R": 24
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.009037,
+              0.118105
+            ],
+            "R": [
+              0.009037,
+              0.118105
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "turn": {
+          "duration_s": 0.95,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.471484,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.065192,
+            "R": 0.065192
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "interact": {
+          "duration_s": 1.28,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.506848,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": []
+        },
+        "hurt": {
+          "duration_s": 1.12,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.471484,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": []
+        }
+      },
+      "warning_clips": [
+        "walk",
+        "run",
+        "turn"
+      ],
+      "approval": "BLOCKED_PENDING_BLENDER_AND_VISUAL_QA"
+    },
+    {
+      "stem": "kurapika",
+      "human_class": "adult",
+      "target_display_height_m": 1.72,
+      "measured_idle_authoring_height_units": 3.104702,
+      "measured_idle_base_z_units": -0.074,
+      "meters_per_legacy_authoring_unit_candidate": 0.5539984312,
+      "ground_origin_adjustment_m_candidate": 0.040995909,
+      "idle_normalized_height_m": 1.72,
+      "source_sha256": "b54e3686df37e5bfab746dd8e261d2350ab297798e52eeb7f1b9eb7799eb5e55",
+      "candidate_sha256": "aa25566bd39c36ce0b468d1994a923168a1202b4d8959558c82901f33d215a0f",
+      "candidate_path": "character/metric_trials/kurapika-metric-candidate.glb",
+      "clip_diagnostics": {
+        "idle": {
+          "duration_s": 1.2,
+          "samples": 37,
+          "lowest_mesh_z_m": -0.007202,
+          "max_mesh_z_m": 1.727211,
+          "ground_penetration_m": 0.007202,
+          "max_both_feet_hover_m": 0.007202,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 37,
+            "R": 37
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              -0.007202,
+              0.007202
+            ],
+            "R": [
+              -0.007202,
+              0.007202
+            ]
+          },
+          "warnings": []
+        },
+        "walk": {
+          "duration_s": 0.82,
+          "samples": 36,
+          "lowest_mesh_z_m": 0.010799,
+          "max_mesh_z_m": 1.719611,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.01108,
+          "grounded_foot_slide_m": {
+            "L": 0.168367,
+            "R": 0.188359
+          },
+          "contact_sample_count": {
+            "L": 27,
+            "R": 24
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.010799,
+              0.08139
+            ],
+            "R": [
+              0.010799,
+              0.08139
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "run": {
+          "duration_s": 0.63,
+          "samples": 35,
+          "lowest_mesh_z_m": 0.010467,
+          "max_mesh_z_m": 1.719611,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.011109,
+          "grounded_foot_slide_m": {
+            "L": 0.199264,
+            "R": 0.221588
+          },
+          "contact_sample_count": {
+            "L": 26,
+            "R": 24
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.010467,
+              0.13679
+            ],
+            "R": [
+              0.010467,
+              0.13679
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "turn": {
+          "duration_s": 0.95,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.719611,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.075555,
+            "R": 0.075555
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "interact": {
+          "duration_s": 1.28,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.719611,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": []
+        },
+        "hurt": {
+          "duration_s": 1.12,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.720708,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": []
+        }
+      },
+      "warning_clips": [
+        "walk",
+        "run",
+        "turn"
+      ],
+      "approval": "BLOCKED_PENDING_BLENDER_AND_VISUAL_QA"
+    },
+    {
+      "stem": "leorio",
+      "human_class": "adult",
+      "target_display_height_m": 1.72,
+      "measured_idle_authoring_height_units": 3.069588,
+      "measured_idle_base_z_units": -0.074,
+      "meters_per_legacy_authoring_unit_candidate": 0.5603357401,
+      "ground_origin_adjustment_m_candidate": 0.0414648702,
+      "idle_normalized_height_m": 1.72,
+      "source_sha256": "a652852fc91d55f091d6f3661ac5b061669651e730e67774c4e9f9c1c2a3b4f7",
+      "candidate_sha256": "326e7cd8570b89d8093303514239084c0fdf907267f7b61c8ffbfa14b67169f7",
+      "candidate_path": "character/metric_trials/leorio-metric-candidate.glb",
+      "clip_diagnostics": {
+        "idle": {
+          "duration_s": 1.2,
+          "samples": 37,
+          "lowest_mesh_z_m": -0.007284,
+          "max_mesh_z_m": 1.727283,
+          "ground_penetration_m": 0.007284,
+          "max_both_feet_hover_m": 0.007284,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 37,
+            "R": 37
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              -0.007284,
+              0.007284
+            ],
+            "R": [
+              -0.007284,
+              0.007284
+            ]
+          },
+          "warnings": []
+        },
+        "walk": {
+          "duration_s": 0.82,
+          "samples": 36,
+          "lowest_mesh_z_m": 0.010923,
+          "max_mesh_z_m": 1.71967,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.011207,
+          "grounded_foot_slide_m": {
+            "L": 0.171838,
+            "R": 0.190514
+          },
+          "contact_sample_count": {
+            "L": 27,
+            "R": 24
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.010923,
+              0.082321
+            ],
+            "R": [
+              0.010923,
+              0.082321
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "run": {
+          "duration_s": 0.63,
+          "samples": 35,
+          "lowest_mesh_z_m": 0.010587,
+          "max_mesh_z_m": 1.71967,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.011236,
+          "grounded_foot_slide_m": {
+            "L": 0.203089,
+            "R": 0.224122
+          },
+          "contact_sample_count": {
+            "L": 26,
+            "R": 24
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.010587,
+              0.138355
+            ],
+            "R": [
+              0.010587,
+              0.138355
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "turn": {
+          "duration_s": 0.95,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.71967,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.076419,
+            "R": 0.076419
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "interact": {
+          "duration_s": 1.28,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.71967,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": []
+        },
+        "hurt": {
+          "duration_s": 1.12,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.720566,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": []
+        }
+      },
+      "warning_clips": [
+        "walk",
+        "run",
+        "turn"
+      ],
+      "approval": "BLOCKED_PENDING_BLENDER_AND_VISUAL_QA"
+    },
+    {
+      "stem": "resident",
+      "human_class": "adult",
+      "target_display_height_m": 1.72,
+      "measured_idle_authoring_height_units": 3.104702,
+      "measured_idle_base_z_units": -0.074,
+      "meters_per_legacy_authoring_unit_candidate": 0.5539984312,
+      "ground_origin_adjustment_m_candidate": 0.040995909,
+      "idle_normalized_height_m": 1.72,
+      "source_sha256": "fa8312acfdb70b615c21e15986a91a113b7df42f2a0bea61a3a1bcac37377a97",
+      "candidate_sha256": "77de4eae85d4783466d52ad322513f560beccfcbea8aed05f770699963620a63",
+      "candidate_path": "character/metric_trials/resident-metric-candidate.glb",
+      "clip_diagnostics": {
+        "idle": {
+          "duration_s": 1.2,
+          "samples": 37,
+          "lowest_mesh_z_m": -0.007202,
+          "max_mesh_z_m": 1.727211,
+          "ground_penetration_m": 0.007202,
+          "max_both_feet_hover_m": 0.007202,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 37,
+            "R": 37
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              -0.007202,
+              0.007202
+            ],
+            "R": [
+              -0.007202,
+              0.007202
+            ]
+          },
+          "warnings": []
+        },
+        "walk": {
+          "duration_s": 0.82,
+          "samples": 36,
+          "lowest_mesh_z_m": 0.010799,
+          "max_mesh_z_m": 1.719611,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.01108,
+          "grounded_foot_slide_m": {
+            "L": 0.168367,
+            "R": 0.188359
+          },
+          "contact_sample_count": {
+            "L": 27,
+            "R": 24
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.010799,
+              0.08139
+            ],
+            "R": [
+              0.010799,
+              0.08139
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "run": {
+          "duration_s": 0.63,
+          "samples": 35,
+          "lowest_mesh_z_m": 0.010467,
+          "max_mesh_z_m": 1.719611,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.011109,
+          "grounded_foot_slide_m": {
+            "L": 0.199264,
+            "R": 0.221588
+          },
+          "contact_sample_count": {
+            "L": 26,
+            "R": 24
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.010467,
+              0.13679
+            ],
+            "R": [
+              0.010467,
+              0.13679
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "turn": {
+          "duration_s": 0.95,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.719611,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.075555,
+            "R": 0.075555
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "interact": {
+          "duration_s": 1.28,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.719611,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": []
+        },
+        "hurt": {
+          "duration_s": 1.12,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.720708,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": []
+        }
+      },
+      "warning_clips": [
+        "walk",
+        "run",
+        "turn"
+      ],
+      "approval": "BLOCKED_PENDING_BLENDER_AND_VISUAL_QA"
+    },
+    {
+      "stem": "stretcher",
+      "human_class": "adult",
+      "target_display_height_m": 1.72,
+      "measured_idle_authoring_height_units": 3.10418,
+      "measured_idle_base_z_units": -0.074,
+      "meters_per_legacy_authoring_unit_candidate": 0.5540915569,
+      "ground_origin_adjustment_m_candidate": 0.0410028003,
+      "idle_normalized_height_m": 1.72,
+      "source_sha256": "c57d259dcf22e829f716e2b6300e5206833ac9f9ffcb784adb8ad2e56183b30e",
+      "candidate_sha256": "8b7258fb3789a4c9b30128705faefbdf06a8cae484836c052c08a9f981ef7c92",
+      "candidate_path": "character/metric_trials/stretcher-metric-candidate.glb",
+      "clip_diagnostics": {
+        "idle": {
+          "duration_s": 1.2,
+          "samples": 37,
+          "lowest_mesh_z_m": -0.007203,
+          "max_mesh_z_m": 1.727158,
+          "ground_penetration_m": 0.007203,
+          "max_both_feet_hover_m": 0.007203,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 37,
+            "R": 37
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              -0.007203,
+              0.007203
+            ],
+            "R": [
+              -0.007203,
+              0.007203
+            ]
+          },
+          "warnings": []
+        },
+        "walk": {
+          "duration_s": 0.82,
+          "samples": 36,
+          "lowest_mesh_z_m": 0.010801,
+          "max_mesh_z_m": 1.7199,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.011082,
+          "grounded_foot_slide_m": {
+            "L": 0.168395,
+            "R": 0.188391
+          },
+          "contact_sample_count": {
+            "L": 27,
+            "R": 24
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.010801,
+              0.081404
+            ],
+            "R": [
+              0.010801,
+              0.081404
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "run": {
+          "duration_s": 0.63,
+          "samples": 35,
+          "lowest_mesh_z_m": 0.010469,
+          "max_mesh_z_m": 1.7199,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.011111,
+          "grounded_foot_slide_m": {
+            "L": 0.199298,
+            "R": 0.221625
+          },
+          "contact_sample_count": {
+            "L": 26,
+            "R": 24
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.010469,
+              0.136813
+            ],
+            "R": [
+              0.010469,
+              0.136813
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "turn": {
+          "duration_s": 0.95,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.7199,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.075567,
+            "R": 0.075567
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "interact": {
+          "duration_s": 1.28,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.7199,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": []
+        },
+        "hurt": {
+          "duration_s": 1.12,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.719976,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": []
+        }
+      },
+      "warning_clips": [
+        "walk",
+        "run",
+        "turn"
+      ],
+      "approval": "BLOCKED_PENDING_BLENDER_AND_VISUAL_QA"
+    },
+    {
+      "stem": "walker",
+      "human_class": "adult",
+      "target_display_height_m": 1.72,
+      "measured_idle_authoring_height_units": 3.069588,
+      "measured_idle_base_z_units": -0.074,
+      "meters_per_legacy_authoring_unit_candidate": 0.5603357401,
+      "ground_origin_adjustment_m_candidate": 0.0414648702,
+      "idle_normalized_height_m": 1.72,
+      "source_sha256": "c8a9cca6ac52bcb9e40e09f788e1082dda181a8db45c0dab7751dd729f168212",
+      "candidate_sha256": "fc5b662a430444b8dcf22c039fa876222e4e3c08332e402214d693f7e74dfd93",
+      "candidate_path": "character/metric_trials/walker-metric-candidate.glb",
+      "clip_diagnostics": {
+        "idle": {
+          "duration_s": 1.2,
+          "samples": 37,
+          "lowest_mesh_z_m": -0.007284,
+          "max_mesh_z_m": 1.727283,
+          "ground_penetration_m": 0.007284,
+          "max_both_feet_hover_m": 0.007284,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 37,
+            "R": 37
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              -0.007284,
+              0.007284
+            ],
+            "R": [
+              -0.007284,
+              0.007284
+            ]
+          },
+          "warnings": []
+        },
+        "walk": {
+          "duration_s": 0.82,
+          "samples": 36,
+          "lowest_mesh_z_m": 0.010923,
+          "max_mesh_z_m": 1.71967,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.011207,
+          "grounded_foot_slide_m": {
+            "L": 0.171838,
+            "R": 0.190514
+          },
+          "contact_sample_count": {
+            "L": 27,
+            "R": 24
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.010923,
+              0.082321
+            ],
+            "R": [
+              0.010923,
+              0.082321
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "run": {
+          "duration_s": 0.63,
+          "samples": 35,
+          "lowest_mesh_z_m": 0.010587,
+          "max_mesh_z_m": 1.71967,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.011236,
+          "grounded_foot_slide_m": {
+            "L": 0.203089,
+            "R": 0.224122
+          },
+          "contact_sample_count": {
+            "L": 26,
+            "R": 24
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.010587,
+              0.138355
+            ],
+            "R": [
+              0.010587,
+              0.138355
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "turn": {
+          "duration_s": 0.95,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.71967,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.076419,
+            "R": 0.076419
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": [
+            "FOOT_CONTACT_SLIDE"
+          ]
+        },
+        "interact": {
+          "duration_s": 1.28,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.71967,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": []
+        },
+        "hurt": {
+          "duration_s": 1.12,
+          "samples": 29,
+          "lowest_mesh_z_m": 0.0,
+          "max_mesh_z_m": 1.720566,
+          "ground_penetration_m": 0.0,
+          "max_both_feet_hover_m": 0.0,
+          "grounded_foot_slide_m": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "contact_sample_count": {
+            "L": 29,
+            "R": 29
+          },
+          "foot_z_bounds_m": {
+            "L": [
+              0.0,
+              0.0
+            ],
+            "R": [
+              0.0,
+              0.0
+            ]
+          },
+          "warnings": []
+        }
+      },
+      "warning_clips": [
+        "walk",
+        "run",
+        "turn"
+      ],
+      "approval": "BLOCKED_PENDING_BLENDER_AND_VISUAL_QA"
+    }
+  ]
+}

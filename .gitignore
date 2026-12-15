@@ -20,3 +20,6 @@ captures/
 
 # Editable Blender workfiles generated locally from M2 rig trials
 character/rig_trials/working/
+
+# Local editable metric-review files created in native Blender
+character/metric_trials/working/

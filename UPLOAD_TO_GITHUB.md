@@ -29,6 +29,8 @@ node tools/generate_hud_occlusion.cjs --check
 python3 test/browser_hud_occlusion.py
 ```
 
-The current stage is M2 (V2.0 pre5), pending human review. New HUD composition preview: `tools/hud-occlusion.html`. No production camera or official game art is claimed to be approved.
+The current stage is M2 (V2.0 pre6), pending human review. New HUD composition preview: `tools/hud-occlusion.html`. No production camera or official game art is claimed to be approved.
 
-V2.0 pre5 includes `character/rig_trials/` prototypes, generator, viewer and tests. The original playable game is unchanged; these trials are NOT production assets.
+V2.0 pre6 also includes `character/metric_trials/` **reversible fixed-scale candidate GLBs**, real weighted-foot contact audits, the offline skinned-mesh review `tools/metric-rig-review.html`, and a local Blender import bridge. These are not formally approved production assets. Original playable game, original GLB models and atlases remain unchanged.
+
+If you need the full real-mesh diagnostic validation locally: `python3 -m pip install numpy pillow`, then `npm run test:metric:visual`. The regular preproduction test already checks metric GLB integrity and snapshot consistency.

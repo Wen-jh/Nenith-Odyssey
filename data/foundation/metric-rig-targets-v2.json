@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.0.0",
+  "status": "M2_METRIC_TRIAL_NOT_APPROVED",
+  "source_class": "G",
+  "notes": "Engineering height categories only, NOT canonical character heights or accepted model scale. Uses project candidate standards; pending Blender and human visual acceptance.",
+  "rig_classifications": {
+    "gon": "adolescent",
+    "killua": "adolescent",
+    "kurapika": "adult",
+    "leorio": "adult",
+    "resident": "adult",
+    "courier": "adult",
+    "walker": "adult",
+    "stretcher": "adult"
+  },
+  "floor_reference": "minimum skinned mesh Z in idle clip at t=0, not skeleton root",
+  "normalization": "constant uniform scale and root translation shared by all clips; per-frame size adjustment prohibited",
+  "sample_count_per_clip": 25,
+  "foot_influence_min": 0.5,
+  "foot_contact_max_height_m": 0.045,
+  "foot_contact_slice_m": 0.028,
+  "warning_thresholds_m": {
+    "ground_penetration": 0.025,
+    "grounded_foot_slide": 0.055,
+    "both_feet_hover": 0.055
+  },
+  "quality_gate": "DIAGNOSTIC_ONLY; never auto-approve M2 or M3"
+}
