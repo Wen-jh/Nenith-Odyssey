@@ -15,3 +15,15 @@
     npx -y sculta-3d@0.4.7 eval --strict --out art/review_pipeline/door-hardware.glb art/review_pipeline/door-hardware.sculta
 
 GLB 以各自的定位点导出，可编辑 Blender 总文件将模型按格子排布。实测尺寸见两个 dimensions 文件。门框净尺寸为 0.94 × 2.16 m。验证脚本将对实际导出的门洞发射九条测试射线，并重新导入 26 个 GLB 核对最大范围。
+
+## 十张世界地图静态研究
+
+`build_world_map_studies.py`、`render_world_map_studies.py` 和 `verify_world_map_studies.py` 分别负责构建、多视角审稿和回读验证。地图文件及原始审稿图统一放在 `../review_assets/world_maps/`；范围、原作边界、镜头参数、人工实检记录和文件哈希见各地图指标文件。
+
+```sh
+/usr/local/bin/3dpy art/review_pipeline/build_world_map_studies.py
+/usr/local/bin/3dpy art/review_pipeline/render_world_map_studies.py
+/usr/local/bin/3dpy art/review_pipeline/verify_world_map_studies.py
+```
+
+这些地图均为静态美术候选，不是官方地图、完整关卡或正式生产资产。详细清单见 [十张世界地图静态美术研究 V01](../../docs/WORLD_MAP_STUDIES_V01.md)。

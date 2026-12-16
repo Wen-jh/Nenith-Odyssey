@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "passed": true,
+  "maps": [
+    {
+      "id": "exam_site",
+      "passed": true,
+      "mesh_objects": 143,
+      "triangles_with_instances": 129444,
+      "review_shots": 19,
+      "glb_meshes": 125,
+      "blend_sha256": "8df8276c397c09c608f594abe8375c0349b6e45292b8671af6f75a137974c358",
+      "glb_sha256": "c5161f9835a365bfafa59bc773463cfe7d2ab4594dde4c823331e222ce1ce076"
+    },
+    {
+      "id": "kukuroo_mountain",
+      "passed": true,
+      "mesh_objects": 102,
+      "triangles_with_instances": 149132,
+      "review_shots": 24,
+      "glb_meshes": 72,
+      "blend_sha256": "153b046f7b5a2c6dc6070ca7edd64f62353dee5a0de50447db41d8ceec91b398",
+      "glb_sha256": "3da95ff52d5b691aaa69ad72285e694e3ef0e7c86ca857071a4d708618c59ba7"
+    },
+    {
+      "id": "heavens_arena",
+      "passed": true,
+      "mesh_objects": 364,
+      "triangles_with_instances": 6896,
+      "review_shots": 24,
+      "glb_meshes": 364,
+      "blend_sha256": "748b2fd364ca171ce2b3813c7456f11b62e6d4031c90941fd96da83cd97de943",
+      "glb_sha256": "cd1536bd72044542c7805352eb80af411b0bf66c9a5ad1dbb2de10bac205e1d8"
+    },
+    {
+      "id": "yorknew_city",
+      "passed": true,
+      "mesh_objects": 237,
+      "triangles_with_instances": 28236,
+      "review_shots": 24,
+      "glb_meshes": 233,
+      "blend_sha256": "d485cbda7b90357daae96e6b1164a0c14c83c97ed82c9863ae8dd8b4566417a3",
+      "glb_sha256": "63abe5343bb857bfe1fff000c3ec463b005552e693a438940ecb05a16cc07b82"
+    },
+    {
+      "id": "meteor_city",
+      "passed": true,
+      "mesh_objects": 147,
+      "triangles_with_instances": 139260,
+      "review_shots": 24,
+      "glb_meshes": 135,
+      "blend_sha256": "9a7f26980dc9fed10e91b5b626b33848145783db1c4a775911baabd1ad615d0a",
+      "glb_sha256": "bd863b941f626394a8facb2f770e3af58cbf26acbbe5194710871d0b9fd1f32a"
+    },
+    {
+      "id": "greed_island",
+      "passed": true,
+      "mesh_objects": 122,
+      "triangles_with_instances": 169464,
+      "review_shots": 24,
+      "glb_meshes": 89,
+      "blend_sha256": "7717ed5884c7e7e8561fa35aa22be6daf3305e6e14d2cbbeb4dc49900fd3ec85",
+      "glb_sha256": "0dbd736c65e1242addc22a85229923656a01f99466d1ad5a33ea02d3bc9d19ea"
+    },
+    {
+      "id": "ngl",
+      "passed": true,
+      "mesh_objects": 157,
+      "triangles_with_instances": 347348,
+      "review_shots": 24,
+      "glb_meshes": 97,
+      "blend_sha256": "b678f0668f0cd8a8c11e557c9338e1ff18aab86ad25e24595b2d22d4c449fa3d",
+      "glb_sha256": "080e68971a5898ca9e9025ce8f493e1594871bd4c9914c67031df3bd28673bec"
+    },
+    {
+      "id": "east_gorteau",
+      "passed": true,
+      "mesh_objects": 154,
+      "triangles_with_instances": 49012,
+      "review_shots": 24,
+      "glb_meshes": 149,
+      "blend_sha256": "97c9c0832cd32bcf096182e610fb1c4d64a0e454421d06e0dd024b7e5365329b",
+      "glb_sha256": "b7761d1ae183761fbd1dea156c790548d764d192b76432870bf229b0e857d8b5"
+    },
+    {
+      "id": "black_whale",
+      "passed": true,
+      "mesh_objects": 123,
+      "triangles_with_instances": 5696,
+      "review_shots": 24,
+      "glb_meshes": 123,
+      "blend_sha256": "51eeac4c3871acce4c2cfad03f7b6259dfe103c59c294dac01c7cc65c225e587",
+      "glb_sha256": "921c6b0a42f1129f59dc506b98eec3f1ff8c28504bc1c1ea6bfad3daea8ef477"
+    },
+    {
+      "id": "dark_continent",
+      "passed": true,
+      "mesh_objects": 43,
+      "triangles_with_instances": 73721,
+      "review_shots": 24,
+      "glb_meshes": 28,
+      "blend_sha256": "064a87d1ec3125bc3d623444fea36725731876b07b5eeafefcd4c57347e3a406",
+      "glb_sha256": "cdcfd47ce5db56752dc4da420a5e307b3657b5a37bb800da3581950d9f400a01"
+    }
+  ],
+  "total_maps": 10,
+  "total_review_shots": 235,
+  "failures": [],
+  "approval_boundary": "Structural/render evidence only; no canon-layout, art, navigation, gameplay or production approval."
+}

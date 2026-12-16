@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "asset_id": "dark_continent-study",
+  "name": "黑暗大陆",
+  "date": "2026-12-16",
+  "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+  "art_approval": false,
+  "production_asset": false,
+  "scope": "未知海岸与远征尺度的非官方美术研究",
+  "canonical_boundary": "未知区必须保持未知；本场景不是官方全图，不命名未知生物或地理事实。",
+  "units": {
+    "system": "metric",
+    "meters_per_unit": 1.0,
+    "approval": false
+  },
+  "design_zones": [
+    "远征船与海岸尺度对照",
+    "小型调查营地",
+    "最后调查步道与终点",
+    "未命名远方地貌剪影"
+  ],
+  "route_studies": [
+    {
+      "id": "survey_limit",
+      "waypoints": [
+        "远征船",
+        "小型营地",
+        "最后调查步道",
+        "未知区前停止点"
+      ],
+      "navigation_approved": false,
+      "complete_continent_map": false,
+      "named_unknown_species_or_geography": false
+    }
+  ],
+  "major_review_objects": [
+    {
+      "name": "expedition_vessel",
+      "center": [
+        -18,
+        -15,
+        3.0
+      ],
+      "radius": 13
+    },
+    {
+      "name": "survey_camp",
+      "center": [
+        16,
+        7,
+        1.0
+      ],
+      "radius": 11
+    },
+    {
+      "name": "unknown_shore",
+      "center": [
+        1,
+        20,
+        9.0
+      ],
+      "radius": 30
+    }
+  ],
+  "reused_assets": [
+    "art/review_assets/whale_island/crate.glb",
+    "art/review_assets/whale_island/rock.glb",
+    "art/review_assets/whale_island/ship.glb"
+  ],
+  "seed": 2601216,
+  "mesh": {
+    "objects": 43,
+    "unique_meshes": 28,
+    "triangles_with_instances": 73721,
+    "materials": 42,
+    "bounds_m": {
+      "min": [
+        -36.0,
+        -36.0,
+        -2.119999885559082
+      ],
+      "max": [
+        36.0,
+        36.0,
+        25.869874954223633
+      ]
+    }
+  },
+  "files": {
+    "blend": {
+      "path": "art/review_assets/world_maps/dark_continent/dark_continent-study.blend",
+      "bytes": 923541,
+      "sha256": "064a87d1ec3125bc3d623444fea36725731876b07b5eeafefcd4c57347e3a406"
+    },
+    "glb": {
+      "path": "art/review_assets/world_maps/dark_continent/dark_continent-study.glb",
+      "bytes": 1456120,
+      "sha256": "cdcfd47ce5db56752dc4da420a5e307b3657b5a37bb800da3581950d9f400a01"
+    }
+  },
+  "limitations": [
+    "Static art-study scene only; no official map or canon-coordinate claim.",
+    "No production navigation mesh, collision, gameplay integration, camera approval or device-performance approval.",
+    "No claim that unexplained canon geography or interior layouts have been recovered."
+  ],
+  "review": {
+    "shot_count": 24,
+    "orbit_views": 8,
+    "top_views": 1,
+    "major_objects": 3,
+    "closeups_per_major": 5,
+    "resolution_px": [
+      800,
+      800
+    ],
+    "engine": "Cycles CPU",
+    "samples": 32,
+    "nine_view": "art/review_assets/world_maps/dark_continent/review/dark_continent-nine-view.png",
+    "major_closeups": "art/review_assets/world_maps/dark_continent/review/dark_continent-major-closeups.png",
+    "bounds_m": {
+      "min": [
+        -36.0,
+        -36.0,
+        -2.119999885559082
+      ],
+      "max": [
+        36.0,
+        36.0,
+        25.869874954223633
+      ]
+    },
+    "animated_objects": [],
+    "visual_inspection": {
+      "date": "2026-12-16",
+      "inspected_contact_sheets": true,
+      "result": "RETAINED_AS_STATIC_CANDIDATE",
+      "notes": "已实检九视图及远征船、调查营地、未知海岸近景。营地和通往未知区域的步道终点在俯视及多个斜视角中可见，终点未被山体吞入；匿名远山与尖峰均留在研究底座内，未见地表黑场或山体越界。部分近景被山体遮挡，其他方向补足检查。仅保留未知尺度的非官方静态候选，不形成官方全图、命名生物或地理事实。"
+    },
+    "shots": [
+      {
+        "kind": "orbit",
+        "view": "front",
+        "path": "art/review_assets/world_maps/dark_continent/review/orbit/01_front.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "orbit",
+        "view": "front_right45",
+        "path": "art/review_assets/world_maps/dark_continent/review/orbit/02_front_right45.png",
+        "azimuth_deg": -45,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "right",
+        "path": "art/review_assets/world_maps/dark_continent/review/orbit/03_right.png",
+        "azimuth_deg": 0,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.64000701904297
+      },
+      {
+        "kind": "orbit",
+        "view": "back_right45",
+        "path": "art/review_assets/world_maps/dark_continent/review/orbit/04_back_right45.png",
+        "azimuth_deg": 45,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "back",
+        "path": "art/review_assets/world_maps/dark_continent/review/orbit/05_back.png",
+        "azimuth_deg": 90,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.6400146484375
+      },
+      {
+        "kind": "orbit",
+        "view": "back_left45",
+        "path": "art/review_assets/world_maps/dark_continent/review/orbit/06_back_left45.png",
+        "azimuth_deg": 135,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "left",
+        "path": "art/review_assets/world_maps/dark_continent/review/orbit/07_left.png",
+        "azimuth_deg": 180,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.64000701904297
+      },
+      {
+        "kind": "orbit",
+        "view": "front_left45",
+        "path": "art/review_assets/world_maps/dark_continent/review/orbit/08_front_left45.png",
+        "azimuth_deg": 225,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "top",
+        "view": "top",
+        "path": "art/review_assets/world_maps/dark_continent/review/orbit/09_top.png",
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "closeup",
+        "major": "expedition_vessel",
+        "path": "art/review_assets/world_maps/dark_continent/review/closeups/01_expedition_vessel_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 27.560000000000002
+      },
+      {
+        "kind": "closeup",
+        "major": "expedition_vessel",
+        "path": "art/review_assets/world_maps/dark_continent/review/closeups/01_expedition_vessel_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 27.560000000000002
+      },
+      {
+        "kind": "closeup",
+        "major": "expedition_vessel",
+        "path": "art/review_assets/world_maps/dark_continent/review/closeups/01_expedition_vessel_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 27.560000000000002
+      },
+      {
+        "kind": "closeup",
+        "major": "expedition_vessel",
+        "path": "art/review_assets/world_maps/dark_continent/review/closeups/01_expedition_vessel_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 27.560000000000002
+      },
+      {
+        "kind": "closeup",
+        "major": "expedition_vessel",
+        "path": "art/review_assets/world_maps/dark_continent/review/closeups/01_expedition_vessel_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 27.560000000000002
+      },
+      {
+        "kind": "closeup",
+        "major": "survey_camp",
+        "path": "art/review_assets/world_maps/dark_continent/review/closeups/02_survey_camp_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 23.32
+      },
+      {
+        "kind": "closeup",
+        "major": "survey_camp",
+        "path": "art/review_assets/world_maps/dark_continent/review/closeups/02_survey_camp_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 23.32
+      },
+      {
+        "kind": "closeup",
+        "major": "survey_camp",
+        "path": "art/review_assets/world_maps/dark_continent/review/closeups/02_survey_camp_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 23.32
+      },
+      {
+        "kind": "closeup",
+        "major": "survey_camp",
+        "path": "art/review_assets/world_maps/dark_continent/review/closeups/02_survey_camp_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 23.32
+      },
+      {
+        "kind": "closeup",
+        "major": "survey_camp",
+        "path": "art/review_assets/world_maps/dark_continent/review/closeups/02_survey_camp_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 23.32
+      },
+      {
+        "kind": "closeup",
+        "major": "unknown_shore",
+        "path": "art/review_assets/world_maps/dark_continent/review/closeups/03_unknown_shore_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 63.6
+      },
+      {
+        "kind": "closeup",
+        "major": "unknown_shore",
+        "path": "art/review_assets/world_maps/dark_continent/review/closeups/03_unknown_shore_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 63.6
+      },
+      {
+        "kind": "closeup",
+        "major": "unknown_shore",
+        "path": "art/review_assets/world_maps/dark_continent/review/closeups/03_unknown_shore_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 63.6
+      },
+      {
+        "kind": "closeup",
+        "major": "unknown_shore",
+        "path": "art/review_assets/world_maps/dark_continent/review/closeups/03_unknown_shore_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 63.6
+      },
+      {
+        "kind": "closeup",
+        "major": "unknown_shore",
+        "path": "art/review_assets/world_maps/dark_continent/review/closeups/03_unknown_shore_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 63.6
+      }
+    ]
+  }
+}

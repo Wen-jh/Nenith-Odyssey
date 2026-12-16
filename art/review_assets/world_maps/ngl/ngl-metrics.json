@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "asset_id": "ngl-study",
+  "name": "NGL 自治国",
+  "date": "2026-12-16",
+  "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+  "art_approval": false,
+  "production_asset": false,
+  "scope": "自然保护地、简易边境与步行桥研究",
+  "canonical_boundary": "不加入现代工业设施；实际边境与道路布局未作官方断言。",
+  "units": {
+    "system": "metric",
+    "meters_per_unit": 1.0,
+    "approval": false
+  },
+  "design_zones": [
+    "自然河流与森林",
+    "木步行桥",
+    "简易边境与护林棚",
+    "非铺装步道"
+  ],
+  "route_studies": [
+    {
+      "id": "low_technology_border_walk",
+      "waypoints": [
+        "南侧土路",
+        "简易边境",
+        "木步行桥",
+        "森林护林棚"
+      ],
+      "navigation_approved": false,
+      "industrial_assets": false
+    }
+  ],
+  "major_review_objects": [
+    {
+      "name": "timber_footbridge",
+      "center": [
+        0,
+        4.5,
+        0.9
+      ],
+      "radius": 12
+    },
+    {
+      "name": "border_checkpoint",
+      "center": [
+        -2,
+        -21,
+        1.8
+      ],
+      "radius": 15
+    },
+    {
+      "name": "forest_sanctuary",
+      "center": [
+        10,
+        19,
+        3.0
+      ],
+      "radius": 19
+    }
+  ],
+  "reused_assets": [
+    "art/review_assets/whale_island/crate.glb",
+    "art/review_assets/whale_island/rock.glb",
+    "art/review_assets/whale_island/tree.glb"
+  ],
+  "seed": 2601216,
+  "mesh": {
+    "objects": 157,
+    "unique_meshes": 97,
+    "triangles_with_instances": 347348,
+    "materials": 36,
+    "bounds_m": {
+      "min": [
+        -36.0,
+        -36.0,
+        -2.119999885559082
+      ],
+      "max": [
+        36.0,
+        36.0,
+        6.809323787689209
+      ]
+    }
+  },
+  "files": {
+    "blend": {
+      "path": "art/review_assets/world_maps/ngl/ngl-study.blend",
+      "bytes": 451013,
+      "sha256": "b678f0668f0cd8a8c11e557c9338e1ff18aab86ad25e24595b2d22d4c449fa3d"
+    },
+    "glb": {
+      "path": "art/review_assets/world_maps/ngl/ngl-study.glb",
+      "bytes": 687972,
+      "sha256": "080e68971a5898ca9e9025ce8f493e1594871bd4c9914c67031df3bd28673bec"
+    }
+  },
+  "limitations": [
+    "Static art-study scene only; no official map or canon-coordinate claim.",
+    "No production navigation mesh, collision, gameplay integration, camera approval or device-performance approval.",
+    "No claim that unexplained canon geography or interior layouts have been recovered."
+  ],
+  "review": {
+    "shot_count": 24,
+    "orbit_views": 8,
+    "top_views": 1,
+    "major_objects": 3,
+    "closeups_per_major": 5,
+    "resolution_px": [
+      800,
+      800
+    ],
+    "engine": "Cycles CPU",
+    "samples": 32,
+    "nine_view": "art/review_assets/world_maps/ngl/review/ngl-nine-view.png",
+    "major_closeups": "art/review_assets/world_maps/ngl/review/ngl-major-closeups.png",
+    "bounds_m": {
+      "min": [
+        -36.0,
+        -36.0,
+        -2.119999885559082
+      ],
+      "max": [
+        36.0,
+        36.0,
+        6.809323787689209
+      ]
+    },
+    "animated_objects": [],
+    "visual_inspection": {
+      "date": "2026-12-16",
+      "inspected_contact_sheets": true,
+      "result": "RETAINED_AS_STATIC_CANDIDATE",
+      "notes": "已实检九视图及步行桥、边境检查点、林地近景。木桥与两岸道路衔接，简易建筑、栅栏和自然植被可辨，未见现代工业设施、地表黑场、桥面整体没入水面或道路交叉口明显共面。部分树冠遮挡屋顶，但其他方向可补足检查。保留为自然保护地静态候选，不作官方边境、碰撞或导航验收。"
+    },
+    "shots": [
+      {
+        "kind": "orbit",
+        "view": "front",
+        "path": "art/review_assets/world_maps/ngl/review/orbit/01_front.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "orbit",
+        "view": "front_right45",
+        "path": "art/review_assets/world_maps/ngl/review/orbit/02_front_right45.png",
+        "azimuth_deg": -45,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "right",
+        "path": "art/review_assets/world_maps/ngl/review/orbit/03_right.png",
+        "azimuth_deg": 0,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.64000701904297
+      },
+      {
+        "kind": "orbit",
+        "view": "back_right45",
+        "path": "art/review_assets/world_maps/ngl/review/orbit/04_back_right45.png",
+        "azimuth_deg": 45,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "back",
+        "path": "art/review_assets/world_maps/ngl/review/orbit/05_back.png",
+        "azimuth_deg": 90,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.6400146484375
+      },
+      {
+        "kind": "orbit",
+        "view": "back_left45",
+        "path": "art/review_assets/world_maps/ngl/review/orbit/06_back_left45.png",
+        "azimuth_deg": 135,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "left",
+        "path": "art/review_assets/world_maps/ngl/review/orbit/07_left.png",
+        "azimuth_deg": 180,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.64000701904297
+      },
+      {
+        "kind": "orbit",
+        "view": "front_left45",
+        "path": "art/review_assets/world_maps/ngl/review/orbit/08_front_left45.png",
+        "azimuth_deg": 225,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "top",
+        "view": "top",
+        "path": "art/review_assets/world_maps/ngl/review/orbit/09_top.png",
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "closeup",
+        "major": "timber_footbridge",
+        "path": "art/review_assets/world_maps/ngl/review/closeups/01_timber_footbridge_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "timber_footbridge",
+        "path": "art/review_assets/world_maps/ngl/review/closeups/01_timber_footbridge_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "timber_footbridge",
+        "path": "art/review_assets/world_maps/ngl/review/closeups/01_timber_footbridge_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "timber_footbridge",
+        "path": "art/review_assets/world_maps/ngl/review/closeups/01_timber_footbridge_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "timber_footbridge",
+        "path": "art/review_assets/world_maps/ngl/review/closeups/01_timber_footbridge_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "border_checkpoint",
+        "path": "art/review_assets/world_maps/ngl/review/closeups/02_border_checkpoint_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 31.8
+      },
+      {
+        "kind": "closeup",
+        "major": "border_checkpoint",
+        "path": "art/review_assets/world_maps/ngl/review/closeups/02_border_checkpoint_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 31.8
+      },
+      {
+        "kind": "closeup",
+        "major": "border_checkpoint",
+        "path": "art/review_assets/world_maps/ngl/review/closeups/02_border_checkpoint_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 31.8
+      },
+      {
+        "kind": "closeup",
+        "major": "border_checkpoint",
+        "path": "art/review_assets/world_maps/ngl/review/closeups/02_border_checkpoint_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 31.8
+      },
+      {
+        "kind": "closeup",
+        "major": "border_checkpoint",
+        "path": "art/review_assets/world_maps/ngl/review/closeups/02_border_checkpoint_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 31.8
+      },
+      {
+        "kind": "closeup",
+        "major": "forest_sanctuary",
+        "path": "art/review_assets/world_maps/ngl/review/closeups/03_forest_sanctuary_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 40.28
+      },
+      {
+        "kind": "closeup",
+        "major": "forest_sanctuary",
+        "path": "art/review_assets/world_maps/ngl/review/closeups/03_forest_sanctuary_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 40.28
+      },
+      {
+        "kind": "closeup",
+        "major": "forest_sanctuary",
+        "path": "art/review_assets/world_maps/ngl/review/closeups/03_forest_sanctuary_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 40.28
+      },
+      {
+        "kind": "closeup",
+        "major": "forest_sanctuary",
+        "path": "art/review_assets/world_maps/ngl/review/closeups/03_forest_sanctuary_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 40.28
+      },
+      {
+        "kind": "closeup",
+        "major": "forest_sanctuary",
+        "path": "art/review_assets/world_maps/ngl/review/closeups/03_forest_sanctuary_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 40.28
+      }
+    ]
+  }
+}

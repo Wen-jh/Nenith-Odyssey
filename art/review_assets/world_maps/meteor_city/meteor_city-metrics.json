@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "asset_id": "meteor_city-study",
+  "name": "流星街",
+  "date": "2026-12-16",
+  "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+  "art_approval": false,
+  "production_asset": false,
+  "scope": "原作未详尽描绘区域的聚落美术研究",
+  "canonical_boundary": "废墟、水塔和街巷均属非官方视觉推演。",
+  "units": {
+    "system": "metric",
+    "meters_per_unit": 1.0,
+    "approval": false
+  },
+  "design_zones": [
+    "拼补聚落",
+    "高架水塔",
+    "填埋场边缘",
+    "非铺装步行巷"
+  ],
+  "route_studies": [
+    {
+      "id": "settlement_track",
+      "waypoints": [
+        "南侧步行巷",
+        "拼补聚落",
+        "水塔",
+        "填埋场边缘"
+      ],
+      "navigation_approved": false
+    }
+  ],
+  "major_review_objects": [
+    {
+      "name": "scrap_settlement",
+      "center": [
+        0,
+        -3,
+        2.5
+      ],
+      "radius": 24
+    },
+    {
+      "name": "water_tower",
+      "center": [
+        -23,
+        18,
+        7
+      ],
+      "radius": 12
+    },
+    {
+      "name": "landfill_edge",
+      "center": [
+        23,
+        22,
+        3
+      ],
+      "radius": 13
+    }
+  ],
+  "reused_assets": [
+    "art/review_assets/whale_island/barrel.glb",
+    "art/review_assets/whale_island/crate.glb"
+  ],
+  "seed": 2601216,
+  "mesh": {
+    "objects": 147,
+    "unique_meshes": 135,
+    "triangles_with_instances": 139260,
+    "materials": 36,
+    "bounds_m": {
+      "min": [
+        -36.0,
+        -36.0,
+        -2.119999885559082
+      ],
+      "max": [
+        36.0,
+        36.0,
+        12.97499942779541
+      ]
+    }
+  },
+  "files": {
+    "blend": {
+      "path": "art/review_assets/world_maps/meteor_city/meteor_city-study.blend",
+      "bytes": 563544,
+      "sha256": "9a7f26980dc9fed10e91b5b626b33848145783db1c4a775911baabd1ad615d0a"
+    },
+    "glb": {
+      "path": "art/review_assets/world_maps/meteor_city/meteor_city-study.glb",
+      "bytes": 859528,
+      "sha256": "bd863b941f626394a8facb2f770e3af58cbf26acbbe5194710871d0b9fd1f32a"
+    }
+  },
+  "limitations": [
+    "Static art-study scene only; no official map or canon-coordinate claim.",
+    "No production navigation mesh, collision, gameplay integration, camera approval or device-performance approval.",
+    "No claim that unexplained canon geography or interior layouts have been recovered."
+  ],
+  "review": {
+    "shot_count": 24,
+    "orbit_views": 8,
+    "top_views": 1,
+    "major_objects": 3,
+    "closeups_per_major": 5,
+    "resolution_px": [
+      800,
+      800
+    ],
+    "engine": "Cycles CPU",
+    "samples": 32,
+    "nine_view": "art/review_assets/world_maps/meteor_city/review/meteor_city-nine-view.png",
+    "major_closeups": "art/review_assets/world_maps/meteor_city/review/meteor_city-major-closeups.png",
+    "bounds_m": {
+      "min": [
+        -36.0,
+        -36.0,
+        -2.119999885559082
+      ],
+      "max": [
+        36.0,
+        36.0,
+        12.97499942779541
+      ]
+    },
+    "animated_objects": [],
+    "visual_inspection": {
+      "date": "2026-12-16",
+      "inspected_contact_sheets": true,
+      "result": "RETAINED_AS_STATIC_CANDIDATE",
+      "notes": "已实检九视图及聚落、水塔、废料边缘近景。街巷交叉关系、水塔支撑与废料堆轮廓可辨，未见地表黑场、道路交叉口明显共面或房屋被山体整体吞没。地表、房屋和废料细节仍明显简化，仅保留为非官方布局与体量候选，不作原作视觉还原、导航或正式美术验收。"
+    },
+    "shots": [
+      {
+        "kind": "orbit",
+        "view": "front",
+        "path": "art/review_assets/world_maps/meteor_city/review/orbit/01_front.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "orbit",
+        "view": "front_right45",
+        "path": "art/review_assets/world_maps/meteor_city/review/orbit/02_front_right45.png",
+        "azimuth_deg": -45,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "right",
+        "path": "art/review_assets/world_maps/meteor_city/review/orbit/03_right.png",
+        "azimuth_deg": 0,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.64000701904297
+      },
+      {
+        "kind": "orbit",
+        "view": "back_right45",
+        "path": "art/review_assets/world_maps/meteor_city/review/orbit/04_back_right45.png",
+        "azimuth_deg": 45,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "back",
+        "path": "art/review_assets/world_maps/meteor_city/review/orbit/05_back.png",
+        "azimuth_deg": 90,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.6400146484375
+      },
+      {
+        "kind": "orbit",
+        "view": "back_left45",
+        "path": "art/review_assets/world_maps/meteor_city/review/orbit/06_back_left45.png",
+        "azimuth_deg": 135,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "left",
+        "path": "art/review_assets/world_maps/meteor_city/review/orbit/07_left.png",
+        "azimuth_deg": 180,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "orbit",
+        "view": "front_left45",
+        "path": "art/review_assets/world_maps/meteor_city/review/orbit/08_front_left45.png",
+        "azimuth_deg": 225,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "top",
+        "view": "top",
+        "path": "art/review_assets/world_maps/meteor_city/review/orbit/09_top.png",
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "closeup",
+        "major": "scrap_settlement",
+        "path": "art/review_assets/world_maps/meteor_city/review/closeups/01_scrap_settlement_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 50.88
+      },
+      {
+        "kind": "closeup",
+        "major": "scrap_settlement",
+        "path": "art/review_assets/world_maps/meteor_city/review/closeups/01_scrap_settlement_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 50.88
+      },
+      {
+        "kind": "closeup",
+        "major": "scrap_settlement",
+        "path": "art/review_assets/world_maps/meteor_city/review/closeups/01_scrap_settlement_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 50.88
+      },
+      {
+        "kind": "closeup",
+        "major": "scrap_settlement",
+        "path": "art/review_assets/world_maps/meteor_city/review/closeups/01_scrap_settlement_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 50.88
+      },
+      {
+        "kind": "closeup",
+        "major": "scrap_settlement",
+        "path": "art/review_assets/world_maps/meteor_city/review/closeups/01_scrap_settlement_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 50.88
+      },
+      {
+        "kind": "closeup",
+        "major": "water_tower",
+        "path": "art/review_assets/world_maps/meteor_city/review/closeups/02_water_tower_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "water_tower",
+        "path": "art/review_assets/world_maps/meteor_city/review/closeups/02_water_tower_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "water_tower",
+        "path": "art/review_assets/world_maps/meteor_city/review/closeups/02_water_tower_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "water_tower",
+        "path": "art/review_assets/world_maps/meteor_city/review/closeups/02_water_tower_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "water_tower",
+        "path": "art/review_assets/world_maps/meteor_city/review/closeups/02_water_tower_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "landfill_edge",
+        "path": "art/review_assets/world_maps/meteor_city/review/closeups/03_landfill_edge_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 27.560000000000002
+      },
+      {
+        "kind": "closeup",
+        "major": "landfill_edge",
+        "path": "art/review_assets/world_maps/meteor_city/review/closeups/03_landfill_edge_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 27.560000000000002
+      },
+      {
+        "kind": "closeup",
+        "major": "landfill_edge",
+        "path": "art/review_assets/world_maps/meteor_city/review/closeups/03_landfill_edge_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 27.560000000000002
+      },
+      {
+        "kind": "closeup",
+        "major": "landfill_edge",
+        "path": "art/review_assets/world_maps/meteor_city/review/closeups/03_landfill_edge_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 27.560000000000002
+      },
+      {
+        "kind": "closeup",
+        "major": "landfill_edge",
+        "path": "art/review_assets/world_maps/meteor_city/review/closeups/03_landfill_edge_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 27.560000000000002
+      }
+    ]
+  }
+}

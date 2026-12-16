@@ -304,80 +304,90 @@
       "name": "猎人考试会场",
       "type": "future_map",
       "region": "exam_site",
-      "status": "DEFERRED_M5_PLANNING",
-      "file": null
+      "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+      "file": "art/review_assets/world_maps/exam_site/exam_site-study.glb",
+      "production_asset": false
     },
     {
       "id": "map_kukuroo_mountain",
       "name": "枯枯戮山",
       "type": "future_map",
       "region": "kukuroo_mountain",
-      "status": "DEFERRED_M5_PLANNING",
-      "file": null
+      "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+      "file": "art/review_assets/world_maps/kukuroo_mountain/kukuroo_mountain-study.glb",
+      "production_asset": false
     },
     {
       "id": "map_heavens_arena",
       "name": "天空竞技场",
       "type": "future_map",
       "region": "heavens_arena",
-      "status": "DEFERRED_M5_PLANNING",
-      "file": null
+      "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+      "file": "art/review_assets/world_maps/heavens_arena/heavens_arena-study.glb",
+      "production_asset": false
     },
     {
       "id": "map_yorknew_city",
       "name": "友克鑫市",
       "type": "future_map",
       "region": "yorknew_city",
-      "status": "DEFERRED_M5_PLANNING",
-      "file": null
+      "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+      "file": "art/review_assets/world_maps/yorknew_city/yorknew_city-study.glb",
+      "production_asset": false
     },
     {
       "id": "map_meteor_city",
       "name": "流星街",
       "type": "future_map",
       "region": "meteor_city",
-      "status": "DEFERRED_M5_PLANNING",
-      "file": null
+      "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+      "file": "art/review_assets/world_maps/meteor_city/meteor_city-study.glb",
+      "production_asset": false
     },
     {
       "id": "map_greed_island",
       "name": "贪婪之岛",
       "type": "future_map",
       "region": "greed_island",
-      "status": "DEFERRED_M5_PLANNING",
-      "file": null
+      "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+      "file": "art/review_assets/world_maps/greed_island/greed_island-study.glb",
+      "production_asset": false
     },
     {
       "id": "map_ngl",
       "name": "NGL 自治国",
       "type": "future_map",
       "region": "ngl",
-      "status": "DEFERRED_M5_PLANNING",
-      "file": null
+      "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+      "file": "art/review_assets/world_maps/ngl/ngl-study.glb",
+      "production_asset": false
     },
     {
       "id": "map_east_gorteau",
       "name": "东果陀共和国",
       "type": "future_map",
       "region": "east_gorteau",
-      "status": "DEFERRED_M5_PLANNING",
-      "file": null
+      "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+      "file": "art/review_assets/world_maps/east_gorteau/east_gorteau-study.glb",
+      "production_asset": false
     },
     {
       "id": "map_black_whale",
       "name": "黑鲸号",
       "type": "future_map",
       "region": "black_whale",
-      "status": "DEFERRED_M5_PLANNING",
-      "file": null
+      "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+      "file": "art/review_assets/world_maps/black_whale/black_whale-study.glb",
+      "production_asset": false
     },
     {
       "id": "map_dark_continent",
       "name": "黑暗大陆",
       "type": "future_map",
       "region": "dark_continent",
-      "status": "DEFERRED_M5_PLANNING",
-      "file": null
+      "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+      "file": "art/review_assets/world_maps/dark_continent/dark_continent-study.glb",
+      "production_asset": false
     }
   ]
 }

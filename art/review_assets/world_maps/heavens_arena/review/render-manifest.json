@@ -1,0 +1,220 @@
+{
+  "shot_count": 24,
+  "orbit_views": 8,
+  "top_views": 1,
+  "major_objects": 3,
+  "closeups_per_major": 5,
+  "resolution_px": [
+    800,
+    800
+  ],
+  "engine": "Cycles CPU",
+  "samples": 32,
+  "nine_view": "art/review_assets/world_maps/heavens_arena/review/heavens_arena-nine-view.png",
+  "major_closeups": "art/review_assets/world_maps/heavens_arena/review/heavens_arena-major-closeups.png",
+  "bounds_m": {
+    "min": [
+      -36.0,
+      -36.0,
+      -2.119999885559082
+    ],
+    "max": [
+      36.0,
+      36.0,
+      42.29999923706055
+    ]
+  },
+  "animated_objects": [],
+  "shots": [
+    {
+      "kind": "orbit",
+      "view": "front",
+      "path": "art/review_assets/world_maps/heavens_arena/review/orbit/01_front.png",
+      "azimuth_deg": -90,
+      "elevation_deg": 35,
+      "ortho_scale_m": 80.63999938964844
+    },
+    {
+      "kind": "orbit",
+      "view": "front_right45",
+      "path": "art/review_assets/world_maps/heavens_arena/review/orbit/02_front_right45.png",
+      "azimuth_deg": -45,
+      "elevation_deg": 35,
+      "ortho_scale_m": 114.04218292236328
+    },
+    {
+      "kind": "orbit",
+      "view": "right",
+      "path": "art/review_assets/world_maps/heavens_arena/review/orbit/03_right.png",
+      "azimuth_deg": 0,
+      "elevation_deg": 35,
+      "ortho_scale_m": 80.64000701904297
+    },
+    {
+      "kind": "orbit",
+      "view": "back_right45",
+      "path": "art/review_assets/world_maps/heavens_arena/review/orbit/04_back_right45.png",
+      "azimuth_deg": 45,
+      "elevation_deg": 35,
+      "ortho_scale_m": 114.04218292236328
+    },
+    {
+      "kind": "orbit",
+      "view": "back",
+      "path": "art/review_assets/world_maps/heavens_arena/review/orbit/05_back.png",
+      "azimuth_deg": 90,
+      "elevation_deg": 35,
+      "ortho_scale_m": 80.6400146484375
+    },
+    {
+      "kind": "orbit",
+      "view": "back_left45",
+      "path": "art/review_assets/world_maps/heavens_arena/review/orbit/06_back_left45.png",
+      "azimuth_deg": 135,
+      "elevation_deg": 35,
+      "ortho_scale_m": 114.04218292236328
+    },
+    {
+      "kind": "orbit",
+      "view": "left",
+      "path": "art/review_assets/world_maps/heavens_arena/review/orbit/07_left.png",
+      "azimuth_deg": 180,
+      "elevation_deg": 35,
+      "ortho_scale_m": 80.64000701904297
+    },
+    {
+      "kind": "orbit",
+      "view": "front_left45",
+      "path": "art/review_assets/world_maps/heavens_arena/review/orbit/08_front_left45.png",
+      "azimuth_deg": 225,
+      "elevation_deg": 35,
+      "ortho_scale_m": 114.04218292236328
+    },
+    {
+      "kind": "top",
+      "view": "top",
+      "path": "art/review_assets/world_maps/heavens_arena/review/orbit/09_top.png",
+      "ortho_scale_m": 80.63999938964844
+    },
+    {
+      "kind": "closeup",
+      "major": "arena_tower",
+      "path": "art/review_assets/world_maps/heavens_arena/review/closeups/01_arena_tower_1_270.png",
+      "azimuth_deg": -90,
+      "elevation_deg": 27,
+      "ortho_scale_m": 48.760000000000005
+    },
+    {
+      "kind": "closeup",
+      "major": "arena_tower",
+      "path": "art/review_assets/world_maps/heavens_arena/review/closeups/01_arena_tower_2_342.png",
+      "azimuth_deg": -18,
+      "elevation_deg": 27,
+      "ortho_scale_m": 48.760000000000005
+    },
+    {
+      "kind": "closeup",
+      "major": "arena_tower",
+      "path": "art/review_assets/world_maps/heavens_arena/review/closeups/01_arena_tower_3_054.png",
+      "azimuth_deg": 54,
+      "elevation_deg": 27,
+      "ortho_scale_m": 48.760000000000005
+    },
+    {
+      "kind": "closeup",
+      "major": "arena_tower",
+      "path": "art/review_assets/world_maps/heavens_arena/review/closeups/01_arena_tower_4_126.png",
+      "azimuth_deg": 126,
+      "elevation_deg": 27,
+      "ortho_scale_m": 48.760000000000005
+    },
+    {
+      "kind": "closeup",
+      "major": "arena_tower",
+      "path": "art/review_assets/world_maps/heavens_arena/review/closeups/01_arena_tower_5_198.png",
+      "azimuth_deg": 198,
+      "elevation_deg": 27,
+      "ortho_scale_m": 48.760000000000005
+    },
+    {
+      "kind": "closeup",
+      "major": "arena_entrance",
+      "path": "art/review_assets/world_maps/heavens_arena/review/closeups/02_arena_entrance_1_270.png",
+      "azimuth_deg": -90,
+      "elevation_deg": 27,
+      "ortho_scale_m": 25.44
+    },
+    {
+      "kind": "closeup",
+      "major": "arena_entrance",
+      "path": "art/review_assets/world_maps/heavens_arena/review/closeups/02_arena_entrance_2_342.png",
+      "azimuth_deg": -18,
+      "elevation_deg": 27,
+      "ortho_scale_m": 25.44
+    },
+    {
+      "kind": "closeup",
+      "major": "arena_entrance",
+      "path": "art/review_assets/world_maps/heavens_arena/review/closeups/02_arena_entrance_3_054.png",
+      "azimuth_deg": 54,
+      "elevation_deg": 27,
+      "ortho_scale_m": 25.44
+    },
+    {
+      "kind": "closeup",
+      "major": "arena_entrance",
+      "path": "art/review_assets/world_maps/heavens_arena/review/closeups/02_arena_entrance_4_126.png",
+      "azimuth_deg": 126,
+      "elevation_deg": 27,
+      "ortho_scale_m": 25.44
+    },
+    {
+      "kind": "closeup",
+      "major": "arena_entrance",
+      "path": "art/review_assets/world_maps/heavens_arena/review/closeups/02_arena_entrance_5_198.png",
+      "azimuth_deg": 198,
+      "elevation_deg": 27,
+      "ortho_scale_m": 25.44
+    },
+    {
+      "kind": "closeup",
+      "major": "ticket_plaza",
+      "path": "art/review_assets/world_maps/heavens_arena/review/closeups/03_ticket_plaza_1_270.png",
+      "azimuth_deg": -90,
+      "elevation_deg": 27,
+      "ortho_scale_m": 33.92
+    },
+    {
+      "kind": "closeup",
+      "major": "ticket_plaza",
+      "path": "art/review_assets/world_maps/heavens_arena/review/closeups/03_ticket_plaza_2_342.png",
+      "azimuth_deg": -18,
+      "elevation_deg": 27,
+      "ortho_scale_m": 33.92
+    },
+    {
+      "kind": "closeup",
+      "major": "ticket_plaza",
+      "path": "art/review_assets/world_maps/heavens_arena/review/closeups/03_ticket_plaza_3_054.png",
+      "azimuth_deg": 54,
+      "elevation_deg": 27,
+      "ortho_scale_m": 33.92
+    },
+    {
+      "kind": "closeup",
+      "major": "ticket_plaza",
+      "path": "art/review_assets/world_maps/heavens_arena/review/closeups/03_ticket_plaza_4_126.png",
+      "azimuth_deg": 126,
+      "elevation_deg": 27,
+      "ortho_scale_m": 33.92
+    },
+    {
+      "kind": "closeup",
+      "major": "ticket_plaza",
+      "path": "art/review_assets/world_maps/heavens_arena/review/closeups/03_ticket_plaza_5_198.png",
+      "azimuth_deg": 198,
+      "elevation_deg": 27,
+      "ortho_scale_m": 33.92
+    }
+  ]
+}

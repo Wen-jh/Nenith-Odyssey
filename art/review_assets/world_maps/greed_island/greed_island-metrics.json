@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "asset_id": "greed_island-study",
+  "name": "贪婪之岛",
+  "date": "2026-12-16",
+  "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+  "art_approval": false,
+  "production_asset": false,
+  "scope": "特殊游戏规则下的海岸与到达广场研究",
+  "canonical_boundary": "进入方式属于游戏规则；本场景不是公共航线岛屿或完整官方地图。",
+  "units": {
+    "system": "metric",
+    "meters_per_unit": 1.0,
+    "approval": false
+  },
+  "design_zones": [
+    "游戏规则到达广场",
+    "海岸与植被带",
+    "岛内小镇候选",
+    "高地与步行路线"
+  ],
+  "route_studies": [
+    {
+      "id": "game_arrival_walk",
+      "waypoints": [
+        "规则进入点",
+        "到达广场",
+        "岛内小镇",
+        "高地步行路线"
+      ],
+      "navigation_approved": false,
+      "public_shipping_route": false
+    }
+  ],
+  "major_review_objects": [
+    {
+      "name": "arrival_plaza",
+      "center": [
+        0,
+        -10,
+        1.0
+      ],
+      "radius": 13
+    },
+    {
+      "name": "island_town",
+      "center": [
+        0,
+        12,
+        3.0
+      ],
+      "radius": 19
+    },
+    {
+      "name": "coastal_highland",
+      "center": [
+        -19,
+        16,
+        5.0
+      ],
+      "radius": 15
+    }
+  ],
+  "reused_assets": [
+    "art/review_assets/whale_island/crate.glb",
+    "art/review_assets/whale_island/rock.glb",
+    "art/review_assets/whale_island/tree.glb"
+  ],
+  "seed": 2601216,
+  "mesh": {
+    "objects": 122,
+    "unique_meshes": 89,
+    "triangles_with_instances": 169464,
+    "materials": 36,
+    "bounds_m": {
+      "min": [
+        -36.0,
+        -36.0,
+        -2.119999885559082
+      ],
+      "max": [
+        36.0,
+        36.0,
+        9.949952125549316
+      ]
+    }
+  },
+  "files": {
+    "blend": {
+      "path": "art/review_assets/world_maps/greed_island/greed_island-study.blend",
+      "bytes": 460258,
+      "sha256": "7717ed5884c7e7e8561fa35aa22be6daf3305e6e14d2cbbeb4dc49900fd3ec85"
+    },
+    "glb": {
+      "path": "art/review_assets/world_maps/greed_island/greed_island-study.glb",
+      "bytes": 725032,
+      "sha256": "0dbd736c65e1242addc22a85229923656a01f99466d1ad5a33ea02d3bc9d19ea"
+    }
+  },
+  "limitations": [
+    "Static art-study scene only; no official map or canon-coordinate claim.",
+    "No production navigation mesh, collision, gameplay integration, camera approval or device-performance approval.",
+    "No claim that unexplained canon geography or interior layouts have been recovered."
+  ],
+  "review": {
+    "shot_count": 24,
+    "orbit_views": 8,
+    "top_views": 1,
+    "major_objects": 3,
+    "closeups_per_major": 5,
+    "resolution_px": [
+      800,
+      800
+    ],
+    "engine": "Cycles CPU",
+    "samples": 32,
+    "nine_view": "art/review_assets/world_maps/greed_island/review/greed_island-nine-view.png",
+    "major_closeups": "art/review_assets/world_maps/greed_island/review/greed_island-major-closeups.png",
+    "bounds_m": {
+      "min": [
+        -36.0,
+        -36.0,
+        -2.119999885559082
+      ],
+      "max": [
+        36.0,
+        36.0,
+        9.949952125549316
+      ]
+    },
+    "animated_objects": [],
+    "visual_inspection": {
+      "date": "2026-12-16",
+      "inspected_contact_sheets": true,
+      "result": "RETAINED_AS_STATIC_CANDIDATE",
+      "notes": "已实检九视图及到达广场、岛屿小镇、海岸高地近景。环形到达广场、岛内道路、建筑与海岸轮廓可辨；海岸未设置公共码头、公共航线或船只，未见地表黑场、道路明显共面或建筑整体穿山。局部树冠和屋顶互相遮挡，其他视角补足检查。保留为游戏规则进入前提下的静态候选，不作完整官方地图或导航验收。"
+    },
+    "shots": [
+      {
+        "kind": "orbit",
+        "view": "front",
+        "path": "art/review_assets/world_maps/greed_island/review/orbit/01_front.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "orbit",
+        "view": "front_right45",
+        "path": "art/review_assets/world_maps/greed_island/review/orbit/02_front_right45.png",
+        "azimuth_deg": -45,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "right",
+        "path": "art/review_assets/world_maps/greed_island/review/orbit/03_right.png",
+        "azimuth_deg": 0,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.64000701904297
+      },
+      {
+        "kind": "orbit",
+        "view": "back_right45",
+        "path": "art/review_assets/world_maps/greed_island/review/orbit/04_back_right45.png",
+        "azimuth_deg": 45,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "back",
+        "path": "art/review_assets/world_maps/greed_island/review/orbit/05_back.png",
+        "azimuth_deg": 90,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.6400146484375
+      },
+      {
+        "kind": "orbit",
+        "view": "back_left45",
+        "path": "art/review_assets/world_maps/greed_island/review/orbit/06_back_left45.png",
+        "azimuth_deg": 135,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "left",
+        "path": "art/review_assets/world_maps/greed_island/review/orbit/07_left.png",
+        "azimuth_deg": 180,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.64000701904297
+      },
+      {
+        "kind": "orbit",
+        "view": "front_left45",
+        "path": "art/review_assets/world_maps/greed_island/review/orbit/08_front_left45.png",
+        "azimuth_deg": 225,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "top",
+        "view": "top",
+        "path": "art/review_assets/world_maps/greed_island/review/orbit/09_top.png",
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "closeup",
+        "major": "arrival_plaza",
+        "path": "art/review_assets/world_maps/greed_island/review/closeups/01_arrival_plaza_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 27.560000000000002
+      },
+      {
+        "kind": "closeup",
+        "major": "arrival_plaza",
+        "path": "art/review_assets/world_maps/greed_island/review/closeups/01_arrival_plaza_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 27.560000000000002
+      },
+      {
+        "kind": "closeup",
+        "major": "arrival_plaza",
+        "path": "art/review_assets/world_maps/greed_island/review/closeups/01_arrival_plaza_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 27.560000000000002
+      },
+      {
+        "kind": "closeup",
+        "major": "arrival_plaza",
+        "path": "art/review_assets/world_maps/greed_island/review/closeups/01_arrival_plaza_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 27.560000000000002
+      },
+      {
+        "kind": "closeup",
+        "major": "arrival_plaza",
+        "path": "art/review_assets/world_maps/greed_island/review/closeups/01_arrival_plaza_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 27.560000000000002
+      },
+      {
+        "kind": "closeup",
+        "major": "island_town",
+        "path": "art/review_assets/world_maps/greed_island/review/closeups/02_island_town_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 40.28
+      },
+      {
+        "kind": "closeup",
+        "major": "island_town",
+        "path": "art/review_assets/world_maps/greed_island/review/closeups/02_island_town_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 40.28
+      },
+      {
+        "kind": "closeup",
+        "major": "island_town",
+        "path": "art/review_assets/world_maps/greed_island/review/closeups/02_island_town_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 40.28
+      },
+      {
+        "kind": "closeup",
+        "major": "island_town",
+        "path": "art/review_assets/world_maps/greed_island/review/closeups/02_island_town_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 40.28
+      },
+      {
+        "kind": "closeup",
+        "major": "island_town",
+        "path": "art/review_assets/world_maps/greed_island/review/closeups/02_island_town_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 40.28
+      },
+      {
+        "kind": "closeup",
+        "major": "coastal_highland",
+        "path": "art/review_assets/world_maps/greed_island/review/closeups/03_coastal_highland_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 31.8
+      },
+      {
+        "kind": "closeup",
+        "major": "coastal_highland",
+        "path": "art/review_assets/world_maps/greed_island/review/closeups/03_coastal_highland_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 31.8
+      },
+      {
+        "kind": "closeup",
+        "major": "coastal_highland",
+        "path": "art/review_assets/world_maps/greed_island/review/closeups/03_coastal_highland_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 31.8
+      },
+      {
+        "kind": "closeup",
+        "major": "coastal_highland",
+        "path": "art/review_assets/world_maps/greed_island/review/closeups/03_coastal_highland_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 31.8
+      },
+      {
+        "kind": "closeup",
+        "major": "coastal_highland",
+        "path": "art/review_assets/world_maps/greed_island/review/closeups/03_coastal_highland_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 31.8
+      }
+    ]
+  }
+}

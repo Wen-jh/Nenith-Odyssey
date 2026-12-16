@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "asset_id": "east_gorteau-study",
+  "name": "东果陀共和国",
+  "date": "2026-12-16",
+  "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+  "art_approval": false,
+  "production_asset": false,
+  "scope": "宫殿外围、庭园与仪式性道路研究",
+  "canonical_boundary": "未锁定危机前后时间状态，建筑与道路为原创构图。",
+  "units": {
+    "system": "metric",
+    "meters_per_unit": 1.0,
+    "approval": false
+  },
+  "design_zones": [
+    "宫殿主体与侧翼",
+    "仪式性大道",
+    "对称庭园与水池",
+    "外围门扉"
+  ],
+  "route_studies": [
+    {
+      "id": "ceremonial_outer_route",
+      "waypoints": [
+        "南侧大道",
+        "外围门扉",
+        "庭园",
+        "宫殿台阶"
+      ],
+      "navigation_approved": false,
+      "interior_modeled": false
+    }
+  ],
+  "major_review_objects": [
+    {
+      "name": "royal_palace",
+      "center": [
+        0,
+        18,
+        7
+      ],
+      "radius": 26
+    },
+    {
+      "name": "ceremonial_garden",
+      "center": [
+        0,
+        -1,
+        1.0
+      ],
+      "radius": 19
+    },
+    {
+      "name": "palace_gate",
+      "center": [
+        0,
+        -15,
+        3
+      ],
+      "radius": 12
+    }
+  ],
+  "reused_assets": [
+    "art/review_assets/whale_island/tree.glb"
+  ],
+  "seed": 2601216,
+  "mesh": {
+    "objects": 154,
+    "unique_meshes": 149,
+    "triangles_with_instances": 49012,
+    "materials": 29,
+    "bounds_m": {
+      "min": [
+        -36.0,
+        -36.0,
+        -2.119999885559082
+      ],
+      "max": [
+        36.0,
+        36.0,
+        14.399999618530273
+      ]
+    }
+  },
+  "files": {
+    "blend": {
+      "path": "art/review_assets/world_maps/east_gorteau/east_gorteau-study.blend",
+      "bytes": 352121,
+      "sha256": "97c9c0832cd32bcf096182e610fb1c4d64a0e454421d06e0dd024b7e5365329b"
+    },
+    "glb": {
+      "path": "art/review_assets/world_maps/east_gorteau/east_gorteau-study.glb",
+      "bytes": 706252,
+      "sha256": "b7761d1ae183761fbd1dea156c790548d764d192b76432870bf229b0e857d8b5"
+    }
+  },
+  "limitations": [
+    "Static art-study scene only; no official map or canon-coordinate claim.",
+    "No production navigation mesh, collision, gameplay integration, camera approval or device-performance approval.",
+    "No claim that unexplained canon geography or interior layouts have been recovered."
+  ],
+  "review": {
+    "shot_count": 24,
+    "orbit_views": 8,
+    "top_views": 1,
+    "major_objects": 3,
+    "closeups_per_major": 5,
+    "resolution_px": [
+      800,
+      800
+    ],
+    "engine": "Cycles CPU",
+    "samples": 32,
+    "nine_view": "art/review_assets/world_maps/east_gorteau/review/east_gorteau-nine-view.png",
+    "major_closeups": "art/review_assets/world_maps/east_gorteau/review/east_gorteau-major-closeups.png",
+    "bounds_m": {
+      "min": [
+        -36.0,
+        -36.0,
+        -2.119999885559082
+      ],
+      "max": [
+        36.0,
+        36.0,
+        14.399999618530273
+      ]
+    },
+    "animated_objects": [],
+    "visual_inspection": {
+      "date": "2026-12-16",
+      "inspected_contact_sheets": true,
+      "result": "RETAINED_AS_STATIC_CANDIDATE",
+      "notes": "已实检九视图及宫殿、仪式庭园、宫门近景。主楼与侧翼、穹顶、双侧水池、栏杆和仪式道路可辨，未见地表黑场、道路交叉口明显共面、宫门被封堵或建筑整体悬空。部分背向视角受宫殿主体遮挡，其他方向补足检查。保留为原创宫殿外围静态候选，不锁定危机前后状态，不作官方布局、内部或导航验收。"
+    },
+    "shots": [
+      {
+        "kind": "orbit",
+        "view": "front",
+        "path": "art/review_assets/world_maps/east_gorteau/review/orbit/01_front.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "orbit",
+        "view": "front_right45",
+        "path": "art/review_assets/world_maps/east_gorteau/review/orbit/02_front_right45.png",
+        "azimuth_deg": -45,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "right",
+        "path": "art/review_assets/world_maps/east_gorteau/review/orbit/03_right.png",
+        "azimuth_deg": 0,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.64000701904297
+      },
+      {
+        "kind": "orbit",
+        "view": "back_right45",
+        "path": "art/review_assets/world_maps/east_gorteau/review/orbit/04_back_right45.png",
+        "azimuth_deg": 45,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "back",
+        "path": "art/review_assets/world_maps/east_gorteau/review/orbit/05_back.png",
+        "azimuth_deg": 90,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.6400146484375
+      },
+      {
+        "kind": "orbit",
+        "view": "back_left45",
+        "path": "art/review_assets/world_maps/east_gorteau/review/orbit/06_back_left45.png",
+        "azimuth_deg": 135,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "left",
+        "path": "art/review_assets/world_maps/east_gorteau/review/orbit/07_left.png",
+        "azimuth_deg": 180,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "orbit",
+        "view": "front_left45",
+        "path": "art/review_assets/world_maps/east_gorteau/review/orbit/08_front_left45.png",
+        "azimuth_deg": 225,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "top",
+        "view": "top",
+        "path": "art/review_assets/world_maps/east_gorteau/review/orbit/09_top.png",
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "closeup",
+        "major": "royal_palace",
+        "path": "art/review_assets/world_maps/east_gorteau/review/closeups/01_royal_palace_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 55.120000000000005
+      },
+      {
+        "kind": "closeup",
+        "major": "royal_palace",
+        "path": "art/review_assets/world_maps/east_gorteau/review/closeups/01_royal_palace_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 55.120000000000005
+      },
+      {
+        "kind": "closeup",
+        "major": "royal_palace",
+        "path": "art/review_assets/world_maps/east_gorteau/review/closeups/01_royal_palace_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 55.120000000000005
+      },
+      {
+        "kind": "closeup",
+        "major": "royal_palace",
+        "path": "art/review_assets/world_maps/east_gorteau/review/closeups/01_royal_palace_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 55.120000000000005
+      },
+      {
+        "kind": "closeup",
+        "major": "royal_palace",
+        "path": "art/review_assets/world_maps/east_gorteau/review/closeups/01_royal_palace_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 55.120000000000005
+      },
+      {
+        "kind": "closeup",
+        "major": "ceremonial_garden",
+        "path": "art/review_assets/world_maps/east_gorteau/review/closeups/02_ceremonial_garden_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 40.28
+      },
+      {
+        "kind": "closeup",
+        "major": "ceremonial_garden",
+        "path": "art/review_assets/world_maps/east_gorteau/review/closeups/02_ceremonial_garden_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 40.28
+      },
+      {
+        "kind": "closeup",
+        "major": "ceremonial_garden",
+        "path": "art/review_assets/world_maps/east_gorteau/review/closeups/02_ceremonial_garden_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 40.28
+      },
+      {
+        "kind": "closeup",
+        "major": "ceremonial_garden",
+        "path": "art/review_assets/world_maps/east_gorteau/review/closeups/02_ceremonial_garden_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 40.28
+      },
+      {
+        "kind": "closeup",
+        "major": "ceremonial_garden",
+        "path": "art/review_assets/world_maps/east_gorteau/review/closeups/02_ceremonial_garden_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 40.28
+      },
+      {
+        "kind": "closeup",
+        "major": "palace_gate",
+        "path": "art/review_assets/world_maps/east_gorteau/review/closeups/03_palace_gate_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "palace_gate",
+        "path": "art/review_assets/world_maps/east_gorteau/review/closeups/03_palace_gate_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "palace_gate",
+        "path": "art/review_assets/world_maps/east_gorteau/review/closeups/03_palace_gate_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "palace_gate",
+        "path": "art/review_assets/world_maps/east_gorteau/review/closeups/03_palace_gate_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "palace_gate",
+        "path": "art/review_assets/world_maps/east_gorteau/review/closeups/03_palace_gate_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      }
+    ]
+  }
+}

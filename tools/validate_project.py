@@ -129,10 +129,15 @@ def check():
     require('/*CANON_DATA*/null' in (ROOT/'src/canon-world.js').read_text(),'canon data injection missing')
     require((ROOT/'docs/CANON_FIRST_MASTER_V1.24.md').is_file(),'new canonical design guide missing')
     review_catalog=load('art/review_assets/review-catalog.json')
-    candidates=[entry for entry in review_catalog['records'] if entry.get('file')]
+    # Future-map studies have their own count and approval boundary; they must
+    # not inflate the existing character/prop candidate count.
+    candidates=[entry for entry in review_catalog['records']
+                if entry.get('file') and entry.get('type')!='future_map']
+    future_maps=[entry for entry in review_catalog['records'] if entry.get('type')=='future_map']
     require(len(candidates)==review_catalog['model_count'],'review catalog model count mismatch')
-    for entry in candidates:
-        require((ROOT/entry['file']).is_file(),'missing review asset: '+entry['file'])
+    require(len(future_maps)==review_catalog['future_map_count'],'review catalog future-map count mismatch')
+    for entry in candidates+future_maps:
+        require(entry.get('file') and (ROOT/entry['file']).is_file(),'missing review asset: '+str(entry.get('file')))
     if errors:
         for error in errors:print('FAIL:',error)
         return 1

@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "asset_id": "black_whale-study",
+  "name": "黑鲸号",
+  "date": "2026-12-16",
+  "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+  "art_approval": false,
+  "production_asset": false,
+  "scope": "远洋大型多层船舶外观与甲板分区研究",
+  "canonical_boundary": "这是航行载具，不是陆地城市；内部层级与精确甲板数未作官方还原。",
+  "units": {
+    "system": "metric",
+    "meters_per_unit": 1.0,
+    "approval": false
+  },
+  "design_zones": [
+    "封闭远洋船体与连续甲板",
+    "多层客舱与舰桥",
+    "救生艇与烟囱",
+    "船首系泊设备"
+  ],
+  "route_studies": [
+    {
+      "id": "exterior_deck_walk",
+      "waypoints": [
+        "船首甲板",
+        "舷侧通道",
+        "客舱外廊",
+        "船尾甲板"
+      ],
+      "navigation_approved": false,
+      "land_city": false,
+      "interior_modeled": false
+    }
+  ],
+  "major_review_objects": [
+    {
+      "name": "black_whale_hull",
+      "center": [
+        0,
+        0,
+        4.0
+      ],
+      "radius": 35
+    },
+    {
+      "name": "upper_decks",
+      "center": [
+        0,
+        5,
+        11.0
+      ],
+      "radius": 24
+    },
+    {
+      "name": "forward_deck",
+      "center": [
+        0,
+        -20,
+        6.0
+      ],
+      "radius": 15
+    }
+  ],
+  "reused_assets": [],
+  "seed": 2601216,
+  "mesh": {
+    "objects": 123,
+    "unique_meshes": 123,
+    "triangles_with_instances": 5696,
+    "materials": 25,
+    "bounds_m": {
+      "min": [
+        -36.0,
+        -36.0,
+        -2.200000047683716
+      ],
+      "max": [
+        36.0,
+        36.0,
+        17.375
+      ]
+    }
+  },
+  "files": {
+    "blend": {
+      "path": "art/review_assets/world_maps/black_whale/black_whale-study.blend",
+      "bytes": 162820,
+      "sha256": "51eeac4c3871acce4c2cfad03f7b6259dfe103c59c294dac01c7cc65c225e587"
+    },
+    "glb": {
+      "path": "art/review_assets/world_maps/black_whale/black_whale-study.glb",
+      "bytes": 438412,
+      "sha256": "921c6b0a42f1129f59dc506b98eec3f1ff8c28504bc1c1ea6bfad3daea8ef477"
+    }
+  },
+  "limitations": [
+    "Static art-study scene only; no official map or canon-coordinate claim.",
+    "No production navigation mesh, collision, gameplay integration, camera approval or device-performance approval.",
+    "No claim that unexplained canon geography or interior layouts have been recovered."
+  ],
+  "review": {
+    "shot_count": 24,
+    "orbit_views": 8,
+    "top_views": 1,
+    "major_objects": 3,
+    "closeups_per_major": 5,
+    "resolution_px": [
+      800,
+      800
+    ],
+    "engine": "Cycles CPU",
+    "samples": 32,
+    "nine_view": "art/review_assets/world_maps/black_whale/review/black_whale-nine-view.png",
+    "major_closeups": "art/review_assets/world_maps/black_whale/review/black_whale-major-closeups.png",
+    "bounds_m": {
+      "min": [
+        -36.0,
+        -36.0,
+        -2.200000047683716
+      ],
+      "max": [
+        36.0,
+        36.0,
+        17.375
+      ]
+    },
+    "animated_objects": [],
+    "visual_inspection": {
+      "date": "2026-12-16",
+      "inspected_contact_sheets": true,
+      "result": "RETAINED_AS_STATIC_CANDIDATE",
+      "notes": "已实检九视图及船体、上层甲板、前甲板近景。船体、甲板层级、烟囱、栏杆与舰载小艇均可辨，整体明确为水面载具；未见地表黑场、部件明显悬空或船体被底座吞没。个别近景边缘裁切到底座，不妨碍主体检查。保留为静态外观候选，不宣称官方甲板数、内部还原或航行玩法验收。"
+    },
+    "shots": [
+      {
+        "kind": "orbit",
+        "view": "front",
+        "path": "art/review_assets/world_maps/black_whale/review/orbit/01_front.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "orbit",
+        "view": "front_right45",
+        "path": "art/review_assets/world_maps/black_whale/review/orbit/02_front_right45.png",
+        "azimuth_deg": -45,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "right",
+        "path": "art/review_assets/world_maps/black_whale/review/orbit/03_right.png",
+        "azimuth_deg": 0,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.64000701904297
+      },
+      {
+        "kind": "orbit",
+        "view": "back_right45",
+        "path": "art/review_assets/world_maps/black_whale/review/orbit/04_back_right45.png",
+        "azimuth_deg": 45,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "back",
+        "path": "art/review_assets/world_maps/black_whale/review/orbit/05_back.png",
+        "azimuth_deg": 90,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.6400146484375
+      },
+      {
+        "kind": "orbit",
+        "view": "back_left45",
+        "path": "art/review_assets/world_maps/black_whale/review/orbit/06_back_left45.png",
+        "azimuth_deg": 135,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "left",
+        "path": "art/review_assets/world_maps/black_whale/review/orbit/07_left.png",
+        "azimuth_deg": 180,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "orbit",
+        "view": "front_left45",
+        "path": "art/review_assets/world_maps/black_whale/review/orbit/08_front_left45.png",
+        "azimuth_deg": 225,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "top",
+        "view": "top",
+        "path": "art/review_assets/world_maps/black_whale/review/orbit/09_top.png",
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "closeup",
+        "major": "black_whale_hull",
+        "path": "art/review_assets/world_maps/black_whale/review/closeups/01_black_whale_hull_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 74.2
+      },
+      {
+        "kind": "closeup",
+        "major": "black_whale_hull",
+        "path": "art/review_assets/world_maps/black_whale/review/closeups/01_black_whale_hull_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 74.2
+      },
+      {
+        "kind": "closeup",
+        "major": "black_whale_hull",
+        "path": "art/review_assets/world_maps/black_whale/review/closeups/01_black_whale_hull_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 74.2
+      },
+      {
+        "kind": "closeup",
+        "major": "black_whale_hull",
+        "path": "art/review_assets/world_maps/black_whale/review/closeups/01_black_whale_hull_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 74.2
+      },
+      {
+        "kind": "closeup",
+        "major": "black_whale_hull",
+        "path": "art/review_assets/world_maps/black_whale/review/closeups/01_black_whale_hull_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 74.2
+      },
+      {
+        "kind": "closeup",
+        "major": "upper_decks",
+        "path": "art/review_assets/world_maps/black_whale/review/closeups/02_upper_decks_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 50.88
+      },
+      {
+        "kind": "closeup",
+        "major": "upper_decks",
+        "path": "art/review_assets/world_maps/black_whale/review/closeups/02_upper_decks_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 50.88
+      },
+      {
+        "kind": "closeup",
+        "major": "upper_decks",
+        "path": "art/review_assets/world_maps/black_whale/review/closeups/02_upper_decks_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 50.88
+      },
+      {
+        "kind": "closeup",
+        "major": "upper_decks",
+        "path": "art/review_assets/world_maps/black_whale/review/closeups/02_upper_decks_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 50.88
+      },
+      {
+        "kind": "closeup",
+        "major": "upper_decks",
+        "path": "art/review_assets/world_maps/black_whale/review/closeups/02_upper_decks_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 50.88
+      },
+      {
+        "kind": "closeup",
+        "major": "forward_deck",
+        "path": "art/review_assets/world_maps/black_whale/review/closeups/03_forward_deck_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 31.8
+      },
+      {
+        "kind": "closeup",
+        "major": "forward_deck",
+        "path": "art/review_assets/world_maps/black_whale/review/closeups/03_forward_deck_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 31.8
+      },
+      {
+        "kind": "closeup",
+        "major": "forward_deck",
+        "path": "art/review_assets/world_maps/black_whale/review/closeups/03_forward_deck_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 31.8
+      },
+      {
+        "kind": "closeup",
+        "major": "forward_deck",
+        "path": "art/review_assets/world_maps/black_whale/review/closeups/03_forward_deck_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 31.8
+      },
+      {
+        "kind": "closeup",
+        "major": "forward_deck",
+        "path": "art/review_assets/world_maps/black_whale/review/closeups/03_forward_deck_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 31.8
+      }
+    ]
+  }
+}

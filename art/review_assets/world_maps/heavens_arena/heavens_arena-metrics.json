@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "asset_id": "heavens_arena-study",
+  "name": "天空竞技场",
+  "date": "2026-12-16",
+  "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+  "art_approval": false,
+  "production_asset": false,
+  "scope": "城市中的竞技塔与入口广场研究",
+  "canonical_boundary": "外部体量为游戏化候选；楼层晋级和内部房间没有完整建模。",
+  "units": {
+    "system": "metric",
+    "meters_per_unit": 1.0,
+    "approval": false
+  },
+  "design_zones": [
+    "竞技塔主体",
+    "入口雨棚与台阶",
+    "票务广场",
+    "周边城市街区"
+  ],
+  "route_studies": [
+    {
+      "id": "arena_arrival",
+      "waypoints": [
+        "城市大道",
+        "票务广场",
+        "入口雨棚",
+        "竞技塔门厅"
+      ],
+      "navigation_approved": false
+    }
+  ],
+  "major_review_objects": [
+    {
+      "name": "arena_tower",
+      "center": [
+        0,
+        10,
+        20
+      ],
+      "radius": 23
+    },
+    {
+      "name": "arena_entrance",
+      "center": [
+        0,
+        -8,
+        3
+      ],
+      "radius": 12
+    },
+    {
+      "name": "ticket_plaza",
+      "center": [
+        0,
+        -22,
+        1
+      ],
+      "radius": 16
+    }
+  ],
+  "reused_assets": [],
+  "seed": 2601216,
+  "mesh": {
+    "objects": 364,
+    "unique_meshes": 364,
+    "triangles_with_instances": 6896,
+    "materials": 25,
+    "bounds_m": {
+      "min": [
+        -36.0,
+        -36.0,
+        -2.119999885559082
+      ],
+      "max": [
+        36.0,
+        36.0,
+        42.29999923706055
+      ]
+    }
+  },
+  "files": {
+    "blend": {
+      "path": "art/review_assets/world_maps/heavens_arena/heavens_arena-study.blend",
+      "bytes": 249968,
+      "sha256": "748b2fd364ca171ce2b3813c7456f11b62e6d4031c90941fd96da83cd97de943"
+    },
+    "glb": {
+      "path": "art/review_assets/world_maps/heavens_arena/heavens_arena-study.glb",
+      "bytes": 688188,
+      "sha256": "cd1536bd72044542c7805352eb80af411b0bf66c9a5ad1dbb2de10bac205e1d8"
+    }
+  },
+  "limitations": [
+    "Static art-study scene only; no official map or canon-coordinate claim.",
+    "No production navigation mesh, collision, gameplay integration, camera approval or device-performance approval.",
+    "No claim that unexplained canon geography or interior layouts have been recovered."
+  ],
+  "review": {
+    "shot_count": 24,
+    "orbit_views": 8,
+    "top_views": 1,
+    "major_objects": 3,
+    "closeups_per_major": 5,
+    "resolution_px": [
+      800,
+      800
+    ],
+    "engine": "Cycles CPU",
+    "samples": 32,
+    "nine_view": "art/review_assets/world_maps/heavens_arena/review/heavens_arena-nine-view.png",
+    "major_closeups": "art/review_assets/world_maps/heavens_arena/review/heavens_arena-major-closeups.png",
+    "bounds_m": {
+      "min": [
+        -36.0,
+        -36.0,
+        -2.119999885559082
+      ],
+      "max": [
+        36.0,
+        36.0,
+        42.29999923706055
+      ]
+    },
+    "animated_objects": [],
+    "visual_inspection": {
+      "date": "2026-12-16",
+      "inspected_contact_sheets": true,
+      "result": "RETAINED_AS_STATIC_CANDIDATE",
+      "notes": "已实检九视图及竞技塔、入口、售票广场近景。塔体轮廓、楼层环带、入口雨棚、队列栏杆和周边建筑可辨，未见地表黑场、明显道路共面、悬空建筑或入口被整体封堵。塔体与街区仍是简化体量研究。保留为静态外观候选，不作官方楼层、内部结构、导航或正式美术验收。"
+    },
+    "shots": [
+      {
+        "kind": "orbit",
+        "view": "front",
+        "path": "art/review_assets/world_maps/heavens_arena/review/orbit/01_front.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "orbit",
+        "view": "front_right45",
+        "path": "art/review_assets/world_maps/heavens_arena/review/orbit/02_front_right45.png",
+        "azimuth_deg": -45,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "right",
+        "path": "art/review_assets/world_maps/heavens_arena/review/orbit/03_right.png",
+        "azimuth_deg": 0,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.64000701904297
+      },
+      {
+        "kind": "orbit",
+        "view": "back_right45",
+        "path": "art/review_assets/world_maps/heavens_arena/review/orbit/04_back_right45.png",
+        "azimuth_deg": 45,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "back",
+        "path": "art/review_assets/world_maps/heavens_arena/review/orbit/05_back.png",
+        "azimuth_deg": 90,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.6400146484375
+      },
+      {
+        "kind": "orbit",
+        "view": "back_left45",
+        "path": "art/review_assets/world_maps/heavens_arena/review/orbit/06_back_left45.png",
+        "azimuth_deg": 135,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "orbit",
+        "view": "left",
+        "path": "art/review_assets/world_maps/heavens_arena/review/orbit/07_left.png",
+        "azimuth_deg": 180,
+        "elevation_deg": 35,
+        "ortho_scale_m": 80.64000701904297
+      },
+      {
+        "kind": "orbit",
+        "view": "front_left45",
+        "path": "art/review_assets/world_maps/heavens_arena/review/orbit/08_front_left45.png",
+        "azimuth_deg": 225,
+        "elevation_deg": 35,
+        "ortho_scale_m": 114.04218292236328
+      },
+      {
+        "kind": "top",
+        "view": "top",
+        "path": "art/review_assets/world_maps/heavens_arena/review/orbit/09_top.png",
+        "ortho_scale_m": 80.63999938964844
+      },
+      {
+        "kind": "closeup",
+        "major": "arena_tower",
+        "path": "art/review_assets/world_maps/heavens_arena/review/closeups/01_arena_tower_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 48.760000000000005
+      },
+      {
+        "kind": "closeup",
+        "major": "arena_tower",
+        "path": "art/review_assets/world_maps/heavens_arena/review/closeups/01_arena_tower_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 48.760000000000005
+      },
+      {
+        "kind": "closeup",
+        "major": "arena_tower",
+        "path": "art/review_assets/world_maps/heavens_arena/review/closeups/01_arena_tower_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 48.760000000000005
+      },
+      {
+        "kind": "closeup",
+        "major": "arena_tower",
+        "path": "art/review_assets/world_maps/heavens_arena/review/closeups/01_arena_tower_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 48.760000000000005
+      },
+      {
+        "kind": "closeup",
+        "major": "arena_tower",
+        "path": "art/review_assets/world_maps/heavens_arena/review/closeups/01_arena_tower_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 48.760000000000005
+      },
+      {
+        "kind": "closeup",
+        "major": "arena_entrance",
+        "path": "art/review_assets/world_maps/heavens_arena/review/closeups/02_arena_entrance_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "arena_entrance",
+        "path": "art/review_assets/world_maps/heavens_arena/review/closeups/02_arena_entrance_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "arena_entrance",
+        "path": "art/review_assets/world_maps/heavens_arena/review/closeups/02_arena_entrance_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "arena_entrance",
+        "path": "art/review_assets/world_maps/heavens_arena/review/closeups/02_arena_entrance_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "arena_entrance",
+        "path": "art/review_assets/world_maps/heavens_arena/review/closeups/02_arena_entrance_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 25.44
+      },
+      {
+        "kind": "closeup",
+        "major": "ticket_plaza",
+        "path": "art/review_assets/world_maps/heavens_arena/review/closeups/03_ticket_plaza_1_270.png",
+        "azimuth_deg": -90,
+        "elevation_deg": 27,
+        "ortho_scale_m": 33.92
+      },
+      {
+        "kind": "closeup",
+        "major": "ticket_plaza",
+        "path": "art/review_assets/world_maps/heavens_arena/review/closeups/03_ticket_plaza_2_342.png",
+        "azimuth_deg": -18,
+        "elevation_deg": 27,
+        "ortho_scale_m": 33.92
+      },
+      {
+        "kind": "closeup",
+        "major": "ticket_plaza",
+        "path": "art/review_assets/world_maps/heavens_arena/review/closeups/03_ticket_plaza_3_054.png",
+        "azimuth_deg": 54,
+        "elevation_deg": 27,
+        "ortho_scale_m": 33.92
+      },
+      {
+        "kind": "closeup",
+        "major": "ticket_plaza",
+        "path": "art/review_assets/world_maps/heavens_arena/review/closeups/03_ticket_plaza_4_126.png",
+        "azimuth_deg": 126,
+        "elevation_deg": 27,
+        "ortho_scale_m": 33.92
+      },
+      {
+        "kind": "closeup",
+        "major": "ticket_plaza",
+        "path": "art/review_assets/world_maps/heavens_arena/review/closeups/03_ticket_plaza_5_198.png",
+        "azimuth_deg": 198,
+        "elevation_deg": 27,
+        "ortho_scale_m": 33.92
+      }
+    ]
+  }
+}
