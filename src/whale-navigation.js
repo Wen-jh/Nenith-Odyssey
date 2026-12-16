@@ -11,7 +11,7 @@
 })(typeof globalThis==='object'?globalThis:null,function(){
   'use strict';
   const clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
-  function createNavigation(data){
+  function createNavigation(data,solids=[]){
     if(!data||!Array.isArray(data.coastline)||!Array.isArray(data.buildings)||
        !Array.isArray(data.piers)||!data.swamp||data.dimension?.unit!=='SCENE_PIXEL')
       throw new TypeError('Whale Island needs the documented, noncanonical SCENE_PIXEL layout');
@@ -33,7 +33,7 @@
       for(const b of data.buildings){
         if(x>b.x-b.w*.5-8&&x<b.x+b.w*.5+8&&y>b.y-b.h*.48-16&&y<b.y+20)return false;
       }
-      return true;
+      return !solids.some(o=>((x-o.x)/o.r)**2+((y-o.y)/(o.r*.72))**2<1);
     }
     function walkableRadius(x,y,radius=0){
       if(!Number.isFinite(radius)||radius<0||radius>24)throw new RangeError('Invalid actor radius');

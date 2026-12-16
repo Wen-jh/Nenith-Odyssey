@@ -86,4 +86,36 @@ assert.equal(JSON.parse(roomSave).stage,4);
 // Invalid fields and malicious progress skipping cannot bypass the story order.
 assert.equal(get('whaleRestore(JSON.stringify({version:1,scene:"whale_island_departure_slice",stage:4,x:1e99,y:1e99})).stage'),1);
 get('whaleExit()');assert.equal(get('whaleActive'),false);
+// The frame clock uses actual accepted travel, and stops against a collider.
+const visual=JSON.parse(fs.readFileSync(path.join(root,'art/whale_visuals/frames.json'),'utf8'));
+const {camera,feet}=visual;
+assert.equal(feet.length,8);
+const close=(a,b,epsilon=2e-5)=>assert(Math.abs(a-b)<=epsilon,`${a} != ${b}`);
+close(get('whaleGroundPitch'),Math.sin(camera.pitch));
+for(const [index,rows] of feet.entries()){
+ assert.equal(rows.length,1+camera.frames*2);
+ assert(rows.every(pair=>pair.some(([, ,lift])=>lift===0)),'one sole remains on the ground');
+ for(const [mode,start] of [['walk',1],['run',1+camera.frames]]){
+  const screenAngle=index*Math.PI/4;
+  const yaw=Math.atan2(Math.sin(screenAngle),Math.cos(screenAngle)/Math.sin(camera.pitch));
+  const stride=camera.strides[mode],quarter=camera.frames/4;
+  for(const foot of [0,1]){
+   const before=rows[start+foot*camera.frames/2][foot];
+   const after=rows[start+foot*camera.frames/2+quarter][foot];
+   close(after[0]+Math.sin(yaw)*stride/4,before[0]);
+   close(after[1]+Math.cos(yaw)*Math.sin(camera.pitch)*stride/4,before[1]);
+  }
+ }
+}
+get('A.keys.add("arrowright");whaleStopMotion()');
+const moved=get('whaleAdvance({x:100,y:100},1/60,[],()=>true,whaleOutdoorScale,1.49,2.60)');
+close(moved.x,100+1.49*42/60);
+close(get('whaleMotion.phase'),.5+1.49/60/camera.strides.walk);
+get('A.keys.add("shift");whaleAdvance({x:100,y:100},1/60,[],()=>true,whaleIndoorScale,1.21,1.84)');
+assert.equal(get('whaleMotion.mode'),'run');
+close(get('whaleMotion.phase'),.5+1.84/60/camera.strides.run);
+const stopped=get('whaleAdvance({x:100,y:100},1/60,[],(x)=>x<=100,whaleOutdoorScale,1.49,2.60)');
+assert.equal(stopped.x,100);
+assert.equal(get('whaleMotion.mode'),null);
+get('A.keys.clear()');
 console.log('PASS Whale Island: 20 outdoor landmark routes, 5 indoor target routes, 3 optional notes, 4 stage gates, save migration and legacy isolation.');

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Optional artist-facing bridge: export the real legacy Whale Island map canvas.
+"""Optional artist-facing bridge: export the Whale Island terrain canvas.
 
 This PNG is a derived PROXY artifact, not a second editable island source.
-The authority is whaleSceneCanvas() in src/whale-island.js and its JSON layout.
+The authority is whaleMapCanvas() in src/whale-visuals.js and its JSON layout.
 Requires Playwright and an installed Chromium, not installed by normal CI.
 
 Usage:
@@ -27,8 +27,8 @@ def export_png():
                                            args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'])
         page=browser.new_page(viewport={'width':1280,'height':800})
         page.set_content(HTML.read_text(encoding='utf8'),wait_until='load',timeout=60000)
-        page.wait_for_function('typeof whaleSceneCanvas==="function"&&whaleActive',timeout=40000)
-        encoded=page.evaluate('whaleSceneCanvas().toDataURL("image/png").split(",")[1]')
+        page.wait_for_function('typeof whaleMapCanvas==="function"&&whaleActive',timeout=40000)
+        encoded=page.evaluate('whaleMapCanvas().toDataURL("image/png").split(",")[1]')
         browser.close()
     return base64.b64decode(encoded)
 

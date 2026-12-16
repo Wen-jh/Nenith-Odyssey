@@ -161,14 +161,14 @@ def check_data(standards: dict, registry: dict, scene: dict, modules: dict) -> l
              (ROOT / "src" / (name + ".js")).is_file(),
              f"build manifest: module missing or invalid: {name}")
     required_modules = {"game", "ui", "render", "world-systems", "canon-world",
-                        "whale-island", "whale-interior"}
+                        "whale-island", "whale-interior", "whale-visuals"}
     need(required_modules.issubset(set(module_names)),
          "build manifest: dropped working world/game module")
     need("whale-navigation" in module_names and module_names.index("whale-navigation") < module_names.index("whale-island")
          if "whale-island" in module_names else False,
          "build manifest: shared Whale Island navigation must precede scene")
     need(module_names.index("whale-island") < module_names.index("whale-interior") <
-         module_names.index("game") < module_names.index("ui")
+         module_names.index("whale-visuals") < module_names.index("game") < module_names.index("ui")
          if required_modules.issubset(set(module_names)) else False,
          "build manifest: dependency order changed")
     return errors

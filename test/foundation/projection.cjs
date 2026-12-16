@@ -42,5 +42,5 @@ for(const degrees of art.camera.trial_elevations_deg){
 }
 const sequential=modules.groups.flatMap(g=>g.modules);
 assert.equal(sequential.length,new Set(sequential).size,'double-included module');
-assert.deepEqual(sequential,`harbor-map island navigation terrain artwork actors hunters rig-sprites field-characters gon nen harbor-case deer-freight deer-case pair-exam exam north-road fog-rescue license-case trials world-systems canon-world whale-navigation whale-island whale-interior game effects spirits render party-ui bestiary ui`.split(' '),'legacy module order plus the explicitly shared Whale Island A* dependency changed');
+assert.deepEqual(sequential,`harbor-map island navigation terrain artwork actors hunters rig-sprites field-characters gon nen harbor-case deer-freight deer-case pair-exam exam north-road fog-rescue license-case trials world-systems canon-world whale-navigation whale-island whale-interior whale-visuals game effects spirits render party-ui bestiary ui`.split(' '),'legacy module order plus the explicitly shared Whale Island A* dependency changed');
 console.log(`PASS foundation projection: ${checked} metric/camera invariants across 4 elevations, 9 reference objects, stable module order.`);

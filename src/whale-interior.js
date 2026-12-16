@@ -2,7 +2,7 @@
 // Scene-local coordinates never replace the outdoor whale.x/y or the legacy tide-isle save.
 const whaleRoom=WHALE_DATA.interiors.mito_home;
 const whaleRoomItems=Object.fromEntries(whaleRoom.interactables.map(item=>[item.id,item]));
-let whaleRoomCanvas=null,whaleRoomGrid=null,whaleRoomPath=[],whaleRoomCamera={scale:1,left:0,top:0};
+let whaleRoomGrid=null,whaleRoomPath=[],whaleRoomCamera={scale:1,left:0,top:0};
 const whaleInHome=()=>whale.interior==='mito_home';
 const whaleRoomPos=()=>({x:whale.roomX,y:whale.roomY});
 function whaleRoomWalkable(x,y){
@@ -66,7 +66,7 @@ function whaleRoomTravel(x,y){
 function whaleRoomEnter(){
  if(!whaleNear(whaleObjects.home_door)){whaleSay('请先走到米特家的门前。');return false}
  whale.interior='mito_home';whale.roomX=whaleRoom.spawn.x;whale.roomY=whaleRoom.spawn.y;
- whale.faceX=0;whale.faceY=-1;whalePath.length=0;whaleRoomPath.length=0;
+ whaleStopMotion();whale.faceX=0;whale.faceY=-1;whalePath.length=0;whaleRoomPath.length=0;
  A.keys.clear();A.joy=null;A.menu='';whaleSave();sound('menu');whaleSay('推开木门。屋里还留着出发前的温暖气息。');return true;
 }
 function whaleRoomLeave(){
@@ -75,7 +75,7 @@ function whaleRoomLeave(){
   whaleSay('走到门口再回到村里。');return false;
  }
  whale.interior=null;whaleRoomPath.length=0;whalePath.length=0;whale.x=314;whale.y=557;
- whale.faceX=0;whale.faceY=1;A.keys.clear();A.joy=null;A.menu='';whaleSave();sound('menu');return true;
+ whaleStopMotion();whale.faceX=0;whale.faceY=1;A.keys.clear();A.joy=null;A.menu='';whaleSave();sound('menu');return true;
 }
 function whaleRoomNear(item){return Math.hypot(whale.roomX-item.x,whale.roomY-item.y)<=item.reach}
 function whaleRoomInteract(id){
@@ -96,25 +96,8 @@ function whaleRoomInteractClosest(){
 }
 function whaleRoomTick(dt){
  whale.elapsed+=dt;whaleToast=Math.max(0,whaleToast-dt);
- let dx=(A.keys.has('d')||A.keys.has('arrowright')?1:0)-(A.keys.has('a')||A.keys.has('arrowleft')?1:0);
- let dy=(A.keys.has('s')||A.keys.has('arrowdown')?1:0)-(A.keys.has('w')||A.keys.has('arrowup')?1:0);
- if(A.joy&&Math.hypot(A.joy.dx,A.joy.dy)>.15){dx+=A.joy.dx;dy+=A.joy.dy}
- if(dx||dy)whaleRoomPath.length=0;
- else if(whaleRoomPath.length){
-  const next=whaleRoomPath[0],d=Math.hypot(next.x-whale.roomX,next.y-whale.roomY);
-  if(d<5){whaleRoomPath.shift();if(whaleRoomPath.length){dx=whaleRoomPath[0].x-whale.roomX;dy=whaleRoomPath[0].y-whale.roomY}}
-  else{dx=next.x-whale.roomX;dy=next.y-whale.roomY}
- }
- const norm=Math.hypot(dx,dy),speed=A.keys.has('shift')?150:104;
- if(norm>.001){
-  dx/=norm;dy/=norm;whale.faceX=dx;whale.faceY=dy;
-  const amount=Math.min(speed*dt,whaleRoomPath.length?Math.hypot(whaleRoomPath[0].x-whale.roomX,whaleRoomPath[0].y-whale.roomY):speed*dt);
-  const x=whale.roomX+dx*amount,y=whale.roomY+dy*amount;
-  if(whaleRoomWalkable(x,y)){whale.roomX=x;whale.roomY=y}
-  else if(whaleRoomWalkable(x,whale.roomY))whale.roomX=x;
-  else if(whaleRoomWalkable(whale.roomX,y))whale.roomY=y;
-  else whaleRoomPath.length=0;
- }
+ const moved=whaleAdvance(whaleRoomPos(),dt,whaleRoomPath,whaleRoomWalkable,whaleIndoorScale,1.21,1.84);
+ whale.roomX=moved.x;whale.roomY=moved.y;
  if(whale.elapsed%4<dt)whaleSave();
 }
 function whaleRoomKey(k){
@@ -139,99 +122,6 @@ function whaleRoomPointer(x,y,id,type){
  if(closest){if(whaleRoomNear(closest))whaleRoomInteract(closest.id);else whaleRoomTravel(closest.x,closest.y);return}
  whaleRoomTravel(dest.x,dest.y);
 }
-function whaleInteriorCanvas(){
- if(whaleRoomCanvas)return whaleRoomCanvas;
- const cv=surface(1024,760),g=cv.getContext('2d');
- const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
- const E=(x,y,rx,ry,col)=>{g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fillStyle=col;g.fill()};
- const P=(pts,col,stroke)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle=col;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}};
- const frame=(x,y,w,h,bg,edge='#805748')=>{R(x-5,y-5,w+10,h+10,edge);R(x,y,w,h,bg)};
- // Warm sunlit home: a single orthographic wall/floor convention.
- R(0,0,1024,760,'#795849');R(55,95,912,620,'#ead6a7');
- for(let i=0;i<26;i++)R(59+i*36,98,2,280,i%2?'#ddbd8b5c':'#f6e7c479');
- R(54,344,915,28,'#7f5745');R(54,369,915,9,'#a57a56');
- R(55,379,912,324,'#bd966c');
- for(let i=0;i<18;i++){
-  const y=377+i*19;R(55,y,912,2,i%3?'#926f53':'#e7bc8b');
-  for(let j=0;j<12;j++){const x=66+j*78+(i%2)*39;R(x,y+3,2,15,'#8e674340')}
- }
- // The two windows share the same outside sun direction, upper-left.
- for(const xx of [207,731]){
-  frame(xx-82,172,164,130,'#b5e1db');
-  R(xx-75,178,150,116,'#78c3c6');
-  E(xx-38,238,70,48,'#cbe8b4');E(xx+44,246,63,36,'#9dcfa4');
-  P([[xx-74,265],[xx-7,233],[xx+26,261],[xx+76,229],[xx+76,288],[xx-74,288]],'#679f85');
-  R(xx-3,173,7,123,'#f8e5c3');R(xx-79,232,156,7,'#f8e5c3');
-  R(xx-90,301,180,12,'#9e7552');R(xx-91,300,180,4,'#fff0cd');
-  P([[xx-84,177],[xx-43,181],[xx-53,281],[xx-84,292]],'#c77957');
-  P([[xx+84,177],[xx+43,181],[xx+53,281],[xx+84,292]],'#c77957');
- }
- // Rug and subtle sun patch establish grounding for the player and furniture.
- E(566,560,195,83,'#765b5466');E(557,554,183,77,'#d2b477');E(557,553,167,66,'#f1dfb1');
- g.strokeStyle='#caaa797b';g.lineWidth=1.2;for(let i=0;i<8;i++)g.strokeRect(400+i*3,500+i*2,309-i*6,111-i*4);
- P([[266,379],[416,379],[648,697],[456,697]],'#ffefd02e');
- // Fireplace / kitchen counter: feet appear on floor, raised worktop has depth.
- R(168,409,207,82,'#795a48');R(169,391,206,55,'#c6a97b');R(176,394,191,31,'#e9d3a2');
- for(let j=0;j<4;j++){R(184+j*45,450,36,28,'#805b47');E(203+j*45,466,2,2,'#f7d98a')}
- E(215,397,26,9,'#8b7156');E(215,393,23,7,'#c5d7bc');
- E(316,391,19,6,'#a6784f');E(316,388,15,5,'#f8e5bc');
- // Family keepsakes: frame is high on the wall, interaction point on floor.
- frame(404,227,62,91,'#a47b5f','#715344');R(411,234,48,77,'#e9cb9d');
- E(424,269,8,10,'#f1caa2');E(448,266,8,10,'#e3b990');E(437,294,22,13,'#b65e59');
- R(412,302,46,3,'#fff3d2');
- // Table has a readable footprint in the collision data.
- E(606,499,104,22,'#624d4666');R(527,455,17,64,'#8d674f');R(653,455,17,64,'#8d674f');
- E(600,440,89,40,'#a1734d');E(600,433,87,37,'#e8c38b');
- E(614,430,23,12,'#fbf2d2');E(614,429,17,8,'#a9754b');
- E(573,435,11,5,'#fff3d3');E(573,431,11,5,'#d9d3c0');
- R(535,458,131,4,'#f9dda3');
- // Travel bench and the satchel rest on distinct shadow planes.
- R(366,501,101,49,'#7c624f');R(372,491,90,20,'#ad875f');R(384,514,14,25,'#70513f');
- E(425,505,36,13,'#465746');R(391,473,70,33,'#6a8158');R(400,468,53,12,'#8cad78');
- R(419,480,9,15,'#d2ae75');R(393,484,63,5,'#bc9b6c');
- // Cushioned bed on right / fabric and wooden rails.
- E(856,632,81,16,'#674e4a66');R(785,520,145,115,'#795d49');R(790,510,136,113,'#d8c39f');
- R(796,520,123,82,'#a1b6a2');R(796,519,123,18,'#e6dbc2');
- R(799,547,117,53,'#c6a483');R(802,555,110,44,'#d6b58b');
- // Hearth, floating dust and trailing sunbeams make the room feel inhabited.
- R(469,335,96,31,'#7d5543');for(let i=0;i<5;i++){R(481+i*17,339,13,21,i%2?'#8eaa84':'#e1b77b')}
- for(let i=0;i<60;i++){
-  const x=110+(i*169)%810,y=385+(i*97)%280;E(x,y,1+i%3*.6,1,'#fff0ce36')
- }
- // Exit frame at the bottom matches the hotspot in the room data.
- R(466,687,92,28,'#805c44');R(474,689,76,21,'#d4b27d');R(486,687,55,4,'#fff0cc');
- whaleRoomCanvas=cv;return cv;
-}
-function whaleRoomPaint(){
- c.fillStyle='#6b5243';c.fillRect(0,0,VW,VH);
- const sc=clamp(Math.max(VW/1100,VH/820),.75,1.15);
- let left=VW*.5-whale.roomX*sc,top=VH*.55-whale.roomY*sc;
- if(1024*sc>VW)left=clamp(left,VW-1024*sc-20,20);else left=(VW-1024*sc)/2;
- if(760*sc>VH)top=clamp(top,VH-760*sc-18,18);else top=(VH-760*sc)/2;
- whaleRoomCamera={scale:sc,left,top};
- c.save();c.translate(left,top);c.scale(sc,sc);
- c.drawImage(whaleInteriorCanvas(),0,0);
- // Gentle ambient motion, but no oversized overlapping screen UI.
- for(let i=0;i<9;i++){const x=320+i*36,y=308+((whale.elapsed*3+i*31)%160);
-  c.fillStyle='#fff4d07a';c.beginPath();c.arc(x,y,1.6+(i%3)*.4,0,Math.PI*2);c.fill()}
- // The player's feet stay in the same physical coordinate plane as all furniture.
- c.save();c.translate(whale.roomX,whale.roomY);
- c.fillStyle='#473b3750';c.beginPath();c.ellipse(0,3,18,6,0,0,Math.PI*2);c.fill();
- const moving=A.keys.size||whaleRoomPath.length||(A.joy&&Math.hypot(A.joy.dx,A.joy.dy)>.15);
- if(!drawRigAtlasSprite('gon',{dx:whale.faceX,dy:whale.faceY,phase:whale.elapsed*8,move:moving?1:0,run:A.keys.has('shift')},WHALE_DATA.reference_camera.character_atlas_draw_height)){
-  c.fillStyle='#418b5c';c.fillRect(-13,-47,26,31);c.fillStyle='#ebc69b';c.beginPath();c.arc(0,-60,15,0,Math.PI*2);c.fill();
- }
- c.restore();
- // Small in-world highlights, not duplicate pill labels on top of furniture;
- // the shared bottom HUD names whichever item is currently in reach.
- for(const item of whaleRoom.interactables){
-  if(Math.hypot(whale.roomX-item.x,whale.roomY-item.y)>112)continue;
-  const pulse=1+Math.sin(whale.elapsed*2.5+item.x*.01)*.12;
-  c.fillStyle='#fff3c4d4';c.beginPath();c.arc(item.x,item.y-69,4.8*pulse,0,Math.PI*2);c.fill();
-  c.strokeStyle='#4a6b62';c.lineWidth=1.3;c.stroke();
- }
- c.restore();
-}
 function whaleRoomMinimap(x,y,r){
  medallion(x,y,r,'#153d43','#e6c78c');
  c.save();c.beginPath();c.arc(x,y,r-4,0,Math.PI*2);c.clip();
@@ -247,7 +137,7 @@ function whaleRoomMinimap(x,y,r){
 function whaleRoomHUD(){
  const small=VW<780||VH<500,narrow=VW<500,short=VH<470;
  const x=small?10:22,y=small?10:20,a=small?20:29,statusH=small?51:65,statusW=small?narrow?194:205:225;
- panel(x+8,y,statusW-8,statusH,13,'#15363deb','#e0bc83');faceBadge(0,x+a,y+statusH/2,a);
+ panel(x+8,y,statusW-8,statusH,13,'#15363deb','#e0bc83');whaleVisualBadge(x+a,y+statusH/2,a);
  label('小杰',x+a*2+8,y+statusH*.29,small?14:19,cream,'left',800,serif);
  label('鲸鱼岛',x+statusW-12,y+statusH*.27,small?10:13,sand,'right',650);
  label('米特家 · 客厅',x+a*2+8,y+statusH*.70,small?10:12,muted,'left',500);

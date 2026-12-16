@@ -90,6 +90,14 @@ def build(legacy_atlas=False, no_rig=False):
             assets[name] = "data:image/webp;base64," + b64encode(path.read_bytes()).decode("ascii")
     script = inject_exactly_once(script, "/*RIG_ATLASES*/null",
                                  json.dumps(assets, separators=(",", ":")))
+    visual_dir = ROOT / "art" / "whale_visuals"
+    visuals = json.loads((visual_dir / "frames.json").read_text(encoding="utf-8"))
+    visuals["images"] = {
+        name: "data:image/webp;base64," + b64encode((visual_dir / (name + ".webp")).read_bytes()).decode("ascii")
+        for name in ("gon", "scenery")
+    }
+    script = inject_exactly_once(script, "/*WHALE_VISUAL_PACK*/null",
+                                 json.dumps(visuals, separators=(",", ":")))
     bindings = {
         "WORLD_DATA": "world-v1.23.json",
         "CANON_DATA": "canon-world-v1.24.json",

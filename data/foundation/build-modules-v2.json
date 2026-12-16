@@ -42,7 +42,8 @@
       "modules": [
         "whale-navigation",
         "whale-island",
-        "whale-interior"
+        "whale-interior",
+        "whale-visuals"
       ]
     },
     {
