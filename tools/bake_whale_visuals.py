@@ -7,7 +7,7 @@
 The V03 skinning below is specific to this mesh and used for the game-view
 trial. It drives the existing textured mesh and leaves the source GLB intact.
 """
-from math import atan2, cos, pi, radians, sin, sqrt
+from math import atan2, cos, pi, radians, sin, sqrt, tau
 from pathlib import Path
 import json
 import sys
@@ -24,8 +24,13 @@ OUTDOOR_PIXELS = 42
 PITCH = radians(46)
 WIDTH, HEIGHT = 106, 146
 ANCHOR = (53, 108)
-FRAMES = 12
-STRIDE = {"walk": .94, "run": 1.27}
+FRAMES = 32
+DIRECTIONS = 16
+GAIT = {
+    # Stride is the distance between successive contacts of the same foot.
+    "walk": {"stride": .84, "stance": .62, "lift": .076, "heel": 8, "toe": 18},
+    "run": {"stride": 1.17, "stance": .52, "lift": .122, "heel": 5, "toe": 24},
+}
 FRONT = Vector((0, -1, 0))
 CAMERA_RAY = Vector((0, -cos(PITCH), sin(PITCH)))
 CAMERA_UP = Vector((0, sin(PITCH), cos(PITCH)))
@@ -184,48 +189,83 @@ def rotate_link(points, rest_start, rest_end, start, end):
     rotation = np.array(Vector(rest_end - rest_start).rotation_difference(Vector(end - start)).to_matrix())
     return (points - rest_start) @ rotation.T + start
 
-def step(phase, stride, lift):
-    if phase < .5:
-        return stride * (.25 - phase), 0.
-    u = (phase - .5) * 2
-    return stride * (-.25 + .5 * u - sin(2 * pi * u) / (2 * pi)), lift * sin(pi * u)**2
+def ease(start, end, value):
+    t = min(1., max(0., (value - start) / (end - start)))
+    return t**3 * (10 + t * (-15 + 6 * t))
+
+
+def soft_min(a, b, width):
+    # Smoothly cap leg extension without a visible snap in the pelvis.
+    near = max(0., width - abs(a - b)) / width
+    return min(a, b) - near * near * width / 4
+
 
 class V03Pose:
     def __init__(self, rest):
         self.rest = rest
         x, y, z = rest.T
-        self.upper = smooth(.58, .77, z)[:, None]
+        self.upper = smooth(.59, .76, z)[:, None]
         self.sides = []
         for side in (-1, 1):
-            leg = smooth(0, .042, x * side)[:, None] * (1 - self.upper)
-            boot = (1 - smooth(.13, .26, z))[:, None]
-            thigh = smooth(.35, .50, z)[:, None]
-            boundary = .125 + np.maximum(0, 1.0 - z) * .33
-            arm = (smooth(boundary - .025, boundary + .032, x * side) *
-                   smooth(.49, .59, z) * (1 - smooth(1.03, 1.12, z)))[:, None]
-            elbow = (1 - smooth(.77, .88, z))[:, None]
-            self.sides.append((side, leg, boot, thigh, arm, elbow))
-
-    def frame(self, motion, phase):
-        if motion == "idle":
-            return self.rest.copy(), [[-.16, -.035, 0], [.16, -.035, 0]]
-        running = motion == "run"
-        stride, lift = STRIDE[motion], (.19 if running else .115)
-        pelvis = (-.090 if running else -.051) - (.073 if running else .047) * (.5 + .5 * cos(4 * pi * phase))
-        lean = .13 if running else .061
-        torso = turn_x(self.rest, np.array([0., 0., .70]), lean)
-        torso[:, 2] += pelvis
-        final = torso * self.upper
-        remaining = 1 - self.upper
-        contacts = []
-        for side, leg, boot, thigh, arm, elbow in self.sides:
-            p = (phase + (.5 if side > 0 else 0)) % 1
-            forward, height = step(p, stride, lift)
             hip = np.array([side * .098, .008, .661])
             knee = np.array([side * .121, .012, .392])
             ankle = np.array([side * .155, .034, .108])
+            leg = smooth(0, .042, x * side)[:, None] * (1 - self.upper)
+            boot = (1 - smooth(.157, .264, z))[:, None]
+            thigh = smooth(.328, .460, z)[:, None]
+            boundary = .133 + np.maximum(0, 1.0 - z) * .30
+            arm = (smooth(boundary - .026, boundary + .036, x * side) *
+                   smooth(.49, .59, z) * (1 - smooth(1.015, 1.115, z)))[:, None]
+            elbow = (1 - smooth(.75, .88, z))[:, None]
+            boot_vertices = rest[(x * side > .065) & (z < .105)]
+            self.sides.append(dict(hip=hip, knee=knee, ankle=ankle, leg=leg, boot=boot,
+                                   thigh=thigh, arm=arm, elbow=elbow,
+                                   sole=boot_vertices, side=side))
+
+    def foot(self, limb, motion, phase):
+        gait = GAIT[motion]
+        stride, stance = gait["stride"], gait["stance"]
+        heel, toe = radians(gait["heel"]), radians(gait["toe"])
+        # The landing point stays fixed in world space throughout stance.
+        u = max(0., (phase - stance) / (1 - stance))
+        forward = stride * (.47 * stance - phase + ease(0, 1, u))
+        lift = gait["lift"] * sin(pi * u)**2
+        if phase < stance:
+            pitch = -heel * (1 - ease(0, .135, phase)) + toe * ease(stance - .17, stance, phase)
+        else:
+            pitch = toe * (1 - ease(0, .43, u)) - heel * ease(.63, 1, u)
+        pivot_y = -.132 + .196 * (ease(-.035, .035, -pitch))
+        pivot = np.array([limb["ankle"][0], pivot_y, 0.])
+        rotation = np.array(Matrix.Rotation(pitch, 3, "X"))
+        sole_z = ((limb["sole"] - pivot) @ rotation.T)[:, 2].min()
+        offset = np.array([0., -forward, lift - sole_z])
+        target = (limb["ankle"] - pivot) @ rotation.T + pivot + offset
+        contact = np.array([pivot[0], -.033 - forward, lift])
+        return target, pivot, rotation, offset, contact
+
+    def frame(self, motion, phase):
+        if motion == "idle":
+            return self.rest.copy(), [[-.155, -.033, 0.], [.155, -.033, 0.]]
+        running = motion == "run"
+        phases = (phase, (phase + .5) % 1)
+        feet = [self.foot(limb, motion, p) for limb, p in zip(self.sides, phases)]
+        pelvis = -.019 - (.012 if running else .007) * cos(4 * pi * phase)
+        limits = []
+        for limb, (ankle, _, _, _, _) in zip(self.sides, feet):
+            hip, knee, rest_ankle = limb["hip"], limb["knee"], limb["ankle"]
+            upper = np.linalg.norm(knee - hip)
+            lower = np.linalg.norm(rest_ankle - knee)
+            horizontal = np.linalg.norm(ankle[:2] - hip[:2])
+            limits.append(ankle[2] - hip[2] + sqrt((upper + lower - .008)**2 - horizontal**2))
+        pelvis = soft_min(pelvis, soft_min(*limits, .018), .012)
+        lean = (.082 if running else .028) + .01 * cos(4 * pi * (phase - .13))
+        torso = turn_x(self.rest, np.array([0., 0., .70]), lean)
+        torso[:, 2] += pelvis
+        final = torso.copy()
+        contacts = []
+        for limb, p, (target, pivot, boot_rotation, boot_offset, contact) in zip(self.sides, phases, feet):
+            hip, knee, ankle = limb["hip"], limb["knee"], limb["ankle"]
             shifted_hip = hip + np.array([0., 0., pelvis])
-            target = ankle + np.array([0., -forward, height])
             delta = target - shifted_hip
             d = np.linalg.norm(delta)
             upper, lower = np.linalg.norm(knee - hip), np.linalg.norm(ankle - knee)
@@ -236,24 +276,25 @@ class V03Pose:
             bend = np.array(FRONT) - axis * np.dot(axis, FRONT)
             bend /= np.linalg.norm(bend)
             joint = shifted_hip + axis * along + bend * sqrt(upper**2 - along**2)
-            t = rotate_link(self.rest, hip, knee, shifted_hip, joint)
-            s = rotate_link(self.rest, knee, ankle, joint, target)
-            f = self.rest + target - ankle
-            limb = (t * thigh + s * (1 - thigh)) * (1 - boot) + f * boot
-            final += limb * leg
-            remaining -= leg
+            thigh = rotate_link(self.rest, hip, knee, shifted_hip, joint)
+            shin = rotate_link(self.rest, knee, ankle, joint, target)
+            foot = (self.rest - pivot) @ boot_rotation.T + pivot + boot_offset
+            lower_leg = thigh * limb["thigh"] + shin * (1 - limb["thigh"])
+            leg = lower_leg * (1 - limb["boot"]) + foot * limb["boot"]
+            final += (leg - torso) * limb["leg"]
 
-            # Counter-swing the arm against its leg, then bend at the elbow.
-            swing = cos(2 * pi * p) * (.64 if running else .37)
-            flex = .27 + (.24 if running else .11) * (1 + cos(2 * pi * p))
-            shoulder = np.array([side * .129, -.016, 1.03 + pelvis])
-            elbow_center = np.array([side * .218, .01, .839 + pelvis])
-            forearm = turn_x(torso, elbow_center, -flex)
-            swung = turn_x(torso * (1 - elbow) + forearm * elbow, shoulder, swing)
-            final += (swung - torso) * arm
-            contacts.append([float(target[0]), float(target[1] - .069), float(height)])
-        final += torso * remaining
+            arm_cycle = cos(tau * (p - .02))
+            swing = arm_cycle * (.39 if running else .21)
+            flex = (.48 if running else .23) + (.11 if running else .068) * (1 - arm_cycle)
+            side = limb["side"]
+            shoulder = np.array([side * .135, -.011, 1.018 + pelvis])
+            elbow = np.array([side * .215, .01, .825 + pelvis])
+            forearm = turn_x(torso, elbow, -flex)
+            arm = turn_x(torso + (forearm - torso) * limb["elbow"], shoulder, swing)
+            final += (arm - torso) * limb["arm"]
+            contacts.append(contact)
         return final, contacts
+
 
 def remove_v03_sole_fragments(mesh):
     # Seven thin islands sit behind the heels in this specific GLB. Remove
@@ -304,39 +345,54 @@ def bake_gon(output, directions, check_only=False):
             hue.inputs["Saturation"].default_value = .86
             material.node_tree.links.new(src, hue.inputs["Color"])
             material.node_tree.links.new(hue.outputs["Color"], base)
-    # Retain the original UVs and textures while making CPU renders affordable.
+    # The published sheets render at 72 px/m. Mip the working textures before
+    # rasterizing so the high-resolution source remains independent.
+    for texture in bpy.data.images:
+        width, height = texture.size
+        if max(width, height) > 1024:
+            ratio = 1024 / max(width, height)
+            texture.scale(round(width * ratio), round(height * ratio))
+    # Retain the original UVs while making CPU renders affordable.
     bpy.context.view_layer.objects.active = mesh
     bpy.ops.object.select_all(action="DESELECT")
     mesh.select_set(True)
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     remove_v03_sole_fragments(mesh)
     decimate = mesh.modifiers.new("Game-view render simplification", "DECIMATE")
-    decimate.ratio = .16
+    decimate.ratio = .09
     bpy.ops.object.modifier_apply(modifier=decimate.name)
     coords = np.empty(len(mesh.data.vertices) * 3, dtype=np.float32)
     mesh.data.vertices.foreach_get("co", coords)
     pose = V03Pose(coords.reshape(-1, 3).copy())
+    scene.render.use_persistent_data = True
+    scene.cycles.samples = 8
     mesh.rotation_mode = "XYZ"
+    rotations = {}
     for direction in directions:
-        screen_angle = direction * pi / 4
+        screen_angle = direction * tau / DIRECTIONS
         yaw = atan2(sin(screen_angle), cos(screen_angle) / sin(PITCH))
-        mesh.rotation_euler.z = yaw
-        rotation = np.array(Matrix.Rotation(yaw, 3, "Z"))
-        rows = []
-        samples = [("idle", 0)] + [(kind, i / FRAMES) for kind in STRIDE for i in range(FRAMES)]
-        for row, (kind, phase) in enumerate(samples):
-            points, feet = pose.frame(kind, phase)
-            feet = np.asarray(feet) @ rotation.T
-            rows.append([[round(x, 5), round(-y * sin(PITCH), 5), round(z, 5)] for x, y, z in feet])
-            if check_only and row not in (0, 1, 4, 7, 10, 13, 16, 19, 22):
-                continue
+        rotations[direction] = (yaw, np.array(Matrix.Rotation(yaw, 3, "Z")))
+    tracks = {direction: [] for direction in directions}
+    samples = [("idle", 0)] + [(kind, i / FRAMES) for kind in GAIT for i in range(FRAMES)]
+    for row, (kind, phase) in enumerate(samples):
+        points, feet = pose.frame(kind, phase)
+        draw_frame = not check_only or kind == "idle" or round(phase * FRAMES) % (FRAMES // 4) == 0
+        if draw_frame:
             mesh.data.vertices.foreach_set("co", points.astype(np.float32).ravel())
             mesh.data.update()
-            render(scene, output / f"gon-{direction}-{row:02}.png", WIDTH, HEIGHT, ANCHOR)
+        for direction, (yaw, rotation) in rotations.items():
+            projected = np.asarray(feet) @ rotation.T
+            tracks[direction].append([[round(x, 5), round(-y * sin(PITCH), 5), round(z, 5)] for x, y, z in projected])
+            if draw_frame:
+                mesh.rotation_euler.z = yaw
+                render(scene, output / f"gon-{direction}-{row:02}.png", WIDTH, HEIGHT, ANCHOR)
+    for direction, rows in tracks.items():
         (output / f"gon-{direction}.json").write_text(json.dumps(rows, separators=(",", ":")))
-    (output / "camera.json").write_text(json.dumps(dict(
-        pixelsPerMeter=PIXELS, pitch=PITCH, width=WIDTH, height=HEIGHT, anchor=ANCHOR,
-        frames=FRAMES, strides=STRIDE), separators=(",", ":")))
+    if 0 in directions:
+        (output / "camera.json").write_text(json.dumps(dict(
+            pixelsPerMeter=PIXELS, pitch=PITCH, width=WIDTH, height=HEIGHT, anchor=ANCHOR,
+            frames=FRAMES, directions=DIRECTIONS,
+            strides={key: gait["stride"] for key, gait in GAIT.items()}), separators=(",", ":")))
 
 if __name__ == "__main__":
     output, mode, *extra = sys.argv[sys.argv.index("--") + 1:]

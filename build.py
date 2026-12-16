@@ -94,7 +94,7 @@ def build(legacy_atlas=False, no_rig=False):
     visuals = json.loads((visual_dir / "frames.json").read_text(encoding="utf-8"))
     visuals["images"] = {
         name: "data:image/webp;base64," + b64encode((visual_dir / (name + ".webp")).read_bytes()).decode("ascii")
-        for name in ("gon", "scenery")
+        for name in ("gon_idle", "gon_walk", "gon_run", "scenery")
     }
     script = inject_exactly_once(script, "/*WHALE_VISUAL_PACK*/null",
                                  json.dumps(visuals, separators=(",", ":")))

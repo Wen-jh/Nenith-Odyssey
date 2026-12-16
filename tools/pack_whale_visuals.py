@@ -21,19 +21,38 @@ def png(path):
 def pack(source, output):
     camera = read_json(source / "camera.json")
     width, height = camera["width"], camera["height"]
-    rows = 1 + camera["frames"] * len(camera["strides"])
-    gon = Image.new("RGBA", (width * 8, height * rows))
-    feet = []
-    for direction in range(8):
+    count = camera["frames"]
+    directions = camera["directions"]
+    clips = (("idle", 0, 1), ("walk", 1, count), ("run", 1 + count, count))
+    footage, feet, bounds = [], [], []
+    for direction in range(directions):
         feet.append(read_json(source / f"gon-{direction}.json"))
-        if len(feet[-1]) != rows:
+        if len(feet[-1]) != 1 + count * 2:
             raise ValueError(f"Missing contact frames for direction {direction}")
-        for row in range(rows):
+        direction_frames = []
+        for row in range(1 + count * 2):
             frame = png(source / f"gon-{direction}-{row:02}.png")
             bbox = frame.getbbox()
             if not bbox or bbox[0] < 1 or bbox[1] < 1 or bbox[2] >= width or bbox[3] >= height:
                 raise ValueError(f"Empty or clipped actor frame {direction}:{row}: {bbox}")
-            gon.paste(frame, (direction * width, row * height))
+            direction_frames.append(frame)
+            bounds.append(bbox)
+        footage.append(direction_frames)
+    # All poses retain the same ground anchor. Cropping a shared rectangle
+    # reduces decoded atlas memory without changing frame-to-frame placement.
+    crop = (min(25, min(b[0] for b in bounds)) - 2, min(26, min(b[1] for b in bounds)) - 2,
+            max(80, max(b[2] for b in bounds)) + 2, max(b[3] for b in bounds) + 2)
+    ax, ay = camera["anchor"]
+    width, height = crop[2] - crop[0], crop[3] - crop[1]
+    camera.update(width=width, height=height, anchor=(ax - crop[0], ay - crop[1]),
+                  portrait=(27 - crop[0], 27 - crop[1], 52, 48))
+    output.mkdir(parents=True, exist_ok=True)
+    for clip, first, length in clips:
+        atlas = Image.new("RGBA", (width * directions, height * length))
+        for direction, poses in enumerate(footage):
+            for row in range(length):
+                atlas.paste(poses[first + row].crop(crop), (direction * width, row * height))
+        atlas.save(output / f"gon_{clip}.webp", quality=90, method=5)
 
     sprites, depths = [], {}
     for filename in sorted(source.glob("*.json")):
@@ -66,8 +85,6 @@ def pack(source, output):
     for key, image, _, _ in sprites:
         scenery.paste(image, tuple(layout[key][:2]))
 
-    output.mkdir(parents=True, exist_ok=True)
-    gon.save(output / "gon.webp", quality=91, method=6)
     scenery.save(output / "scenery.webp", quality=90, method=6)
     metadata = {"camera": camera, "feet": feet, "rects": layout, "depths": depths}
     (output / "frames.json").write_text(json.dumps(metadata, separators=(",", ":")) + "\n")

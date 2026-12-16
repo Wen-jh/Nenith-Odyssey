@@ -222,32 +222,42 @@ function whaleVisualProp(key,x,y,depth,{pixels=whaleOutdoorScale,shadow=null,
  }};
 }
 
-function whaleWalkDirection(dx,dy){
- return (Math.round(Math.atan2(dx,dy)*4/Math.PI)+8)%8;
-}
-
+let whaleGonBlend=null;
 function whaleVisualGon(x,y,pixels){
  const {camera,feet}=whaleVisualPack;
- const walking=whaleMotion.mode;
- const direction=whaleWalkDirection(whale.faceX,whale.faceY);
- const first=walking==='run'?1+camera.frames:1;
- const phase=whaleMotion.phase;
- const frame=walking?(Math.floor(phase*camera.frames+.5)%camera.frames):0;
- const row=walking?first+frame:0;
- const [ax,ay]=camera.anchor;
- const ratio=pixels/camera.pixelsPerMeter;
- // Compensate the frame's subpixel translation along the projected stride.
- // The pose and shadow therefore share a contact point even between frames.
- const theta=direction*Math.PI/4,angle=Math.atan2(Math.sin(theta),Math.cos(theta)/whaleGroundPitch);
- const remainder=walking?(phase-Math.floor(phase*camera.frames+.5)/camera.frames)*camera.strides[walking]:0;
- const ox=x-Math.sin(angle)*remainder*pixels,oy=y-Math.cos(angle)*whaleGroundPitch*remainder*pixels;
- whaleGroundShadow(x+pixels*.09,y+pixels*.05,pixels*.34,pixels*.15,.25);
- for(const [fx,fy,z] of feet[direction][row]){
-  const strength=.55*Math.max(.03,1-z/.19);
-  whaleGroundShadow(ox+fx*pixels,oy+fy*pixels,pixels*(.107+z*.27),pixels*(.061+z*.15),strength);
+ const {width,height,frames,directions}=camera;
+ const {phase,moving,running}=whaleMotion;
+ const angle=whaleMotion.heading??Math.atan2(whale.faceX,whale.faceY);
+ const direction=(Math.round(angle*directions/(2*Math.PI))%directions+directions)%directions;
+ const frame=Math.round(phase*frames)%frames;
+ const weights=[
+  ['gon_idle',0,0,1-moving],
+  ['gon_walk',1,frame,moving*(1-running)],
+  ['gon_run',1+frames,frame,moving*running]
+ ];
+ if(!whaleGonBlend)whaleGonBlend=surface(width,height);
+ const blend=whaleGonBlend.getContext('2d');
+ const footPositions=[[0,0,0],[0,0,0]];
+ blend.clearRect(0,0,width,height);
+ blend.globalCompositeOperation='lighter';
+ for(const [clip,offset,pose,amount] of weights){
+  if(amount<=0)continue;
+  blend.globalAlpha=amount;
+  blend.drawImage(whaleVisualImages[clip],direction*width,pose*height,width,height,0,0,width,height);
+  const sample=feet[direction][offset+pose];
+  for(let foot=0;foot<2;foot++){
+   for(let axis=0;axis<3;axis++)footPositions[foot][axis]+=sample[foot][axis]*amount;
+  }
  }
- c.drawImage(whaleVisualImages.gon,direction*camera.width,row*camera.height,camera.width,camera.height,
-  ox-ax*ratio,oy-ay*ratio,camera.width*ratio,camera.height*ratio);
+ // Blend only between movement states so successive frames and headings stay
+ // sharp. The actor root follows the controller continuously.
+ const [ax,ay]=camera.anchor,ratio=pixels/camera.pixelsPerMeter;
+ whaleGroundShadow(x+pixels*.09,y+pixels*.05,pixels*.34,pixels*.15,.25);
+ for(const [fx,fy,z] of footPositions){
+  const strength=.49*Math.max(.03,1-z/.135);
+  whaleGroundShadow(x+fx*pixels,y+fy*pixels,pixels*(.107+z*.27),pixels*(.061+z*.15),strength);
+ }
+ c.drawImage(whaleGonBlend,x-ax*ratio,y-ay*ratio,width*ratio,height*ratio);
 }
 
 function whaleVisualBadge(x,y,r){
@@ -256,8 +266,9 @@ function whaleVisualBadge(x,y,r){
  c.save();
  c.beginPath();c.arc(x,y,r-1,0,Math.PI*2);c.clip();
  c.fillStyle='#b0b989';c.fillRect(x-r,y-r,r*2,r*2);
- const {width}=whaleVisualPack.camera;
- c.drawImage(whaleVisualImages.gon,width+27,27,52,48,x-r,y-r,r*2,r*2);
+ const {width,directions,portrait}=whaleVisualPack.camera;
+ const [sx,sy,pw,ph]=portrait;
+ c.drawImage(whaleVisualImages.gon_idle,width*directions/8+sx,sy,pw,ph,x-r,y-r,r*2,r*2);
  c.restore();
 }
 

@@ -64,18 +64,35 @@ const whaleNavigation=NenithWhaleNavigation.createNavigation(WHALE_DATA,treeRoot
 try{whale=whaleRestore(localStorage.getItem(WHALE_SAVE))}catch{}
 const whaleGroundPitch=Math.sin(46*Math.PI/180);
 const whaleOutdoorScale=42,whaleIndoorScale=110;
-const whaleMotion={mode:null,phase:0};
+const whaleStride={walk:.84,run:1.17};
+const whaleMotion={mode:null,phase:.24,heading:null,moving:0,running:0};
 function whaleScreenSpeed(dx,dy,metersPerSecond,pixelsPerMeter){
  return metersPerSecond*pixelsPerMeter/Math.hypot(dx,dy/whaleGroundPitch);
 }
-function whaleStopMotion(){whaleMotion.mode=null;whaleMotion.phase=0}
-function whaleStepMotion(dx,dy,running,pixelsPerMeter){
- const distance=Math.hypot(dx,dy/whaleGroundPitch)/pixelsPerMeter;
- if(distance<.0001){whaleStopMotion();return}
- const mode=running?'run':'walk';
- if(whaleMotion.mode!==mode)whaleMotion.phase=.5;
- whaleMotion.mode=mode;
- whaleMotion.phase=(whaleMotion.phase+distance/(running?1.27:.94))%1;
+function whaleStopMotion(){
+ Object.assign(whaleMotion,{mode:null,phase:.24,heading:null,moving:0,running:0});
+}
+function whaleApproach(value,target,step){
+ return value+clamp(target-value,-step,step);
+}
+function whaleStepMotion(dx,dy,running,pixelsPerMeter,dt){
+ const gait=whaleMotion,distance=Math.hypot(dx,dy/whaleGroundPitch)/pixelsPerMeter;
+ const active=distance>=.0001;
+ gait.moving=whaleApproach(gait.moving,active?1:0,dt/(active?.13:.16));
+ if(!active){
+  gait.mode=null;
+  if(!gait.moving){gait.phase=.24;gait.running=0}
+  return;
+ }
+ gait.mode=running?'run':'walk';
+ gait.running=whaleApproach(gait.running,running?1:0,dt/.18);
+ const stride=whaleStride.walk+(whaleStride.run-whaleStride.walk)*gait.running;
+ gait.phase=(gait.phase+distance/stride)%1;
+
+ const heading=Math.atan2(dx,dy);
+ if(gait.heading===null)gait.heading=Math.atan2(whale.faceX,whale.faceY);
+ const difference=heading-gait.heading;
+ gait.heading+=clamp(Math.atan2(Math.sin(difference),Math.cos(difference)),-13*dt,13*dt);
  const planarLength=Math.hypot(dx,dy);
  whale.faceX=dx/planarLength;whale.faceY=dy/planarLength;
 }
@@ -158,7 +175,11 @@ function whaleAdvance(position,dt,path,walkable,pixelsPerMeter,walkSpeed,runSpee
  const length=Math.hypot(dx,dy);
  if(length>.001){
   dx/=length;dy/=length;
-  const speed=whaleScreenSpeed(dx,dy,running?runSpeed:walkSpeed,pixelsPerMeter);
+  const pace=whaleApproach(whaleMotion.running,running?1:0,dt/.18);
+  const walkingSpeed=walkSpeed*(destination?1:.90);
+  const ramp=destination?1:.72+.28*whaleApproach(whaleMotion.moving,1,dt/.13);
+  const paceSpeed=(walkingSpeed+(runSpeed-walkingSpeed)*pace)*ramp;
+  const speed=whaleScreenSpeed(dx,dy,paceSpeed,pixelsPerMeter);
   const amount=Math.min(speed*Math.min(dt,.1),destination?length:Infinity);
   const steps=Math.max(1,Math.ceil(amount/3.5));
   for(let i=0;i<steps;i++){
@@ -169,7 +190,7 @@ function whaleAdvance(position,dt,path,walkable,pixelsPerMeter,walkSpeed,runSpee
    else{path.length=0;break}
   }
  }
- whaleStepMotion(x-position.x,y-position.y,running,pixelsPerMeter);
+ whaleStepMotion(x-position.x,y-position.y,running,pixelsPerMeter,Math.min(dt,.1));
  return {x,y};
 }
 
@@ -179,7 +200,7 @@ function whaleTick(dt){
  whale.elapsed+=dt;whaleToast=Math.max(0,whaleToast-dt);
  if(whaleFishing&&whaleFishing.time>whaleFishing.biteAt+whaleFishing.open){whaleFishing=null;whaleSay('鱼漂平静了，错过了收线时机。可以再抛一次。')}
  if(whaleFishing)whaleFishing.time+=dt;
- const moved=whaleAdvance(whale,dt,whalePath,whaleWalkable,whaleOutdoorScale,1.49,2.60);
+ const moved=whaleAdvance(whale,dt,whalePath,whaleWalkable,whaleOutdoorScale,1.49,2.28);
  whale.x=moved.x;whale.y=moved.y;
  for(const point of WHALE_DATA.landmarks){
   if(whaleDst(whale,point)<70&&!whale.found.includes(point.id)){

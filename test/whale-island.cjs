@@ -86,36 +86,52 @@ assert.equal(JSON.parse(roomSave).stage,4);
 // Invalid fields and malicious progress skipping cannot bypass the story order.
 assert.equal(get('whaleRestore(JSON.stringify({version:1,scene:"whale_island_departure_slice",stage:4,x:1e99,y:1e99})).stage'),1);
 get('whaleExit()');assert.equal(get('whaleActive'),false);
-// The frame clock uses actual accepted travel, and stops against a collider.
+// Within a stance, the animated foot opposes the accepted distance the
+// controller travels. Also check wrapping and pose transitions at real tick size.
 const visual=JSON.parse(fs.readFileSync(path.join(root,'art/whale_visuals/frames.json'),'utf8'));
 const {camera,feet}=visual;
-assert.equal(feet.length,8);
+assert.equal(feet.length,camera.directions);
+assert.equal(camera.directions,16);
 const close=(a,b,epsilon=2e-5)=>assert(Math.abs(a-b)<=epsilon,`${a} != ${b}`);
 close(get('whaleGroundPitch'),Math.sin(camera.pitch));
 for(const [index,rows] of feet.entries()){
  assert.equal(rows.length,1+camera.frames*2);
  assert(rows.every(pair=>pair.some(([, ,lift])=>lift===0)),'one sole remains on the ground');
  for(const [mode,start] of [['walk',1],['run',1+camera.frames]]){
-  const screenAngle=index*Math.PI/4;
+  const screenAngle=index*2*Math.PI/camera.directions;
   const yaw=Math.atan2(Math.sin(screenAngle),Math.cos(screenAngle)/Math.sin(camera.pitch));
   const stride=camera.strides[mode],quarter=camera.frames/4;
+  close(stride,get(`whaleStride.${mode}`));
   for(const foot of [0,1]){
    const before=rows[start+foot*camera.frames/2][foot];
    const after=rows[start+foot*camera.frames/2+quarter][foot];
    close(after[0]+Math.sin(yaw)*stride/4,before[0]);
    close(after[1]+Math.cos(yaw)*Math.sin(camera.pitch)*stride/4,before[1]);
+   const last=rows[start+(foot*camera.frames/2+camera.frames-1)%camera.frames][foot];
+   assert(Math.hypot(last[0]-before[0],last[1]-before[1],last[2]-before[2])<stride/camera.frames*1.2,
+    'the swing must join the next contact without a loop jump');
   }
  }
 }
-get('A.keys.add("arrowright");whaleStopMotion()');
-const moved=get('whaleAdvance({x:100,y:100},1/60,[],()=>true,whaleOutdoorScale,1.49,2.60)');
-close(moved.x,100+1.49*42/60);
-close(get('whaleMotion.phase'),.5+1.49/60/camera.strides.walk);
+const dt=1/60;
+get('A.keys.add("arrowright");whaleStopMotion();whale.faceX=0;whale.faceY=1');
+const moved=get('whaleAdvance({x:100,y:100},1/60,[],()=>true,whaleOutdoorScale,1.49,2.28)');
+const firstSpeed=1.49*.9*(.72+.28*dt/.13);
+close(moved.x,100+firstSpeed*42*dt);
+close(get('whaleMotion.phase'),.24+firstSpeed*dt/camera.strides.walk);
+close(get('whaleMotion.heading'),13*dt);
+assert(get('whaleMotion.moving')<1,'first step starts the blend without snapping');
+const beforeRun=get('whaleMotion.phase');
 get('A.keys.add("shift");whaleAdvance({x:100,y:100},1/60,[],()=>true,whaleIndoorScale,1.21,1.84)');
 assert.equal(get('whaleMotion.mode'),'run');
-close(get('whaleMotion.phase'),.5+1.84/60/camera.strides.run);
-const stopped=get('whaleAdvance({x:100,y:100},1/60,[],(x)=>x<=100,whaleOutdoorScale,1.49,2.60)');
+assert(get('whaleMotion.running')>0&&get('whaleMotion.running')<1);
+const afterRun=get('whaleMotion.phase');
+assert(afterRun>beforeRun&&afterRun-beforeRun<.08,'walk to run preserves the current stride phase');
+const stopped=get('whaleAdvance({x:100,y:100},1/60,[],(x)=>x<=100,whaleOutdoorScale,1.49,2.28)');
 assert.equal(stopped.x,100);
 assert.equal(get('whaleMotion.mode'),null);
-get('A.keys.clear()');
-console.log('PASS Whale Island: 20 outdoor landmark routes, 5 indoor target routes, 3 optional notes, 4 stage gates, save migration and legacy isolation.');
+assert.equal(get('whaleMotion.phase'),afterRun,'a blocked foot cannot advance the gait');
+assert(get('whaleMotion.moving')>0,'stop blends from the last accepted pose');
+get('A.keys.clear(); for(let i=0;i<12;i++)whaleAdvance({x:100,y:100},1/60,[],()=>true,whaleOutdoorScale,1.49,2.28)');
+assert.equal(get('whaleMotion.moving'),0);
+console.log('PASS Whale Island: story, navigation, saves, stance projection, continuous phase, turning and blocked-leg settle.');
