@@ -1,0 +1,130 @@
+{
+  "coast": {
+    "file": "coast.glb",
+    "status": "M2_LAYOUT_SCALE_STUDY",
+    "bounds_m": [
+      [
+        -5.705,
+        -3.555,
+        -0.04
+      ],
+      [
+        5.705,
+        3.555,
+        0.93358
+      ]
+    ]
+  },
+  "swamp": {
+    "file": "swamp.glb",
+    "status": "M2_LAYOUT_SCALE_STUDY",
+    "bounds_m": [
+      [
+        -4.5,
+        -3.125,
+        0.0
+      ],
+      [
+        4.5,
+        3.125,
+        0.80092
+      ]
+    ]
+  },
+  "paths": {
+    "file": "paths.glb",
+    "status": "M2_LAYOUT_SCALE_STUDY",
+    "bounds_m": [
+      [
+        -4.2,
+        -2.55,
+        0.01
+      ],
+      [
+        4.2,
+        2.55,
+        0.366
+      ]
+    ]
+  },
+  "forest": {
+    "file": "forest.glb",
+    "status": "M2_LAYOUT_SCALE_STUDY",
+    "bounds_m": [
+      [
+        -5.0,
+        -4.0,
+        0.01018
+      ],
+      [
+        5.0,
+        4.43351,
+        4.35925
+      ]
+    ]
+  },
+  "ridge": {
+    "file": "ridge.glb",
+    "status": "M2_LAYOUT_SCALE_STUDY",
+    "bounds_m": [
+      [
+        -5.0,
+        -3.75,
+        -0.62162
+      ],
+      [
+        5.04302,
+        3.75,
+        2.48166
+      ]
+    ]
+  },
+  "ship": {
+    "file": "ship.glb",
+    "status": "M2_LAYOUT_SCALE_STUDY",
+    "bounds_m": [
+      [
+        -5.63097,
+        -1.78919,
+        0.09659
+      ],
+      [
+        6.9994,
+        1.78919,
+        6.96453
+      ]
+    ]
+  },
+  "interior": {
+    "file": "interior.glb",
+    "status": "M2_LAYOUT_SCALE_STUDY",
+    "bounds_m": [
+      [
+        -3.4,
+        -2.735,
+        0.0
+      ],
+      [
+        3.4,
+        2.75,
+        2.82
+      ]
+    ]
+  },
+  "master_pond_fish": {
+    "file": "master_pond_fish.glb",
+    "status": "M2_LAYOUT_SCALE_STUDY",
+    "bounds_m": [
+      [
+        -1.21966,
+        -0.59,
+        0.23
+      ],
+      [
+        1.74,
+        0.59,
+        1.49
+      ]
+    ]
+  }
+}

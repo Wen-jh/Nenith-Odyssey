@@ -1,0 +1,298 @@
+{
+  "door": {
+    "file": "door.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -0.58,
+        -0.148,
+        0.0
+      ],
+      [
+        1.7495,
+        0.89674,
+        2.31
+      ]
+    ],
+    "clearance_m": {
+      "width": 0.94,
+      "height": 2.16
+    }
+  },
+  "crate": {
+    "file": "crate.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -0.36,
+        -0.351,
+        0.0
+      ],
+      [
+        0.36,
+        0.323,
+        0.588
+      ]
+    ]
+  },
+  "barrel": {
+    "file": "barrel.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -0.3625,
+        -0.36518,
+        0.0
+      ],
+      [
+        0.36599,
+        0.36518,
+        0.74828
+      ]
+    ]
+  },
+  "pier": {
+    "file": "pier.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -1.175,
+        -2.62,
+        0.0
+      ],
+      [
+        1.175,
+        2.62,
+        1.084
+      ]
+    ],
+    "walk_surface_m": {
+      "width": 2.35,
+      "depth": 5.24
+    }
+  },
+  "dining_table": {
+    "file": "dining_table.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -0.745,
+        -0.406,
+        -0.00297
+      ],
+      [
+        0.745,
+        0.406,
+        0.75247
+      ]
+    ]
+  },
+  "kitchen_counter": {
+    "file": "kitchen_counter.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -0.915,
+        -0.406,
+        0.0
+      ],
+      [
+        0.915,
+        0.337,
+        1.007
+      ]
+    ]
+  },
+  "sleeping_bench": {
+    "file": "sleeping_bench.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -0.895,
+        -0.217,
+        -0.00396
+      ],
+      [
+        0.9129,
+        0.23997,
+        0.872
+      ]
+    ]
+  },
+  "satchel_bench": {
+    "file": "satchel_bench.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -0.45,
+        -0.217,
+        -0.00396
+      ],
+      [
+        0.45,
+        0.217,
+        0.449
+      ]
+    ]
+  },
+  "tea": {
+    "file": "tea.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -0.28141,
+        -0.116,
+        0.0
+      ],
+      [
+        0.44666,
+        0.152,
+        0.212
+      ]
+    ]
+  },
+  "satchel": {
+    "file": "satchel.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -0.1595,
+        -0.166,
+        0.0175
+      ],
+      [
+        0.1595,
+        0.18983,
+        0.42105
+      ]
+    ]
+  },
+  "family_photo": {
+    "file": "family_photo.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -0.137,
+        -0.0536,
+        -0.00479
+      ],
+      [
+        0.137,
+        0.09669,
+        0.304
+      ]
+    ]
+  },
+  "fishing_rod": {
+    "file": "fishing_rod.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -0.2128,
+        -0.103,
+        0.03775
+      ],
+      [
+        0.20527,
+        0.03445,
+        1.71725
+      ]
+    ]
+  },
+  "tree": {
+    "file": "tree.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -1.2928,
+        -1.07627,
+        -0.02396
+      ],
+      [
+        1.60884,
+        1.396,
+        4.49997
+      ]
+    ]
+  },
+  "grass": {
+    "file": "grass.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -0.16069,
+        -0.11903,
+        0.0
+      ],
+      [
+        0.17848,
+        0.23684,
+        0.28
+      ]
+    ]
+  },
+  "rock": {
+    "file": "rock.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -0.70858,
+        -0.49142,
+        -0.12053
+      ],
+      [
+        0.71577,
+        0.45829,
+        0.87092
+      ]
+    ]
+  },
+  "mito_home": {
+    "file": "mito_home.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -2.86633,
+        -2.595,
+        0.0
+      ],
+      [
+        2.86633,
+        2.168,
+        4.1705
+      ]
+    ]
+  },
+  "fisher_store": {
+    "file": "fisher_store.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -2.04842,
+        -2.17635,
+        0.0
+      ],
+      [
+        2.04842,
+        1.6274,
+        3.4905
+      ]
+    ]
+  },
+  "hill_hut": {
+    "file": "hill_hut.glb",
+    "status": "M2_ART_REVIEW_CANDIDATE",
+    "bounds_m": [
+      [
+        -1.77097,
+        -1.527,
+        0.0
+      ],
+      [
+        1.77097,
+        1.6009,
+        3.2605
+      ]
+    ]
+  }
+}
