@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "asset_id": "gon-tripo-v03-head-review",
+  "date": "2026-12-16",
+  "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+  "art_approval": false,
+  "production_asset": false,
+  "generator": {
+    "name": "Tripo",
+    "model": "v3.1",
+    "task_id": "0488deb3-418f-4928-bc77-4f73e501ebd9",
+    "input_mode": "multiview",
+    "texture_quality": "detailed",
+    "texture_resolution": "4K",
+    "decimation_applied": false
+  },
+  "references": {
+    "master": "character/review_pipeline/model-work/references/gon-final-master-visual-v03.png",
+    "front": "character/review_pipeline/references/gon-tripo-v03/front.png",
+    "left": "character/review_pipeline/references/gon-tripo-v03/left.png",
+    "back": "character/review_pipeline/references/gon-tripo-v03/back.png",
+    "right": "character/review_pipeline/references/gon-tripo-v03/right-mirrored-from-left.png",
+    "right_assumption": "Mirrored from the left reference; not an independent canonical right view."
+  },
+  "files": {
+    "glb": {
+      "path": "character/review_assets/gon/gon-tripo-v03-head-review.glb",
+      "bytes": 47683512,
+      "sha256": "65ccad0f67ac7dfd26a4ac5ec7ca1b3400205ca66ddbde89841d7e315b49b8a1"
+    },
+    "blend": {
+      "path": "character/review_assets/gon/gon-tripo-v03-head-review.blend",
+      "sha256": "d978236e36b7998e6efab5c9e9617eb2b306a4dc220c184666d4f6f8c859a670"
+    },
+    "nine_view": {
+      "path": "character/review_assets/gon/gon-tripo-v03-head-nine-view.png",
+      "sha256": "fe2ba3f62adbf0ca98e0d253916ecfce78969c0dc00e2818bc29d3525e4d55c8"
+    }
+  },
+  "review": {
+    "blender": "5.2.1 LTS",
+    "front_azimuth_degrees": 90.0,
+    "orbit_elevation_degrees": 16.0,
+    "orbit_views": 8,
+    "top_views": 1,
+    "render_resolution": [800, 800],
+    "cycles_samples": 32
+  },
+  "mesh": {
+    "meshes": 1,
+    "primitives": 1,
+    "vertices": 750264,
+    "triangles": 1448332,
+    "materials": 1,
+    "embedded_images": 3,
+    "boundary_edges": 51804,
+    "edges_with_over_two_faces": 0,
+    "near_zero_area_faces": 0,
+    "negative_scale": false,
+    "armatures": 0,
+    "actions": 0
+  },
+  "limitations": [
+    "Static head candidate only; not a full-body model.",
+    "Bounds are authoring units, not approved physical dimensions.",
+    "No retopology, UV production approval, rig, animation, foot-contact or device-performance approval.",
+    "Boundary edges may be intentional and require human inspection."
+  ]
+}

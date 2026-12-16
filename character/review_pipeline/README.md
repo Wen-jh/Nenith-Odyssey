@@ -22,3 +22,9 @@ python run.py --blender blender
 5. 看正面、斜侧、侧面与俯视，再决定是否进入重拓扑和动画。本文所述样板均为静态资产。
 
 与其它助手交流时，可直接使用 `character-modeling-prompt.md`，并附上生成的真实模型或渲染图。
+
+## 外部多视图候选的审稿
+
+`review_candidate.py` 可回导外部 GLB、计算边界边和近零面积面，并在固定灯光下输出六视图及审稿 `.blend`。`render_head_shotset.py` 可从保存的审稿源继续输出八向环绕和俯视。两者都不修改输入模型，也不会自动批准资产。
+
+小杰 V03 的实际四视图输入位于 `references/gon-tripo-v03/`；生成参数、任务 ID、失败修补经验和命令见 [小杰高精度头部候选文档](../../docs/GON_TRIPO_V03_HEAD_CANDIDATE.md)。
