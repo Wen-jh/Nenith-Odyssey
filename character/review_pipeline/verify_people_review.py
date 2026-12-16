@@ -1,7 +1,7 @@
 """Measure actual housing-scale review character files after Blender GLB import."""
 from pathlib import Path
-from mathutils import Vector
 import bpy,json,math
+from mathutils import Vector
 
 root=Path(__file__).resolve().parents[1]/'review_assets'
 art=root.parents[1]/'art'/'review_assets'/'whale_island'
