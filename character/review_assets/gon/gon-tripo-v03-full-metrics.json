@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "asset_id": "gon-tripo-v03-full-review",
+  "date": "2026-12-16",
+  "status": "RENDERED_CANDIDATE_NOT_APPROVED",
+  "art_approval": false,
+  "production_asset": false,
+  "generator": {
+    "name": "Tripo API",
+    "model": "v3.1",
+    "task_id": "fe707d28-f76e-437c-ba81-e12e051cd03c",
+    "input_mode": "multiview",
+    "texture_quality": "detailed",
+    "texture_resolution": "4K",
+    "decimation_applied": false
+  },
+  "references": {
+    "master": "character/review_pipeline/model-work/references/gon-final-master-visual-v03.png",
+    "front": "character/review_pipeline/references/gon-tripo-v03-full/front.png",
+    "left": "character/review_pipeline/references/gon-tripo-v03-full/left.png",
+    "back": "character/review_pipeline/references/gon-tripo-v03-full/back.png",
+    "right": "character/review_pipeline/references/gon-tripo-v03-full/right-mirrored-from-left.png",
+    "right_assumption": "Mirrored from the cleaned left reference; not an independent canonical right view."
+  },
+  "files": {
+    "glb": {
+      "path": "character/review_assets/gon/gon-tripo-v03-full-review.glb",
+      "bytes": 51056212,
+      "sha256": "306a59ed0c901198e98493db5eb0f775e44423fc20b4f0db4b154b6229bb83f6"
+    },
+    "blend": {
+      "path": "character/review_assets/gon/gon-tripo-v03-full-review.blend",
+      "sha256": "4222ec8cadda4f0fa92be926546d0ab9a2ebb00a307c9679519fb3180b2b91e3"
+    },
+    "nine_view": {
+      "path": "character/review_assets/gon/gon-tripo-v03-full-nine-view.png",
+      "sha256": "5c634ef255d6d3d632e7b9fd9585dd1e4e23202518844b35187ffda4bd0df1e9"
+    },
+    "closeups": {
+      "path": "character/review_assets/gon/gon-tripo-v03-full-closeups.png",
+      "sha256": "3e3c5881e0ff6c7e73969807f80f4be2cc3b271168bb663e2ff0b080b8623460"
+    }
+  },
+  "review": {
+    "blender": "5.2.1 LTS",
+    "front_azimuth_degrees": 90.0,
+    "orbit_views": 8,
+    "top_views": 1,
+    "closeup_regions": ["head", "costume", "boots"],
+    "angles_per_closeup_region": 5,
+    "render_resolution": [800, 800],
+    "orbit_cycles_samples": 32,
+    "closeup_cycles_samples": 48
+  },
+  "mesh": {
+    "meshes": 1,
+    "primitives": 1,
+    "vertices": 763787,
+    "triangles": 1481894,
+    "materials": 1,
+    "embedded_images": 3,
+    "connected_components": 177,
+    "boundary_edges": 45326,
+    "edges_with_over_two_faces": 0,
+    "near_zero_area_faces": 0,
+    "negative_scale": false,
+    "armatures": 0,
+    "actions": 0,
+    "bounds_authoring_units": {
+      "min": [-0.1074739471077919, -0.20731765031814575, -0.5],
+      "max": [0.1074739471077919, 0.20731765031814575, 0.5]
+    }
+  },
+  "observed_mismatches": [
+    "Central forehead hair spike has an unintended loop-like opening not present in the V03 reference.",
+    "Small gray flat artifacts are visible near the soles in several oblique, rear and boot close-up views.",
+    "Rear pockets use a more rectangular flap-like treatment than the V03 patch-pocket reference.",
+    "The independent head and full-body generations do not share approved production topology or a verified neck join."
+  ],
+  "limitations": [
+    "Static full-body candidate only; not an approved production asset.",
+    "Bounds are authoring units, not approved physical dimensions.",
+    "No retopology, production UV approval, rig, animation, foot-contact or device-performance approval.",
+    "No safe autonomous deletion of the observed sole artifacts was established."
+  ]
+}
