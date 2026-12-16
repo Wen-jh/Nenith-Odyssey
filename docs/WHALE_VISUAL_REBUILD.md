@@ -17,4 +17,4 @@ python3 tools/pack_whale_visuals.py captures/whale-bake
 python3 build.py
 ```
 
-从干净的仓库运行全套回归前，先用 `python3 tools/build_whale_traversal.py` 生成原有的路线实验页。 `npm test` 包含路线、存档和足底投影检查。安装 Playwright 和 Chromium 后，`npm run test:browser:whale` 可复测三个视窗尺寸下的出发任务、室内和界面。
+`npm test` 会构建并验证路线实验页，也包含存档和足底投影检查。用 `npm run build:traversal` 可单独生成路线实验页。安装 Playwright 和 Chromium 后，`npm run test:browser:whale` 可复测三个视窗尺寸下的出发任务、室内和界面。

@@ -13,6 +13,7 @@
     "trials": "node test/run.cjs trials",
     "capture": "node test/capture.cjs",
     "test:canon": "node test/canon-world.cjs",
+    "build:traversal": "python3 tools/build_whale_traversal.py",
     "build:golden": "python3 tools/build_golden_scene.py",
     "test:foundation": "python3 tools/validate_foundation.py && python3 test/foundation/validators.py && node test/foundation/projection.cjs",
     "test:preproduction": "npm run test:foundation && npm run test:camera && npm run test:assets && npm run test:rig-trials && npm run test:metric && npm run test:contact && npm run test:root-motion && npm run test:traversal && python3 tools/validate_project.py && python3 build.py && python3 tools/audit_legacy_rigs.py && node test/canon-world.cjs && node test/whale-island.cjs && node test/world-director.cjs",
@@ -35,7 +36,7 @@
     "test:root-motion": "python3 tools/build_root_motion_player.py --check && python3 test/foundation/root_motion_glb.py && node test/foundation/root_motion_player.cjs",
     "test:browser:root-motion": "python3 test/browser_root_motion_player.py",
     "test:root-motion:visual": "python3 tools/build_root_motion_player.py --visual-check",
-    "test:traversal": "node test/foundation/whale_traversal.cjs && python3 tools/build_whale_traversal.py --check",
+    "test:traversal": "node test/foundation/whale_traversal.cjs && npm run build:traversal && python3 tools/build_whale_traversal.py --check",
     "test:browser:traversal": "python3 test/browser_whale_traversal.py"
   },
   "devDependencies": {

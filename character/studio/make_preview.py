@@ -90,7 +90,10 @@ html=html.replace('/*ATLAS_DATA*/null',json.dumps(payload,separators=(',',':')))
 page=OUT/'character-studio-preview.html';page.write_text(html,encoding='utf-8')
 
 font_path='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-font=ImageFont.truetype(font_path,20);small=ImageFont.truetype(font_path,12)
+if Path(font_path).is_file():
+ font=ImageFont.truetype(font_path,20);small=ImageFont.truetype(font_path,12)
+else:
+ font=ImageFont.load_default(size=20);small=ImageFont.load_default(size=12)
 board=Image.new('RGB',(1120,1560),'#f8f0e2');d=ImageDraw.Draw(board)
 d.text((42,21),'TIDE ISLE / CHARACTER TURNAROUND / 2026',fill='#284852',font=font)
 d.line((42,54,1080,54),fill='#a3c4b8',width=2)

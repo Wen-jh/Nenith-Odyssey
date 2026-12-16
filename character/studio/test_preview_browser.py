@@ -1,6 +1,12 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-p=Path(__file__).resolve().parent/'output/character-studio-preview.html'
+import subprocess
+import sys
+
+here=Path(__file__).resolve().parent
+p=here/'output/character-studio-preview.html'
+if not p.is_file():
+ subprocess.run([sys.executable,str(here/'make_preview.py')],check=True)
 with sync_playwright() as api:
  b=api.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'])
  for w,h in [(1280,900),(390,844)]:

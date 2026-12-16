@@ -2,12 +2,12 @@
 
 ## 状态与范围
 
-这是一份从项目 V03 设定稿生成的**高精度静态头部候选**，用于检查脸型、五官、发型和材质方向。它不是正式游戏资产，不改变 M2 未冻结、M3 正式资产为 0 的状态，也未替换既有 `gon-close-review` 或 `gon-full-review`。
+这份从 V03 设定稿生成的独立头部候选用于检查脸型、五官、发型与材质。全身 V03 已成为鲸鱼岛烘焙输入，独立头部的模型和 Blender 审稿源已归档到 pre9 提交。此页保留生成记录和审模证据。
 
 | 文件 | 内容 |
 | --- | --- |
-| `character/review_assets/gon/gon-tripo-v03-head-review.glb` | 保留原始高面数的静态 GLB |
-| `character/review_assets/gon/gon-tripo-v03-head-review.blend` | Blender 5.2.1 审稿源文件，颜色、Normal GL 和 ORM 贴图已打包 |
+| [gon-tripo-v03-head-review.glb](https://github.com/Wen-jh/Nenith-Odyssey/blob/08e232dc800fc8e2797a547b1bdea1ada61bb1a7/character/review_assets/gon/gon-tripo-v03-head-review.glb) | 保留原始高面数的静态 GLB |
+| [gon-tripo-v03-head-review.blend](https://github.com/Wen-jh/Nenith-Odyssey/blob/08e232dc800fc8e2797a547b1bdea1ada61bb1a7/character/review_assets/gon/gon-tripo-v03-head-review.blend) | Blender 5.2.1 审稿源文件，颜色、Normal GL 和 ORM 贴图已打包 |
 | `character/review_assets/gon/gon-tripo-v03-head-nine-view.png` | 八向环绕加俯视的真实 Cycles 审稿图 |
 | `character/review_assets/gon/gon-tripo-v03-head-metrics.json` | 任务、输入、哈希与网格诊断 |
 | `character/review_pipeline/references/gon-tripo-v03/` | 本轮实际使用的四张生成参考 |
@@ -54,19 +54,19 @@
 
 ## 复现审稿
 
-在仓库根目录执行。Linux 沙箱可使用 `/usr/local/bin/3dpy`；其他环境可换成 Blender 的可执行程序，并加上 `--background --factory-startup --python-exit-code 1 --python` 参数。
+Git 仓库须包含 pre9 提交。先把归档源提取到忽略的输出目录，再调用 Blender。
 
-```bash
-/usr/local/bin/3dpy character/review_pipeline/review_candidate.py -- \
-  character/review_assets/gon/gon-tripo-v03-head-review.glb \
-  /tmp/gon-tripo-v03-review 90
-
-/usr/local/bin/3dpy character/review_pipeline/render_head_shotset.py -- \
-  character/review_assets/gon/gon-tripo-v03-head-review.blend \
-  /tmp/gon-tripo-v03-shotset
+```sh
+mkdir -p captures/archived-models
+git show 08e232d:character/review_assets/gon/gon-tripo-v03-head-review.glb > captures/archived-models/gon-v03-head.glb
+git show 08e232d:character/review_assets/gon/gon-tripo-v03-head-review.blend > captures/archived-models/gon-v03-head.blend
+blender -b --python-exit-code 1 --python character/review_pipeline/review_candidate.py -- \
+  captures/archived-models/gon-v03-head.glb captures/archived-models/head-review 90
+blender -b --python-exit-code 1 --python character/review_pipeline/render_head_shotset.py -- \
+  captures/archived-models/gon-v03-head.blend captures/archived-models/head-shotset
 ```
 
-第一条命令只做 GLB 回导、网格诊断、固定灯光渲染和审稿源保存，不修改输入模型。第二条命令重新打开已保存的 `.blend`，输出八向环绕与俯视。两条命令产生的都是候选审稿证据，不会自动作出美术批准。
+第一条 Blender 命令只做 GLB 回导、网格诊断、固定灯光渲染和审稿源保存，不修改输入模型。第二条 Blender 命令重新打开已保存的 `.blend`，输出八向环绕与俯视。两条命令产生的都是候选审稿证据，不会自动作出美术批准。
 
 ## 进入生产前仍需完成
 

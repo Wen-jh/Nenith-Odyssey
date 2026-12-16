@@ -106,6 +106,10 @@ def import_asset(path, angle=0, height=None):
     bpy.context.view_layer.update()
     return meshes
 
+def import_whale_gon():
+    return import_asset(MODELS / "gon/gon-tripo-v03-full-review.glb", -90, 1.50)
+
+
 def render(scene, path, width, height, anchor):
     scene.render.resolution_x, scene.render.resolution_y = width, height
     scene.camera.data.ortho_scale = width / PIXELS
@@ -334,7 +338,7 @@ def remove_v03_sole_fragments(mesh):
 
 def bake_gon(output, directions, check_only=False):
     scene = setup()
-    [mesh] = import_asset(MODELS / "gon/gon-tripo-v03-full-review.glb", -90, 1.50)
+    [mesh] = import_whale_gon()
     for material in mesh.data.materials:
         nodes = material.node_tree.nodes
         bsdf = next(node for node in nodes if node.type == "BSDF_PRINCIPLED")

@@ -2,7 +2,7 @@
 
 Example:
   blender --background --python-exit-code 1 --python render_head_shotset.py -- \
-    ../review_assets/gon/gon-tripo-v03-head-review.blend /tmp/gon-head-shotset
+    /path/to/model-review.blend /path/to/shotset
 
 This script does not modify the saved source file. It produces static candidate
 review evidence, not art approval or production certification.

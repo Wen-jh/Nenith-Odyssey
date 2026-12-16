@@ -1,11 +1,11 @@
 {
   "gon": {
-    "file": "gon/gon-full-review.glb",
+    "file": "gon/gon-tripo-v03-full-review.glb",
     "feet_m": 0.0,
     "model_height_m": 1.5,
     "door_model_height_ratio": 1.44,
-    "meshes": 118,
-    "triangles": 249180,
+    "meshes": 1,
+    "triangles": 1481894,
     "art_gate": "M2_REVIEW_ONLY"
   },
   "mito": {

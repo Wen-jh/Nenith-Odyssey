@@ -23,3 +23,13 @@ character/rig_trials/working/
 
 # Local editable metric-review files created in native Blender
 character/metric_trials/working/
+
+# Rebuildable browser outputs
+/gmzh-tide-isle.html
+/gmzh-tide-isle-legacy.html
+/tools/whale-traversal.html
+/character/studio/output/character-studio-preview.html
+/character/studio/output/crew-turnaround.png
+/character/studio/output/gon-walk-preview.gif
+/character/studio/output/game-*.png
+/character/studio/output/studio-*.png

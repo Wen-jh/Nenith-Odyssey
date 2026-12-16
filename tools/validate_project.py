@@ -128,6 +128,11 @@ def check():
     require('canon-world' in built_modules,'canon world JS module missing from build')
     require('/*CANON_DATA*/null' in (ROOT/'src/canon-world.js').read_text(),'canon data injection missing')
     require((ROOT/'docs/CANON_FIRST_MASTER_V1.24.md').is_file(),'new canonical design guide missing')
+    review_catalog=load('art/review_assets/review-catalog.json')
+    candidates=[entry for entry in review_catalog['records'] if entry.get('file')]
+    require(len(candidates)==review_catalog['model_count'],'review catalog model count mismatch')
+    for entry in candidates:
+        require((ROOT/entry['file']).is_file(),'missing review asset: '+entry['file'])
     if errors:
         for error in errors:print('FAIL:',error)
         return 1

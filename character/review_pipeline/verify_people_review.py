@@ -1,11 +1,15 @@
 """Measure actual housing-scale review character files after Blender GLB import."""
 from pathlib import Path
-import bpy,json,math
+import bpy,json,math,sys
 from mathutils import Vector
 
 root=Path(__file__).resolve().parents[1]/'review_assets'
-art=root.parents[1]/'art'/'review_assets'/'whale_island'
-names={'gon':'gon-full-review','mito':'mito-close-review','killua':'killua-exam-review',
+repo=root.parents[1]
+art=repo/'art'/'review_assets'/'whale_island'
+sys.path.insert(0,str(repo/'tools'))
+from bake_whale_visuals import import_whale_gon
+
+names={'gon':'gon-tripo-v03-full-review','mito':'mito-close-review','killua':'killua-exam-review',
        'kurapika':'kurapika-exam-review','leorio':'leorio-exam-review'}
 for role in ['dock_worker','villager','resident','courier','walker','stretcher']:
     names[role]=role+'-npc-review'
@@ -14,8 +18,11 @@ out={}
 for role,basename in names.items():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     path=root/role/(basename+'.glb')
-    bpy.ops.import_scene.gltf(filepath=str(path))
-    actors=[o for o in bpy.context.scene.objects if o.type=='MESH']
+    if role=='gon':
+        actors=import_whale_gon()
+    else:
+        bpy.ops.import_scene.gltf(filepath=str(path))
+        actors=[o for o in bpy.context.scene.objects if o.type=='MESH']
     points=[o.matrix_world@Vector(v.co) for o in actors for v in o.data.vertices]
     assert points and all(math.isfinite(v) for p in points for v in p)
     feet=min(p.z for p in points)

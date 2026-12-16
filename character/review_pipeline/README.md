@@ -27,4 +27,4 @@ python run.py --blender blender
 
 `review_candidate.py` 可回导外部 GLB、计算边界边和近零面积面，并在固定灯光下输出六视图及审稿 `.blend`。`render_head_shotset.py` 可从保存的审稿源继续输出八向环绕和俯视。两者都不修改输入模型，也不会自动批准资产。
 
-小杰 V03 的实际四视图输入位于 `references/gon-tripo-v03/`；生成参数、任务 ID、失败修补经验和命令见 [小杰高精度头部候选文档](../../docs/GON_TRIPO_V03_HEAD_CANDIDATE.md)。全身输入位于 `references/gon-tripo-v03-full/`，另有 `render_full_body_closeups.py` 和 [全身候选缺陷记录](../../docs/GON_TRIPO_V03_FULL_BODY_CANDIDATE.md)。
+小杰 V03 的实际四视图输入位于 `references/gon-tripo-v03/`。独立头部源文件已归档，生成参数、任务 ID、失败修补经验和恢复命令见 [小杰高精度头部候选文档](../../docs/GON_TRIPO_V03_HEAD_CANDIDATE.md)。全身输入位于 `references/gon-tripo-v03-full/`，另有 `render_full_body_closeups.py` 和 [全身候选缺陷记录](../../docs/GON_TRIPO_V03_FULL_BODY_CANDIDATE.md)。

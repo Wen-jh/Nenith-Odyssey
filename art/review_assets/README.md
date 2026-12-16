@@ -4,7 +4,7 @@
 
 | 当前审模内容 | 数量 | 证据 |
 | --- | ---: | --- |
-| 主要角色 | 5 | [小杰全身](../../character/review_assets/gon/gon-full-review.webp) · [小杰和米特近景](../../character/review_assets/close-review-comparison.webp) · [猎人考试三人](../../character/review_assets/hunter-exam-review.webp) |
+| 主要角色 | 5 | [小杰 V03 全身](../../character/review_assets/gon/gon-tripo-v03-full-nine-view.png) · [早期小杰与米特近景对照](../../character/review_assets/close-review-comparison.webp) · [猎人考试三人](../../character/review_assets/hunter-exam-review.webp) |
 | NPC 角色和旧沙盒模板 | 6 | [样式与尺度](../../character/review_assets/npc-variants-review.webp) |
 | 建筑与环境、道具 | 25 | [房屋和道具](whale_island/whale-props-review.webp) · [地貌与室内](whale_island/whale-environment-review.webp) |
 | 沼泽之主 | 1 | [静态体形样板](whale_island/whale-environment-review.webp) |
@@ -18,4 +18,4 @@
 
 复现步骤见 [建模工作流](../../docs/CHARACTER_MODELING_WORKFLOW.md)、[建筑和道具](../review_pipeline/README.md) 和 [角色流水线](../../character/review_pipeline/README.md)。
 
-[人物与门洞四种俯角对照](whale_island/character-door-scale.webp)使用同一个门窗模型和实际导出的三个人物 GLB。四张画面采用相同世界单位、相机尺幅和光线。11 名角色已回导核对脚底锚点、身高和门洞比例。实测见 [角色度量](../../character/review_assets/character-review-metrics.json)。
+[人物与门洞四种俯角对照](whale_island/character-door-scale.webp)记录早期全身稿的四组审模对照。现有渲染脚本已改用小杰 V03，和米特、雷欧力一起按同一地面和门洞复查。当前 11 名角色的结果见 [角色度量](../../character/review_assets/character-review-metrics.json)。

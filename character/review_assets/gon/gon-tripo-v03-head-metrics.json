@@ -22,6 +22,7 @@
     "right": "character/review_pipeline/references/gon-tripo-v03/right-mirrored-from-left.png",
     "right_assumption": "Mirrored from the left reference; not an independent canonical right view."
   },
+  "archived_git_ref": "08e232dc800fc8e2797a547b1bdea1ada61bb1a7",
   "files": {
     "glb": {
       "path": "character/review_assets/gon/gon-tripo-v03-head-review.glb",

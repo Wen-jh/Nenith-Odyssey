@@ -1,31 +1,28 @@
 """Compare selected static models and the door under the four M2 camera trials."""
 from pathlib import Path
-import json,math
+import json,math,sys
 import bpy
 from mathutils import Vector,Matrix
 base=Path(__file__).resolve().parent
 repo=base.parents[1]
+sys.path.insert(0,str(repo/'tools'))
+from bake_whale_visuals import import_asset, import_whale_gon
+
 working=base/'working'
 working.mkdir(exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
 refs=[
   ('art/review_assets/whale_island/door.glb',(0,.96,0)),
-  ('character/review_assets/gon/gon-full-review.glb',(-1.09,-.79,0)),
   ('character/review_assets/mito/mito-close-review.glb',(1.15,-.75,0)),
   ('character/review_assets/leorio/leorio-exam-review.glb',(0.08,-1.24,0)),
 ]
-def add(path,at):
-    old=set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=str(repo/path))
-    bpy.context.view_layer.update()
-    mesh=[o for o in set(bpy.data.objects)-old if o.type=='MESH']
-    mats=[o.matrix_world.copy() for o in mesh]
-    for obj,m in zip(mesh,mats):
-        obj.parent=None;obj.matrix_world=Matrix.Translation(at)@m
-    for o in set(bpy.data.objects)-old:
-        if o.type!='MESH':bpy.data.objects.remove(o,do_unlink=True)
-for path,at in refs:add(path,at)
+def place(meshes,at):
+    for obj in meshes:
+        obj.matrix_world=Matrix.Translation(at)@obj.matrix_world
+for path,at in refs:
+    place(import_asset(repo/path),at)
+place(import_whale_gon(),(-1.09,-.79,0))
 mat=bpy.data.materials.new('Muted ground');mat.diffuse_color=(.39,.41,.32,1)
 bpy.ops.mesh.primitive_plane_add(size=14)
 bpy.context.object.data.materials.append(mat)
