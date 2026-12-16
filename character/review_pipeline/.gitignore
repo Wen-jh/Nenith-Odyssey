@@ -1,0 +1,9 @@
+/delivery/
+*.npz
+*.npy
+/character-method/refs/
+/character-method/gon/refs/
+/character-method/gon/face-albedo.png
+/character-method/mito-face-albedo.png
+/macro-work/*.png
+*.blend1
