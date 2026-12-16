@@ -1,0 +1,101 @@
+{
+  "gon": {
+    "file": "gon/gon-full-review.glb",
+    "feet_m": 0.0,
+    "model_height_m": 1.5,
+    "door_model_height_ratio": 1.44,
+    "meshes": 118,
+    "triangles": 249180,
+    "art_gate": "M2_REVIEW_ONLY"
+  },
+  "mito": {
+    "file": "mito/mito-close-review.glb",
+    "feet_m": 0.0,
+    "model_height_m": 1.7007,
+    "door_model_height_ratio": 1.27,
+    "meshes": 95,
+    "triangles": 295508,
+    "art_gate": "M2_REVIEW_ONLY"
+  },
+  "killua": {
+    "file": "killua/killua-exam-review.glb",
+    "feet_m": 0.0,
+    "model_height_m": 1.501,
+    "door_model_height_ratio": 1.439,
+    "meshes": 48,
+    "triangles": 178698,
+    "art_gate": "M2_REVIEW_ONLY"
+  },
+  "kurapika": {
+    "file": "kurapika/kurapika-exam-review.glb",
+    "feet_m": 0.0,
+    "model_height_m": 1.6744,
+    "door_model_height_ratio": 1.29,
+    "meshes": 56,
+    "triangles": 261860,
+    "art_gate": "M2_REVIEW_ONLY"
+  },
+  "leorio": {
+    "file": "leorio/leorio-exam-review.glb",
+    "feet_m": 0.0,
+    "model_height_m": 1.8099,
+    "door_model_height_ratio": 1.1934,
+    "meshes": 52,
+    "triangles": 212947,
+    "art_gate": "M2_REVIEW_ONLY"
+  },
+  "dock_worker": {
+    "file": "dock_worker/dock_worker-npc-review.glb",
+    "feet_m": 0.0,
+    "model_height_m": 1.74,
+    "door_model_height_ratio": 1.2414,
+    "meshes": 37,
+    "triangles": 213650,
+    "art_gate": "M2_REVIEW_ONLY"
+  },
+  "villager": {
+    "file": "villager/villager-npc-review.glb",
+    "feet_m": 0.0,
+    "model_height_m": 1.65,
+    "door_model_height_ratio": 1.3091,
+    "meshes": 90,
+    "triangles": 57817,
+    "art_gate": "M2_REVIEW_ONLY"
+  },
+  "resident": {
+    "file": "resident/resident-npc-review.glb",
+    "feet_m": 0.0,
+    "model_height_m": 1.69,
+    "door_model_height_ratio": 1.2781,
+    "meshes": 89,
+    "triangles": 58305,
+    "art_gate": "M2_REVIEW_ONLY"
+  },
+  "courier": {
+    "file": "courier/courier-npc-review.glb",
+    "feet_m": 0.0,
+    "model_height_m": 1.75,
+    "door_model_height_ratio": 1.2343,
+    "meshes": 34,
+    "triangles": 211998,
+    "art_gate": "M2_REVIEW_ONLY"
+  },
+  "walker": {
+    "file": "walker/walker-npc-review.glb",
+    "feet_m": 0.0,
+    "model_height_m": 1.68,
+    "door_model_height_ratio": 1.2857,
+    "meshes": 90,
+    "triangles": 57817,
+    "art_gate": "M2_REVIEW_ONLY"
+  },
+  "stretcher": {
+    "file": "stretcher/stretcher-npc-review.glb",
+    "feet_m": 0.0,
+    "model_height_m": 1.76,
+    "door_model_height_ratio": 1.2273,
+    "meshes": 39,
+    "triangles": 208050,
+    "art_gate": "M2_REVIEW_ONLY"
+  }
+}

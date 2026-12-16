@@ -1,0 +1,383 @@
+{
+  "art_gate": "M2_REVIEW_ONLY",
+  "model_count": 37,
+  "future_map_count": 10,
+  "records": [
+    {
+      "id": "gon",
+      "name": "小杰",
+      "type": "character",
+      "region": "whale_island",
+      "status": "M2_STATIC_CHARACTER_REVIEW",
+      "file": "character/review_assets/gon/gon-full-review.glb"
+    },
+    {
+      "id": "killua",
+      "name": "奇犽",
+      "type": "character",
+      "region": "hunter_exam",
+      "status": "M2_STATIC_CHARACTER_REVIEW",
+      "file": "character/review_assets/killua/killua-exam-review.glb"
+    },
+    {
+      "id": "kurapika",
+      "name": "酷拉皮卡",
+      "type": "character",
+      "region": "hunter_exam",
+      "status": "M2_STATIC_CHARACTER_REVIEW",
+      "file": "character/review_assets/kurapika/kurapika-exam-review.glb"
+    },
+    {
+      "id": "leorio",
+      "name": "雷欧力",
+      "type": "character",
+      "region": "hunter_exam",
+      "status": "M2_STATIC_CHARACTER_REVIEW",
+      "file": "character/review_assets/leorio/leorio-exam-review.glb"
+    },
+    {
+      "id": "mito",
+      "name": "米特",
+      "type": "character",
+      "region": "whale_island",
+      "status": "M2_STATIC_CHARACTER_REVIEW",
+      "file": "character/review_assets/mito/mito-close-review.glb"
+    },
+    {
+      "id": "dock_worker",
+      "name": "码头水手",
+      "type": "character",
+      "region": "whale_island",
+      "status": "M2_COSTUME_AND_SCALE_VARIANT",
+      "file": "character/review_assets/dock_worker/dock_worker-npc-review.glb"
+    },
+    {
+      "id": "villager",
+      "name": "村民",
+      "type": "character",
+      "region": "whale_island",
+      "status": "M2_COSTUME_AND_SCALE_VARIANT",
+      "file": "character/review_assets/villager/villager-npc-review.glb"
+    },
+    {
+      "id": "resident",
+      "name": "居民模板",
+      "type": "npc",
+      "region": "legacy_sandbox",
+      "status": "M2_COSTUME_AND_SCALE_VARIANT",
+      "file": "character/review_assets/resident/resident-npc-review.glb"
+    },
+    {
+      "id": "courier",
+      "name": "信使模板",
+      "type": "npc",
+      "region": "legacy_sandbox",
+      "status": "M2_COSTUME_AND_SCALE_VARIANT",
+      "file": "character/review_assets/courier/courier-npc-review.glb"
+    },
+    {
+      "id": "walker",
+      "name": "行人模板",
+      "type": "npc",
+      "region": "legacy_sandbox",
+      "status": "M2_COSTUME_AND_SCALE_VARIANT",
+      "file": "character/review_assets/walker/walker-npc-review.glb"
+    },
+    {
+      "id": "stretcher",
+      "name": "担架人员模板",
+      "type": "npc",
+      "region": "legacy_sandbox",
+      "status": "M2_COSTUME_AND_SCALE_VARIANT",
+      "file": "character/review_assets/stretcher/stretcher-npc-review.glb"
+    },
+    {
+      "id": "master_pond_fish",
+      "name": "沼泽之主",
+      "type": "creature",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/master_pond_fish.glb"
+    },
+    {
+      "id": "mito_home",
+      "name": "mito_home",
+      "type": "building",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/mito_home.glb"
+    },
+    {
+      "id": "fisher_store",
+      "name": "fisher_store",
+      "type": "building",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/fisher_store.glb"
+    },
+    {
+      "id": "hill_hut",
+      "name": "hill_hut",
+      "type": "building",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/hill_hut.glb"
+    },
+    {
+      "id": "coast",
+      "name": "海岸地形",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/coast.glb"
+    },
+    {
+      "id": "swamp",
+      "name": "沼泽",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/swamp.glb"
+    },
+    {
+      "id": "paths",
+      "name": "道路",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/paths.glb"
+    },
+    {
+      "id": "forest",
+      "name": "林地",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/forest.glb"
+    },
+    {
+      "id": "ridge",
+      "name": "山岭",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/ridge.glb"
+    },
+    {
+      "id": "pier",
+      "name": "码头",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/pier.glb"
+    },
+    {
+      "id": "ship",
+      "name": "航船",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/ship.glb"
+    },
+    {
+      "id": "interior",
+      "name": "米特家室内",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/interior.glb"
+    },
+    {
+      "id": "tree",
+      "name": "树木",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/tree.glb"
+    },
+    {
+      "id": "grass",
+      "name": "草地",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/grass.glb"
+    },
+    {
+      "id": "rock",
+      "name": "岩石",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/rock.glb"
+    },
+    {
+      "id": "door",
+      "name": "门窗模块",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/door.glb"
+    },
+    {
+      "id": "crate",
+      "name": "木箱",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/crate.glb"
+    },
+    {
+      "id": "barrel",
+      "name": "木桶",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/barrel.glb"
+    },
+    {
+      "id": "fishing_rod",
+      "name": "钓竿",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/fishing_rod.glb"
+    },
+    {
+      "id": "satchel",
+      "name": "背包",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/satchel.glb"
+    },
+    {
+      "id": "tea",
+      "name": "茶具",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/tea.glb"
+    },
+    {
+      "id": "family_photo",
+      "name": "相框",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/family_photo.glb"
+    },
+    {
+      "id": "kitchen_counter",
+      "name": "厨房台",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/kitchen_counter.glb"
+    },
+    {
+      "id": "dining_table",
+      "name": "餐桌",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/dining_table.glb"
+    },
+    {
+      "id": "sleeping_bench",
+      "name": "长椅",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/sleeping_bench.glb"
+    },
+    {
+      "id": "satchel_bench",
+      "name": "背包凳",
+      "type": "environment",
+      "region": "whale_island",
+      "status": "M2_METRIC_LAYOUT_OR_ART_STUDY",
+      "file": "art/review_assets/whale_island/satchel_bench.glb"
+    },
+    {
+      "id": "map_exam_site",
+      "name": "猎人考试会场",
+      "type": "future_map",
+      "region": "exam_site",
+      "status": "DEFERRED_M5_PLANNING",
+      "file": null
+    },
+    {
+      "id": "map_kukuroo_mountain",
+      "name": "枯枯戮山",
+      "type": "future_map",
+      "region": "kukuroo_mountain",
+      "status": "DEFERRED_M5_PLANNING",
+      "file": null
+    },
+    {
+      "id": "map_heavens_arena",
+      "name": "天空竞技场",
+      "type": "future_map",
+      "region": "heavens_arena",
+      "status": "DEFERRED_M5_PLANNING",
+      "file": null
+    },
+    {
+      "id": "map_yorknew_city",
+      "name": "友克鑫市",
+      "type": "future_map",
+      "region": "yorknew_city",
+      "status": "DEFERRED_M5_PLANNING",
+      "file": null
+    },
+    {
+      "id": "map_meteor_city",
+      "name": "流星街",
+      "type": "future_map",
+      "region": "meteor_city",
+      "status": "DEFERRED_M5_PLANNING",
+      "file": null
+    },
+    {
+      "id": "map_greed_island",
+      "name": "贪婪之岛",
+      "type": "future_map",
+      "region": "greed_island",
+      "status": "DEFERRED_M5_PLANNING",
+      "file": null
+    },
+    {
+      "id": "map_ngl",
+      "name": "NGL 自治国",
+      "type": "future_map",
+      "region": "ngl",
+      "status": "DEFERRED_M5_PLANNING",
+      "file": null
+    },
+    {
+      "id": "map_east_gorteau",
+      "name": "东果陀共和国",
+      "type": "future_map",
+      "region": "east_gorteau",
+      "status": "DEFERRED_M5_PLANNING",
+      "file": null
+    },
+    {
+      "id": "map_black_whale",
+      "name": "黑鲸号",
+      "type": "future_map",
+      "region": "black_whale",
+      "status": "DEFERRED_M5_PLANNING",
+      "file": null
+    },
+    {
+      "id": "map_dark_continent",
+      "name": "黑暗大陆",
+      "type": "future_map",
+      "region": "dark_continent",
+      "status": "DEFERRED_M5_PLANNING",
+      "file": null
+    }
+  ]
+}

@@ -15,3 +15,9 @@
 ## 猎人考试服装审模
 
 [三名角色的同镜头审模](hunter-exam-review.webp)展示奇犽、酷拉皮卡和雷欧力全身、正脸及侧脸。实际回导尺寸和三角面记录见 [hunter-exam-metrics.json](hunter-exam-metrics.json)。三名角色沿同一地面线和灯光条件审查，服饰来源于项目保存的设定稿。当前为静态候选，发束、服装褶皱和动作仍待美术与制作验收。
+
+## 全身比例和 NPC
+
+[小杰全身体型](gon/gon-full-review.webp)把精修头肩试接到此前的静态身体壳，统一到约 1.50 米。衣服的关节折线和蒙皮仍待生产版制作。用先前的全身静态候选打开 Blender 后，可以运行 character/review_pipeline/fit_gon_full_review.py 复现这一轮的配合与尺寸。
+
+[普通 NPC 审模](npc-variants-review.webp)提供鲸鱼岛码头水手、村民和独立旧沙盒的四个模板。服饰、帽子和剪影用于审查，成人配色与比例测试借用了已建的角色体型。运行 character/review_pipeline/build_people_variants.py 可重建变体，character/review_pipeline/verify_people_review.py 可回导所有角色文件并计算地面和门洞尺寸。

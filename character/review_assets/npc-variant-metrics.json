@@ -1,0 +1,50 @@
+{
+  "dock_worker": {
+    "path": "dock_worker/dock_worker-npc-review.glb",
+    "status": "M2_STATIC_COSTUME_AND_SCALE_VARIANT",
+    "visual_reference": "G_WHALE_ISLAND_VISUAL_STUDY",
+    "standing_height_m": 1.74,
+    "feet_m": 0.0,
+    "meshes": 37
+  },
+  "villager": {
+    "path": "villager/villager-npc-review.glb",
+    "status": "M2_STATIC_COSTUME_AND_SCALE_VARIANT",
+    "visual_reference": "G_WHALE_ISLAND_VISUAL_STUDY",
+    "standing_height_m": 1.65,
+    "feet_m": 0.0,
+    "meshes": 90
+  },
+  "resident": {
+    "path": "resident/resident-npc-review.glb",
+    "status": "M2_STATIC_COSTUME_AND_SCALE_VARIANT",
+    "visual_reference": "G_LEGACY_SANDBOX_SCALE_VARIANT",
+    "standing_height_m": 1.69,
+    "feet_m": 0.0,
+    "meshes": 89
+  },
+  "courier": {
+    "path": "courier/courier-npc-review.glb",
+    "status": "M2_STATIC_COSTUME_AND_SCALE_VARIANT",
+    "visual_reference": "G_LEGACY_SANDBOX_SCALE_VARIANT",
+    "standing_height_m": 1.75,
+    "feet_m": 0.0,
+    "meshes": 34
+  },
+  "walker": {
+    "path": "walker/walker-npc-review.glb",
+    "status": "M2_STATIC_COSTUME_AND_SCALE_VARIANT",
+    "visual_reference": "G_LEGACY_SANDBOX_SCALE_VARIANT",
+    "standing_height_m": 1.68,
+    "feet_m": 0.0,
+    "meshes": 90
+  },
+  "stretcher": {
+    "path": "stretcher/stretcher-npc-review.glb",
+    "status": "M2_STATIC_COSTUME_AND_SCALE_VARIANT",
+    "visual_reference": "G_LEGACY_SANDBOX_SCALE_VARIANT",
+    "standing_height_m": 1.76,
+    "feet_m": 0.0,
+    "meshes": 39
+  }
+}
