@@ -1,0 +1,26 @@
+{
+  "killua": {
+    "status": "M2_STATIC_ART_REVIEW",
+    "ground_m": 0.0,
+    "height_m": 1.501,
+    "meshes": 48,
+    "triangles": 178698,
+    "external_textures": 0
+  },
+  "kurapika": {
+    "status": "M2_STATIC_ART_REVIEW",
+    "ground_m": 0.0,
+    "height_m": 1.6744,
+    "meshes": 56,
+    "triangles": 261860,
+    "external_textures": 0
+  },
+  "leorio": {
+    "status": "M2_STATIC_ART_REVIEW",
+    "ground_m": 0.0,
+    "height_m": 1.8099,
+    "meshes": 52,
+    "triangles": 212947,
+    "external_textures": 0
+  }
+}

@@ -11,3 +11,7 @@
 两个近景资产已验证贴图内嵌和浏览器放大。它们仍待美术审阅、生产重拓扑、蒙皮与动作验收。减面试验用于比较绘制轮廓。
 
 使用 [建模工作流](../../docs/CHARACTER_MODELING_WORKFLOW.md) 与 [CPU 复现包源码](../review_pipeline/README.md)。
+
+## 猎人考试服装审模
+
+[三名角色的同镜头审模](hunter-exam-review.webp)展示奇犽、酷拉皮卡和雷欧力全身、正脸及侧脸。实际回导尺寸和三角面记录见 [hunter-exam-metrics.json](hunter-exam-metrics.json)。三名角色沿同一地面线和灯光条件审查，服饰来源于项目保存的设定稿。当前为静态候选，发束、服装褶皱和动作仍待美术与制作验收。
