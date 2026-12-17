@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status": "ART_CANDIDATE_UNAPPROVED",
+  "production_asset": false,
+  "m3_approved_asset_count": 0,
+  "source_v03_unchanged": true,
+  "files": {
+    "character/review_assets/gon/gon-tripo-v03-full-review.blend": {
+      "bytes": 73261710,
+      "sha256": "4222ec8cadda4f0fa92be926546d0ab9a2ebb00a307c9679519fb3180b2b91e3"
+    },
+    "character/review_assets/gon/gon-tripo-v03-full-review.glb": {
+      "bytes": 51056212,
+      "sha256": "306a59ed0c901198e98493db5eb0f775e44423fc20b4f0db4b154b6229bb83f6"
+    },
+    "character/production/gon/gon-v03-smart-retopo.glb": {
+      "bytes": 6715364,
+      "sha256": "1ba69a1ce14623ac1e75adb0b94c2febd95364f935ade1ddee52cd2ec0cd79e6"
+    },
+    "character/production/gon/gon-production-candidate.blend": {
+      "bytes": 145561605,
+      "sha256": "8b7ad60e195cf71d32e0251804b989515ad53ee0daafb91df8aa566056eb24a0"
+    },
+    "character/production/gon/gon-production-candidate.glb": {
+      "bytes": 7451592,
+      "sha256": "624e10f585e5f9c6b3aedfa84984af8476e16747f7fb0949b3d180e5f9f6214d"
+    },
+    "character/production/gon/renders/gon-action-preview.mp4": {
+      "bytes": 339071,
+      "sha256": "3d2d3a8f565111e00e423d9b5d8385d4feb10021d6dce6779eb3278830d0e673"
+    },
+    "character/production/gon/renders/gon-production-smoke.png": {
+      "bytes": 938724,
+      "sha256": "97853b5a7c0b9746adcf07889fd4b154a97ee2d98ecea167eb8ec41d9407680f"
+    },
+    "character/production/gon/renders/gon-production-nine-view.png": {
+      "bytes": 4179875,
+      "sha256": "aead5358c3cd178f655120f9129a31118c35d42322a4b39564379993c4aae52b"
+    },
+    "character/production/gon/renders/gon-production-closeups.png": {
+      "bytes": 8057386,
+      "sha256": "338aac5db052f05c4b132929d86ba3836b287436d97e5ab97f7c9ecf69b7f1c7"
+    },
+    "character/production/gon/renders/gon-joint-extremes.png": {
+      "bytes": 3213035,
+      "sha256": "8047ea6be953259efc39885a39508fe3e17099241ae8bd3f3df12fcddca230ec"
+    },
+    "character/production/gon/renders/gon-limb-attachment-review.png": {
+      "bytes": 2875076,
+      "sha256": "1115a1ece954446533b1b58173b9a26005d76420a3b6491844f8ce88e70a33f5"
+    },
+    "character/production/gon/validation/source-analysis.json": {
+      "bytes": 27181,
+      "sha256": "cd433f2e923071c94b9f05fa5ce838da45bfb494ad9a4b0f969557728ffd3de8"
+    },
+    "character/production/gon/validation/asset-report.json": {
+      "bytes": 8503,
+      "sha256": "79a029a23eaa25a219b13c9f12266291e16c464045d6e8c296f4366a77286079"
+    },
+    "character/production/gon/validation/final-qa.json": {
+      "bytes": 6244,
+      "sha256": "12b315211a62d87e326c425fe119fe741a852c6f2c2b78cb090be8ad57238a9d"
+    },
+    "character/production/gon/validation/loop-render-check.json": {
+      "bytes": 727,
+      "sha256": "69c7c45b2628ed4572821c5e7ceec029b546acaa175d4755972ad5d131955207"
+    },
+    "character/production/gon/小杰V03美术交付说明.md": {
+      "bytes": 5611,
+      "sha256": "fdae9a1585880844b620a981da6c6fcb2eed663e2cd1878063dbb3f16d514414"
+    },
+    "character/production/gon/scripts/analyze_source.py": {
+      "bytes": 4470,
+      "sha256": "729d3ee984649b124f06578087464768375c53a656284147c22eb8c316ccabb1"
+    },
+    "character/production/gon/scripts/build_art_sample.py": {
+      "bytes": 19509,
+      "sha256": "5c6d1fda068f2b641de7e20fd09b8dc859237545e4778547bc3d3a85faffb43c"
+    },
+    "character/production/gon/scripts/build_production.py": {
+      "bytes": 41500,
+      "sha256": "a9c2308d2f563da2ad90cf23d2eee2d99658bc8c22c920824794b2c8cc3d3ace"
+    },
+    "character/production/gon/scripts/render_review.py": {
+      "bytes": 15406,
+      "sha256": "33bef06671df46f4b733cfc254b1da0e5b76d84e4bb2c4473f9c1fae7128b1fb"
+    },
+    "character/production/gon/scripts/validate_art_sample.py": {
+      "bytes": 9669,
+      "sha256": "392532b675c14a69e42338eea8c80d80e2528ebd89c9c127a2d7cdb7428e132c"
+    }
+  }
+}

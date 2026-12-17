@@ -1,0 +1,26 @@
+[
+  {
+    "action": "IDLE__in_place__loop",
+    "pixel_identical": false,
+    "changed_channel_values": 18,
+    "max_channel_delta_8bit": 1,
+    "mean_absolute_channel_delta_8bit": 2.604166666666667e-05,
+    "equivalent_within_1lsb": true
+  },
+  {
+    "action": "WALK__in_place__loop",
+    "pixel_identical": false,
+    "changed_channel_values": 22,
+    "max_channel_delta_8bit": 1,
+    "mean_absolute_channel_delta_8bit": 3.18287037037037e-05,
+    "equivalent_within_1lsb": true
+  },
+  {
+    "action": "RUN__in_place__loop",
+    "pixel_identical": false,
+    "changed_channel_values": 29,
+    "max_channel_delta_8bit": 1,
+    "mean_absolute_channel_delta_8bit": 4.1956018518518515e-05,
+    "equivalent_within_1lsb": true
+  }
+]

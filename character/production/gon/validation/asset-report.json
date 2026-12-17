@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "status": "ART_CANDIDATE_UNAPPROVED",
+  "production_asset": false,
+  "source": {
+    "path": "character/review_assets/gon/gon-tripo-v03-full-review.blend",
+    "sha256": "4222ec8cadda4f0fa92be926546d0ab9a2ebb00a307c9679519fb3180b2b91e3",
+    "external_source_modified": false,
+    "connected_components_before": 177,
+    "removed_sole_candidates": [
+      {
+        "component": 68,
+        "vertices": 933,
+        "bounds_source": {
+          "min": [
+            -0.09422790259122849,
+            -0.11669858545064926,
+            -0.4988954961299896
+          ],
+          "max": [
+            -0.052487749606370926,
+            -0.06640374660491943,
+            -0.4960036277770996
+          ]
+        },
+        "thickness_ratio": 0.057498312336983305
+      },
+      {
+        "component": 110,
+        "vertices": 1557,
+        "bounds_source": {
+          "min": [
+            -0.0952882170677185,
+            -0.1276501566171646,
+            -0.49971359968185425
+          ],
+          "max": [
+            -0.046524904668331146,
+            -0.06655821204185486,
+            -0.4962327480316162
+          ]
+        },
+        "thickness_ratio": 0.05697726065908892
+      },
+      {
+        "component": 142,
+        "vertices": 863,
+        "bounds_source": {
+          "min": [
+            -0.09333913773298264,
+            0.06620780378580093,
+            -0.4987793564796448
+          ],
+          "max": [
+            -0.0533282570540905,
+            0.10115914046764374,
+            -0.49600037932395935
+          ]
+        },
+        "thickness_ratio": 0.06945553580757553
+      },
+      {
+        "component": 148,
+        "vertices": 961,
+        "bounds_source": {
+          "min": [
+            -0.09531837701797485,
+            0.06647076457738876,
+            -0.4989703893661499
+          ],
+          "max": [
+            -0.06782086938619614,
+            0.1270175278186798,
+            -0.49629276990890503
+          ]
+        },
+        "thickness_ratio": 0.04422399008472212
+      },
+      {
+        "component": 151,
+        "vertices": 295,
+        "bounds_source": {
+          "min": [
+            -0.09422790259122849,
+            0.09881657361984253,
+            -0.4987674951553345
+          ],
+          "max": [
+            -0.05887654796242714,
+            0.12726381421089172,
+            -0.4962736666202545
+          ]
+        },
+        "thickness_ratio": 0.070544072816044
+      },
+      {
+        "component": 164,
+        "vertices": 257,
+        "bounds_source": {
+          "min": [
+            -0.09530624002218246,
+            -0.12737317383289337,
+            -0.4989079236984253
+          ],
+          "max": [
+            -0.08102438598871231,
+            -0.09668038040399551,
+            -0.49634861946105957
+          ]
+        },
+        "thickness_ratio": 0.08338453270128512
+      }
+    ]
+  },
+  "tripo_api": {
+    "operation": "decimate",
+    "model": "v2.0",
+    "face_limit_target": 20000,
+    "source_task": "fe707d28-f76e-437c-ba81-e12e051cd03c",
+    "output_task": "f7d6549f-642d-4c12-8563-5d176f6087e3",
+    "actual_triangles": 25358
+  },
+  "working_scale": {
+    "height_m": 1.54,
+    "sole_z_m": 0,
+    "front": "-Y",
+    "up": "+Z"
+  },
+  "topology": {
+    "deform": {
+      "vertices": 20815,
+      "edges": 51008,
+      "polygons": 30325,
+      "triangles": 35549,
+      "quad_faces": 4501,
+      "boundary_edges": 5813,
+      "non_manifold_edges": 5815,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "node_fe707d28-f76e-437c-ba81-e12e051cd03c_material"
+      ],
+      "unweighted_vertices": 0,
+      "bounds_m": {
+        "min": [
+          -0.3209589123725891,
+          -0.1642465889453888,
+          0.0
+        ],
+        "max": [
+          0.32095885276794434,
+          0.1642465889453888,
+          1.5399999618530273
+        ]
+      }
+    },
+    "bake_optimized": {
+      "vertices": 14746,
+      "edges": 38786,
+      "polygons": 24172,
+      "triangles": 24172,
+      "quad_faces": 0,
+      "boundary_edges": 4954,
+      "non_manifold_edges": 5005,
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "node_fe707d28-f76e-437c-ba81-e12e051cd03c_material"
+      ],
+      "unweighted_vertices": 0,
+      "bounds_m": {
+        "min": [
+          -0.3209589123725891,
+          -0.1642465889453888,
+          0.0
+        ],
+        "max": [
+          0.32095885276794434,
+          0.1642465889453888,
+          1.5399999618530273
+        ]
+      }
+    },
+    "joint_support_cut_edges": 5766,
+    "retopo_sole_cleanup": [
+      {
+        "vertices": 45,
+        "min": [
+          -0.21547944843769073,
+          0.016575325280427933,
+          0.0
+        ],
+        "max": [
+          -0.10999999195337296,
+          0.10698630660772324,
+          0.006027400493621826
+        ],
+        "thickness_ratio": 0.05714288539700575
+      },
+      {
+        "vertices": 21,
+        "min": [
+          -0.19438354671001434,
+          0.0527397058904171,
+          0.0
+        ],
+        "max": [
+          -0.10397261381149292,
+          0.14616437256336212,
+          0.0030136704444885254
+        ],
+        "thickness_ratio": 0.0322577609530908
+      },
+      {
+        "vertices": 51,
+        "min": [
+          0.10397256910800934,
+          0.037671227008104324,
+          0.0
+        ],
+        "max": [
+          0.21547944843769073,
+          0.14616437256336212,
+          0.006027400493621826
+        ],
+        "thickness_ratio": 0.054054068501022304
+      },
+      {
+        "bright_heel_faces_removed": 25,
+        "rule": "Z<0.025m, Y>0.060m behind heel, mean BaseColor minimum channel>0.35"
+      },
+      {
+        "heel_fin_vertices_removed": 58,
+        "rule": "Z<0.050m and Y>0.088m; boot heel shell ends at Y=0.085891m"
+      }
+    ]
+  },
+  "ik_calibration": {
+    "foot.L": {
+      "pole_angle_degrees": -94.0,
+      "rest_rotation_error_sum": 0.005859375465661287
+    },
+    "hand.L": {
+      "pole_angle_degrees": 74.0,
+      "rest_rotation_error_sum": 0.013496322557330132
+    },
+    "foot.R": {
+      "pole_angle_degrees": -86.0,
+      "rest_rotation_error_sum": 0.005859375465661287
+    },
+    "hand.R": {
+      "pole_angle_degrees": 106.0,
+      "rest_rotation_error_sum": 0.013496322557330132
+    }
+  },
+  "skin": {
+    "method": "Continuous anatomical inverse-distance field + normalized four-influence cap",
+    "unweighted_repaired": 268,
+    "max_influences": 4,
+    "anatomical_weight_guards": {
+      "continuous_field_vertices": 20815,
+      "head_rigid": 4422
+    }
+  },
+  "rig": {
+    "bones": 74,
+    "deform_bones": 50,
+    "socket_bones": [
+      "SOCKET_hit.head",
+      "SOCKET_overhead",
+      "SOCKET_dialogue",
+      "SOCKET_quest",
+      "SOCKET_hand.L",
+      "SOCKET_fx.hand.L",
+      "SOCKET_hand.R",
+      "SOCKET_fx.hand.R",
+      "SOCKET_weapon.R",
+      "SOCKET_fishing_rod.R",
+      "SOCKET_attack_hit.R",
+      "SOCKET_backpack",
+      "SOCKET_hit.chest",
+      "SOCKET_foot.L",
+      "SOCKET_foot.R"
+    ],
+    "actions": [
+      {
+        "name": "IDLE__in_place__loop",
+        "samples": 32,
+        "loop": true,
+        "frame_start": 1,
+        "frame_end": 33,
+        "suggested_root_speed_m_s": null
+      },
+      {
+        "name": "WALK__in_place__loop",
+        "samples": 32,
+        "loop": true,
+        "frame_start": 1,
+        "frame_end": 33,
+        "suggested_root_speed_m_s": 0.5
+      },
+      {
+        "name": "RUN__in_place__loop",
+        "samples": 24,
+        "loop": true,
+        "frame_start": 1,
+        "frame_end": 25,
+        "suggested_root_speed_m_s": 1.0555555555555554
+      },
+      {
+        "name": "TURN_180__in_place",
+        "samples": 24,
+        "loop": false,
+        "frame_start": 1,
+        "frame_end": 24,
+        "suggested_root_speed_m_s": null
+      },
+      {
+        "name": "INTERACT__right_hand",
+        "samples": 48,
+        "loop": false,
+        "frame_start": 1,
+        "frame_end": 48,
+        "suggested_root_speed_m_s": null
+      },
+      {
+        "name": "HURT__recoil_recover",
+        "samples": 24,
+        "loop": false,
+        "frame_start": 1,
+        "frame_end": 24,
+        "suggested_root_speed_m_s": null
+      }
+    ]
+  },
+  "files": {
+    "blend": "gon-production-candidate.blend",
+    "glb": "gon-production-candidate.glb"
+  },
+  "not_accepted": [
+    "Production topology and UV seam approval",
+    "Extreme-pose art approval",
+    "Atlas bake and runtime integration",
+    "Real-device performance"
+  ]
+}

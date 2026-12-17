@@ -1,0 +1,242 @@
+{
+  "status": "ART_CANDIDATE_UNAPPROVED",
+  "production_asset": false,
+  "source_sha256_actual": "4222ec8cadda4f0fa92be926546d0ab9a2ebb00a307c9679519fb3180b2b91e3",
+  "source_sha256_expected": "4222ec8cadda4f0fa92be926546d0ab9a2ebb00a307c9679519fb3180b2b91e3",
+  "source_unchanged": true,
+  "required_bones_present": true,
+  "bone_count": 74,
+  "deform_bone_count": 50,
+  "actions_in_blend": [
+    "HURT__recoil_recover",
+    "IDLE__in_place__loop",
+    "INTERACT__right_hand",
+    "QA_JOINT_LIMITS__NOT_GAMEPLAY",
+    "RUN__in_place__loop",
+    "TURN_180__in_place",
+    "WALK__in_place__loop"
+  ],
+  "six_required_actions": true,
+  "extreme_action_present": true,
+  "ik_switches": {
+    "ik_foot.L": 1.0,
+    "ik_foot.R": 1.0,
+    "ik_hand.L": 1.0,
+    "ik_hand.R": 1.0
+  },
+  "mesh": {
+    "vertices": 20815,
+    "polygons": 30325,
+    "unweighted_vertices": 0,
+    "max_influences": 4,
+    "max_weight_sum_error": 4.470348358154297e-08,
+    "bounds_m": {
+      "min": [
+        -0.3209589123725891,
+        -0.1642465889453888,
+        0.0
+      ],
+      "max": [
+        0.32095885276794434,
+        0.1642465889453888,
+        1.5399999618530273
+      ]
+    },
+    "uv_layers": [
+      "UVMap"
+    ]
+  },
+  "packed_images": {
+    "Color_fe707d28-f76e-437c-ba81-e12e051cd03c": true,
+    "node_fe707d28-f76e-437c-ba81-e12e051cd03c_BaseColor": true,
+    "node_fe707d28-f76e-437c-ba81-e12e051cd03c_Metallic-tripo_node_fe707d28-f76e-437c-ba81-e12e051cd03c_Roughness": true,
+    "node_fe707d28-f76e-437c-ba81-e12e051cd03c_Normal_Bake": true,
+    "NormalGL_fe707d28-f76e-437c-ba81-e12e051cd03c": true,
+    "ORM_fe707d28-f76e-437c-ba81-e12e051cd03c": true
+  },
+  "all_used_images_packed": true,
+  "anatomical_guards": {
+    "head_vertices_with_non_head_weights": 0,
+    "heel_fin_vertices_remaining": 0,
+    "sleeve_vertices_with_finger_weights": 0
+  },
+  "loop_pose_checks": [
+    {
+      "action": "IDLE__in_place__loop",
+      "max_pose_matrix_delta": 8.57252763722393e-18,
+      "seam_exact": true,
+      "root_translation_max_m": 0.0,
+      "root_stays_in_place": true
+    },
+    {
+      "action": "WALK__in_place__loop",
+      "max_pose_matrix_delta": 1.2246467698671066e-17,
+      "seam_exact": true,
+      "root_translation_max_m": 0.0,
+      "root_stays_in_place": true
+    },
+    {
+      "action": "RUN__in_place__loop",
+      "max_pose_matrix_delta": 1.959434864874595e-17,
+      "seam_exact": true,
+      "root_translation_max_m": 0.0,
+      "root_stays_in_place": true
+    }
+  ],
+  "fishing_socket_interact_positions_m": [
+    [
+      0.2919999957084656,
+      -0.037999995052814484,
+      0.8049998879432678
+    ],
+    [
+      0.1163279265165329,
+      -0.18463167548179626,
+      0.8851369023323059
+    ],
+    [
+      0.2919999957084656,
+      -0.037999995052814484,
+      0.8049998879432678
+    ]
+  ],
+  "fishing_socket_follows_action": true,
+  "ik_attachment_checks": [
+    {
+      "action": "IDLE__in_place__loop",
+      "max_target_error_m": {
+        "hand.L": 0.003567997212038655,
+        "hand.R": 0.0035679972807430927,
+        "foot.L": 2.8919825922935286e-06,
+        "foot.R": 2.888751254736115e-06
+      },
+      "worst_frames": {
+        "hand.L": 2,
+        "hand.R": 16,
+        "foot.L": 9,
+        "foot.R": 9
+      },
+      "within_8mm": true
+    },
+    {
+      "action": "WALK__in_place__loop",
+      "max_target_error_m": {
+        "hand.L": 1.3631264422745663e-05,
+        "hand.R": 1.4243555916012267e-05,
+        "foot.L": 2.5700956770311156e-05,
+        "foot.R": 2.5715626852797758e-05
+      },
+      "worst_frames": {
+        "hand.L": 8,
+        "hand.R": 9,
+        "foot.L": 24,
+        "foot.R": 8
+      },
+      "within_8mm": true
+    },
+    {
+      "action": "RUN__in_place__loop",
+      "max_target_error_m": {
+        "hand.L": 1.941536246141647e-05,
+        "hand.R": 1.963100602262632e-05,
+        "foot.L": 4.2107869017084626e-05,
+        "foot.R": 4.213572356735794e-05
+      },
+      "worst_frames": {
+        "hand.L": 14,
+        "hand.R": 14,
+        "foot.L": 20,
+        "foot.R": 8
+      },
+      "within_8mm": true
+    },
+    {
+      "action": "TURN_180__in_place",
+      "max_target_error_m": {
+        "hand.L": 9.646680767749639e-06,
+        "hand.R": 1.2409097995803723e-05,
+        "foot.L": 4.711477602510735e-06,
+        "foot.R": 5.066942613100798e-06
+      },
+      "worst_frames": {
+        "hand.L": 9,
+        "hand.R": 16,
+        "foot.L": 6,
+        "foot.R": 18
+      },
+      "within_8mm": true
+    },
+    {
+      "action": "INTERACT__right_hand",
+      "max_target_error_m": {
+        "hand.L": 1.8173218511725727e-07,
+        "hand.R": 1.5006255422952667e-05,
+        "foot.L": 1.7669121003231903e-06,
+        "foot.R": 1.7669121003231903e-06
+      },
+      "worst_frames": {
+        "hand.L": 18,
+        "hand.R": 9,
+        "foot.L": 1,
+        "foot.R": 1
+      },
+      "within_8mm": true
+    },
+    {
+      "action": "HURT__recoil_recover",
+      "max_target_error_m": {
+        "hand.L": 1.9311059799732313e-05,
+        "hand.R": 1.9678793022389777e-05,
+        "foot.L": 2.2599942667834645e-06,
+        "foot.R": 1.7959454142988324e-06
+      },
+      "worst_frames": {
+        "hand.L": 7,
+        "hand.R": 6,
+        "foot.L": 10,
+        "foot.R": 3
+      },
+      "within_8mm": true
+    },
+    {
+      "action": "QA_JOINT_LIMITS__NOT_GAMEPLAY",
+      "max_target_error_m": {
+        "hand.L": 1.0319922876282905e-05,
+        "hand.R": 7.672014462846914e-06,
+        "foot.L": 1.820040510141471e-05,
+        "foot.R": 2.6712861607967066e-05
+      },
+      "worst_frames": {
+        "hand.L": 25,
+        "hand.R": 41,
+        "foot.L": 17,
+        "foot.R": 25
+      },
+      "within_8mm": true
+    }
+  ],
+  "blend_reopen_ok": true,
+  "glb": {
+    "mesh_objects": 2,
+    "armatures": 1,
+    "actions": [
+      "HURT__recoil_recover",
+      "IDLE__in_place__loop",
+      "INTERACT__right_hand",
+      "RUN__in_place__loop",
+      "TURN_180__in_place",
+      "WALK__in_place__loop"
+    ],
+    "six_required_actions": true,
+    "vertices": 20855
+  },
+  "glb_reopen_ok": true,
+  "technical_checks_passed": true,
+  "art_approval": false,
+  "scope_exclusions": [
+    "game code",
+    "WebP atlas",
+    "runtime integration",
+    "real-device performance"
+  ]
+}
